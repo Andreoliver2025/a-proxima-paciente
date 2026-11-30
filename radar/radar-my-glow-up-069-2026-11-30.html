@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 069 · O 13º cai na conta da paciente, e dezembro encurta a sua agenda</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up</div>
+    <h1>Hoje é o último dia para a primeira parte do 13º cair na conta. Dezembro chega com dinheiro extra para a paciente e menos dias na sua agenda.</h1>
+    <p class="chamada">Pela lei, a primeira parcela do 13º salário tem de ser paga até 30 de novembro, e a segunda até 20 de dezembro. Natal e Ano-Novo caem na sexta-feira. É um mês curto, e a paciente que já conhece você é a mais perto de voltar.</p>
+    <div class="dateline">Edição Nº 069 · segunda-feira, 30 de novembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#mudou">O que mudou</a><div class="d">O 13º começa a cair hoje e dezembro tem dois feriados na sexta. Por que isso mexe com a sua agenda.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Quatro recortes: o calendário do 13º, o que o Brasil está buscando hoje, os vídeos que ensinam a reativar paciente com robô e o robô que virou negócio no WhatsApp.</div></li>
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="mudou">
+    <div class="titulo"><span class="n">01</span><h2>O que mudou</h2><span class="fio"></span></div>
+
+    <p class="abertura">Hoje, 30 de novembro, termina o prazo para a empresa pagar a primeira metade do 13º salário. A segunda metade tem de cair até 20 de dezembro. As duas datas estão na lei desde 1965.</p>
+
+    <p class="texto capitular">Na prática, quem tem carteira assinada entra em dezembro com dinheiro a mais. E &ldquo;13 salário&rdquo;, &ldquo;dezembro 2026&rdquo; e &ldquo;feriado dezembro&rdquo; aparecem hoje entre as buscas que mais subiram no Google no Brasil. A cabeça da paciente já está no fim do ano.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>dezembro tem dinheiro extra e poucos dias úteis. A paciente que já deitou na sua maca é a que está mais perto de voltar.</b></p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Buscas em alta&rdquo; é a lista que o Google mostra com os assuntos que mais cresceram no dia. Não diz quantas pessoas pesquisaram, só o que está subindo. É como a fofoca do corredor da clínica: mostra o assunto do momento, não o tamanho dele.</p></div>
+
+      <p class="texto"><b>O calendário aperta.</b> Em 2026, o Natal cai numa sexta-feira, e o dia 1º de janeiro de 2027 também. São dois fins de semana prolongados seguidos, justamente no fim do mês. Muita paciente viaja, e muita equipe tira folga.</p>
+
+      <p class="texto"><b>O 13º não é de todo mundo.</b> Quem trabalha por conta própria, como muitas das suas pacientes, não recebe. O dado vale para quem tem carteira assinada. Ninguém sabe dizer, com as fontes de hoje, quanto desse dinheiro vai para beleza.</p>
+
+      <div class="olho">
+        <p>&ldquo;Dezembro é curto. Antes de correr atrás de paciente nova, vamos olhar quem já esteve aqui e não voltou.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>Os limites.</b> As fontes de hoje são a lei do 13º, o calendário e a lista de buscas do Google. Nenhuma pesquisa desta edição mede se a paciente gasta mais com estética em dezembro. Por isso não damos número de quanto a agenda pode encher.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Quatro recortes sobre o mês que começa amanhã e sobre a pressa de usar robô para chamar paciente de volta. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">30/11</div><div class="lbl">é o <b>último dia para a primeira parcela do 13º</b>, pela lei</div></div>
+      <div class="numero"><div class="big">20/12</div><div class="lbl">é o <b>prazo da segunda parcela</b>, pela mesma lei</div></div>
+      <div class="numero"><div class="big">2</div><div class="lbl">feriados <b>caem na sexta-feira</b>: Natal e 1º de janeiro</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>A primeira parte do 13º tem de ser paga até hoje; a segunda, até 20 de dezembro</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje</span><span>Lei 4.749, de 1965 · Planalto</span></div>
+          <p class="texto">A lei manda a empresa adiantar metade do 13º entre fevereiro e novembro. O restante tem de ser pago até 20 de dezembro. Como 30 de novembro caiu numa segunda-feira, o prazo da primeira parte vence hoje.</p>
+          <p class="texto"><b>Na sua agenda:</b> parte das suas pacientes vai ter dinheiro extra em duas levas, agora e perto do Natal. É o momento em que a conversa sobre a próxima sessão encontra o bolso mais folgado.</p>
+          <div class="link"><a href="https://www.planalto.gov.br/ccivil_03/leis/l4749.htm">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>O Brasil acordou pesquisando feriado, dezembro e 13º</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje</span><span>Google · buscas em alta no Brasil</span></div>
+          <p class="texto">Na lista de assuntos que mais subiram hoje no Google, três falam do fim do ano: &ldquo;feriado dezembro&rdquo;, &ldquo;dezembro 2026&rdquo; e &ldquo;13 salário&rdquo;. Em 2026, Natal e Ano-Novo caem na sexta-feira.</p>
+          <p class="texto"><b>Na sua agenda:</b> a paciente está planejando o mês agora. Quem deixa para chamar na semana do Natal encontra a agenda dela já ocupada com viagem e festa.</p>
+          <div class="link"><a href="https://trends.google.com/trending?geo=BR">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Vídeos ensinam a chamar de volta, com robô, a paciente que sumiu</h3>
+          <div class="credito"><span class="frescor antes">🟡 sem data</span><span>YouTube</span></div>
+          <p class="texto">Entre os vídeos mais vistos sobre o tema, vários ensinam a montar um robô que manda mensagem no WhatsApp para quem pediu informação e não voltou. Um deles, com mais de mil visualizações, promete &ldquo;reativar leads mortos&rdquo;.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Lead&rdquo; é a paciente que pediu informação e não voltou. &ldquo;Reativar&rdquo; é mandar uma nova mensagem para ela. &ldquo;Agente de IA&rdquo; é um programa que responde e agenda sozinho, sem ninguém da recepção.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> mensagem em massa para uma lista antiga pode trazer resposta, mas também bloqueio. As regras do WhatsApp para empresas pedem que a pessoa tenha aceitado receber mensagem, e o número pode ser limitado se muita gente reclamar.</p>
+          <div class="link"><a href="https://www.youtube.com/watch?v=-L4soVK6XrI">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>O robô que atende no WhatsApp virou negócio grande</h3>
+          <div class="credito"><span class="frescor antes">🟡 set/2026</span><span>Publicação no Instagram, via Google Notícias</span></div>
+          <p class="texto">Uma empresa que vende linhas de WhatsApp disse ter sido pega de surpresa pela procura por robôs de atendimento. Segundo a publicação, essa parte já responde por cerca de quarenta por cento da receita dela.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Receita&rdquo; é tudo o que a empresa fatura. Quando quase metade vem de um só produto, é sinal de que muita empresa está pondo robô para responder cliente.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> sua paciente vai receber cada vez mais mensagem automática de lojas e clínicas. A mensagem que soa como gente, com o nome dela e o procedimento que ela fez, passa a chamar mais atenção.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE50NzlTUG92UEFwemdKakFmVV9qclVMQjkwUkRaejIxSUN0ZkhuTkZ4MUlGMDJBMWlKemVpaVFoYjNMTk96OUpNQU5SVnNfczBkTWc?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="texto">Volta a ideia do começo: <b>dezembro tem dinheiro extra e poucos dias úteis.</b> Quem já conhece o seu trabalho não precisa ser convencida do zero. Precisa ser lembrada, por alguém que lembre dela.</p>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">03</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Tudo que está escrito acima saiu de uma destas fontes. O que não deu para confirmar está logo abaixo, com o mesmo destaque.</p>
+
+    <ol class="src">
+      <li><b>Planalto</b>, Lei nº 4.749, de 12 de agosto de 1965: primeira parcela do 13º paga entre fevereiro e novembro; o total até 20 de dezembro. <a href="https://www.planalto.gov.br/ccivil_03/leis/l4749.htm">clique aqui para ler</a></li>
+      <li><b>Google</b>, buscas em alta no Brasil, coletadas em 30/11/2026 pela manhã: &ldquo;feriado dezembro&rdquo;, &ldquo;dezembro 2026&rdquo; e &ldquo;13 salário&rdquo; entre os dez assuntos listados. <a href="https://trends.google.com/trending?geo=BR">clique aqui para ler</a></li>
+      <li><b>Calendário de 2026</b>: 25 de dezembro de 2026 e 1º de janeiro de 2027 caem na sexta-feira (conferido no calendário).</li>
+      <li><b>YouTube</b>, canal O Almanaque de Gabriel Oliveira: &ldquo;IA + WhatsApp: Como Reativar Leads Mortos e Vender Mais (Passo a Passo)&rdquo;, cerca de mil e cinquenta visualizações na coleta. <a href="https://www.youtube.com/watch?v=-L4soVK6XrI">clique aqui para ler</a></li>
+      <li><b>YouTube</b>, canal André Prezoto: &ldquo;Criei um Agente de IA que Recupera Leads Esquecidos no WhatsApp&rdquo;. <a href="https://www.youtube.com/watch?v=cd-TtzA0xhM">clique aqui para ler</a></li>
+      <li><b>WhatsApp</b>, política de mensagens para empresas (pedido de permissão da pessoa e limites por reclamação). <a href="https://business.whatsapp.com/policy">clique aqui para ler</a></li>
+      <li><b>Publicação no Instagram</b>, 17/09/2026, via Google Notícias, sobre a procura por robôs de atendimento numa empresa de linhas de WhatsApp. <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE50NzlTUG92UEFwemdKakFmVV9qclVMQjkwUkRaejIxSUN0ZkhuTkZ4MUlGMDJBMWlKemVpaVFoYjNMTk96OUpNQU5SVnNfczBkTWc?oc=5">clique aqui para ler</a></li>
+    </ol>
+
+    <div class="traduz">
+      <span class="r">O que não deu para confirmar</span>
+      <p>Não há, nas fontes de hoje, nenhuma pesquisa que mostre quanto do 13º vai para estética, nem se a procura por procedimento sobe em dezembro. Por isso a edição não traz esse número. A lista do Google mostra o que subiu, não quantas pessoas buscaram. A publicação sobre os robôs de atendimento veio do Instagram e não abrimos a reportagem original: o número de quarenta por cento é da própria empresa, e o total de clientes aparece cortado no título. Um vídeo em inglês fala em &ldquo;trinta consultas em trinta dias&rdquo; reativando contatos antigos com robô de voz; é relato do próprio autor, sem prova, e ficou de fora. Não conferimos o texto atual da política do WhatsApp linha a linha nesta rodada.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 069 · segunda-feira, 30 de novembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
