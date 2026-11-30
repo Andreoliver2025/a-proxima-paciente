@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 070 · A segunda parte do 13º chega na sexta, 18 de dezembro</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up</div>
+    <h1>A segunda parte do 13º chega antes: como 20 de dezembro cai num domingo, o pagamento deve sair até sexta, dia 18. É a última leva de dinheiro novo antes do Natal.</h1>
+    <p class="chamada">Quase cem milhões de pessoas recebem o 13º este ano, e mais de um terço é aposentada ou pensionista. A segunda parcela cai uma semana antes do Natal. Quem já conhece o seu trabalho é quem decide primeiro onde gastar.</p>
+    <div class="dateline">Edição Nº 070 · segunda-feira, 30 de novembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#mudou">O que mudou</a><div class="d">A data da segunda parcela do 13º mudou para sexta, 18 de dezembro. Por que isso mexe com a sua agenda.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Quatro recortes: a nova data, quem recebe o 13º, o que a paciente planejou gastar na virada do ano passado e o novo índice que mede quanto o cliente indica uma marca.</div></li>
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="mudou">
+    <div class="titulo"><span class="n">01</span><h2>O que mudou</h2><span class="fio"></span></div>
+
+    <p class="abertura">A lei dá até 20 de dezembro para a empresa pagar a segunda parte do 13º. Em 2026, o dia 20 cai num domingo. Por isso o pagamento deve ser antecipado para sexta-feira, 18 de dezembro.</p>
+
+    <p class="texto capitular">A conta é do Dieese, o instituto que os sindicatos usam para fazer contas de salário: trezentos e noventa e nove bilhões de reais entram na economia até o fim do ano. Recebem cerca de noventa e nove milhões e setecentas mil pessoas, com média de três mil, setecentos e vinte reais cada.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>dezembro tem duas datas de dinheiro novo, e a segunda chega na sexta antes do Natal. A paciente que já confia em você decide primeiro.</b></p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Antecipar&rdquo; quer dizer pagar antes do prazo, nunca depois. Se o último dia do prazo cai num fim de semana, a empresa paga no dia útil anterior. É como a paciente que marca o retorno para domingo: a clínica não abre, então a sessão vem para a sexta.</p></div>
+
+      <p class="texto"><b>A semana que conta.</b> Entre a segunda parcela, na sexta, 18, e o Natal, na sexta, 25, sobra uma semana de agenda. Depois disso vêm dois fins de semana prolongados seguidos, com Natal e Ano-Novo.</p>
+
+      <p class="texto"><b>Quem recebe.</b> Dos quase cem milhões, sessenta e dois milhões e meio trabalham com carteira assinada. Outros trinta e sete milhões e duzentos mil são aposentados e pensionistas. Quem trabalha por conta própria, como muitas das suas pacientes, não recebe.</p>
+
+      <div class="olho">
+        <p>&ldquo;O dinheiro de dezembro chega no dia 18. Quem já é nossa paciente precisa saber da gente antes disso, não depois.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>Os limites.</b> O total e a nova data vêm de uma reportagem que cita o Dieese, e o Dieese faz uma estimativa, não uma pesquisa com entrevistas. Nenhuma fonte de hoje mostra quanto desse dinheiro vai para estética. Por isso não dizemos quanto a sua agenda pode encher.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Quatro recortes sobre o dinheiro de dezembro e sobre a indicação, que virou número acompanhado todo mês. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">18/12</div><div class="lbl">é a data esperada da <b>segunda parcela do 13º</b> em 2026</div></div>
+      <div class="numero"><div class="big">99,7 mi</div><div class="lbl">de pessoas <b>recebem o 13º</b>, pela conta do Dieese</div></div>
+      <div class="numero"><div class="big">37,2 mi</div><div class="lbl">delas são <b>aposentadas ou pensionistas</b></div></div>
+      <div class="numero"><div class="big">28%</div><div class="lbl">disseram que iam <b>contratar beleza e estética</b> para a virada de 2026</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>A segunda parte do 13º deve cair na sexta, 18 de dezembro, e não no dia 20</h3>
+          <div class="credito"><span class="frescor antes">🟡 16/11/2026</span><span>Itatiaia, com dados do Dieese</span></div>
+          <p class="texto">O prazo da lei é 20 de dezembro. Como a data cai num domingo em 2026, a reportagem informa que o pagamento deve ser antecipado para o dia 18. A primeira parte vence hoje, 30 de novembro.</p>
+          <p class="texto"><b>Na sua agenda:</b> a paciente com carteira assinada recebe a segunda leva uma semana antes do Natal. A conversa sobre a próxima sessão tem dois dias a menos do que parecia.</p>
+          <div class="link"><a href="https://www.itatiaia.com.br/economia/13o-salario-deve-movimentar-quase-r-400-bilhoes-na-economia-em-2026/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Mais de um terço de quem recebe o 13º é aposentada ou pensionista</h3>
+          <div class="credito"><span class="frescor antes">🟡 16/11/2026</span><span>Itatiaia, com dados do Dieese</span></div>
+          <p class="texto">Dos quase cem milhões de pessoas que recebem o 13º, trinta e sete milhões e duzentas mil são aposentadas e pensionistas. O restante trabalha com carteira assinada.</p>
+          <p class="texto"><b>Na sua agenda:</b> a paciente mais madura também entra em dezembro com dinheiro extra. Se ela já fez procedimento com você e não voltou, ela está na sua lista, não na de uma clínica que nunca viu.</p>
+          <div class="link"><a href="https://www.itatiaia.com.br/economia/13o-salario-deve-movimentar-quase-r-400-bilhoes-na-economia-em-2026/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Na virada do ano passado, quase três em cada dez planejavam gastar com beleza e estética</h3>
+          <div class="credito"><span class="frescor antes">🟡 dez/2025</span><span>SBT News, pesquisa CNDL e SPC Brasil</span></div>
+          <p class="texto">Uma pesquisa com seiscentas pessoas, feita para a virada de 2026, mostrou que vinte e oito por cento pretendiam contratar serviços de beleza e estética. Os exemplos citados são cabelo e maquiagem.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>A CNDL e o SPC Brasil são entidades do comércio que perguntam ao consumidor como ele pretende gastar. O número é do ano passado e fala de intenção, não do que foi gasto de verdade.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a festa entra nos planos da paciente. O procedimento que precisa de alguns dias antes do evento precisa ser conversado agora, não na véspera.</p>
+          <div class="link"><a href="https://sbtnews.sbt.com.br/noticia/economia/consumidores-pretendem-gastar-cerca-de-r-380-no-reveillon-diz-pesquisa">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Um novo índice passou a medir, todo mês, o quanto o cliente indicaria uma marca</h3>
+          <div class="credito"><span class="frescor antes">🟡 15/09/2026</span><span>Mercado&amp;Consumo</span></div>
+          <p class="texto">O índice &ldquo;O Cliente Recomenda&rdquo; pergunta, numa nota de zero a dez, o quanto a pessoa recomendaria a marca. Cada marca precisa de pelo menos quatrocentas avaliações em doze meses. Por enquanto entram nove tipos de comércio, como farmácia, ótica e supermercado. Beleza ainda não está na lista.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Essa nota de zero a dez tem um nome técnico, &ldquo;NPS&rdquo;. É a mesma pergunta que você faria no fim do atendimento: &ldquo;de zero a dez, quanto você me indicaria para uma amiga?&rdquo;.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> as grandes redes já acompanham a indicação como acompanham o caixa. Na clínica, saber quem daria dez é saber quem está mais perto de trazer uma amiga em dezembro.</p>
+          <div class="link"><a href="https://mercadoeconsumo.com.br/15/09/2026/estudos/o-cliente-recomenda-novo-indice-revela-a-forca-das-marcas-na-visao-do-consumidor/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="texto">Volta a ideia do começo: <b>dezembro tem duas datas de dinheiro novo, e a segunda chega na sexta, 18.</b> A paciente que já confia em você não precisa ser convencida do zero. Precisa saber de você antes do dia 18, e não depois do Natal.</p>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">03</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Tudo que está escrito acima saiu de uma destas fontes. O que não deu para confirmar está logo abaixo, com o mesmo destaque.</p>
+
+    <ol class="src">
+      <li><b>Itatiaia</b>, 16/11/2026, &ldquo;13º salário deve movimentar quase R$ 400 bilhões na economia em 2026&rdquo;: estimativa do Dieese de R$ 399,1 bilhões, cerca de 99,7 milhões de beneficiados, média de R$ 3.720; 62,5 milhões de trabalhadores formais e 37,2 milhões de aposentados e pensionistas; primeira parcela até 30 de novembro; segunda antecipada para 18 de dezembro porque o dia 20 cai num domingo. Seção 01, recortes 01 e 02. <a href="https://www.itatiaia.com.br/economia/13o-salario-deve-movimentar-quase-r-400-bilhoes-na-economia-em-2026/">clique aqui para ler</a></li>
+      <li><b>Planalto</b>, Lei nº 4.749, de 1965: prazo legal da segunda parcela até 20 de dezembro. Seção 01. <a href="https://www.planalto.gov.br/ccivil_03/leis/l4749.htm">clique aqui para ler</a></li>
+      <li><b>Calendário de 2026</b>: 20 de dezembro de 2026 é domingo; 18 e 25 de dezembro caem na sexta-feira, e 1º de janeiro de 2027 também (conferido no calendário).</li>
+      <li><b>SBT News</b>, 30/12/2025, &ldquo;Consumidores pretendem gastar cerca de R$ 380 no Réveillon, diz pesquisa&rdquo;: pesquisa CNDL e SPC Brasil com 600 entrevistados; 28% pretendiam contratar serviços de beleza e estética, como cabelo e maquiagem. Recorte 03. <a href="https://sbtnews.sbt.com.br/noticia/economia/consumidores-pretendem-gastar-cerca-de-r-380-no-reveillon-diz-pesquisa">clique aqui para ler</a></li>
+      <li><b>Mercado&amp;Consumo</b>, 15/09/2026, &ldquo;O Cliente Recomenda: novo índice revela a força das marcas na visão do consumidor&rdquo;: nota de 0 a 10, mínimo de 400 avaliações em 12 meses, nove categorias de varejo na primeira fase. Recorte 04. <a href="https://mercadoeconsumo.com.br/15/09/2026/estudos/o-cliente-recomenda-novo-indice-revela-a-forca-das-marcas-na-visao-do-consumidor/">clique aqui para ler</a></li>
+    </ol>
+
+    <div class="traduz">
+      <span class="r">O que não deu para confirmar</span>
+      <p>A reportagem da Itatiaia não cita a regra que manda antecipar o pagamento quando o dia 20 cai no fim de semana. A data de 18 de dezembro é a informada por ela, e o domingo confere com o calendário. Se a sua contabilidade orientar outra data, vale a dela. O número de vinte e oito por cento é de uma pesquisa do fim de 2025, sem a precisão da pesquisa publicada na reportagem, e fala de cabelo e maquiagem, não de procedimento. Não achamos pesquisa de 2026 que diga quanto do 13º vai para estética. Uma matéria que circula dizendo que &ldquo;o brasileiro corta lazer, mas não corta beleza&rdquo; é de 2016 e ficou de fora por ser antiga. A reportagem sobre o índice de recomendação não informa o total de pessoas ouvidas.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 070 · segunda-feira, 30 de novembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
