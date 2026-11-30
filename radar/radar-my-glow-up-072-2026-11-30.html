@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 072 · A paciente chega com o rosto editado pela IA; a conversa começa antes da maca</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up</div>
+    <h1>A paciente agora chega à avaliação com o próprio rosto editado pela inteligência artificial. A conversa começa antes de ela deitar na maca.</h1>
+    <p class="chamada">Profissionais ouvidos pela imprensa contam que pacientes trazem fotos do próprio rosto retocadas por computador, mais simétricas e mais jovens. Ao mesmo tempo, programas que olham a pele por foto entraram até no SUS, ainda em teste. A máquina mostra; quem ajusta a expectativa é você.</p>
+    <div class="dateline">Edição Nº 072 · segunda-feira, 30 de novembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#mudou">O que mudou</a><div class="d">A foto editada pela inteligência artificial virou ponto de partida da avaliação. Por que isso mexe com a confiança da sua paciente.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Quatro recortes: o rosto retocado que chega pronto, o programa do SUS que olha lesão de pele, o que dermatologistas dizem da análise por foto e a simulação para quem quer desfazer preenchimento.</div></li>
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="mudou">
+    <div class="titulo"><span class="n">01</span><h2>O que mudou</h2><span class="fio"></span></div>
+
+    <p class="abertura">Em outubro, um cirurgião listou cinco tendências da estética facial. A primeira: pacientes chegando ao consultório com imagens do próprio rosto editadas por inteligência artificial, mais simétricas e rejuvenescidas.</p>
+
+    <p class="texto capitular">Antes, a paciente trazia a foto de uma atriz. Agora traz a foto dela mesma, retocada por um aplicativo em segundos. Parece possível, porque o rosto é o dela. Só que o programa não sabe nada de pele, de osso nem do que ela já fez antes.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>quando a máquina mostra um rosto que talvez não exista, quem conquista a paciente é a profissional que diz, com calma, o que dá e o que não dá para fazer.</b></p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Editar com inteligência artificial&rdquo; é usar um aplicativo que redesenha a foto sozinho: afina o nariz, apaga a mancha, levanta a pálpebra. É o filtro do celular levado ao extremo, com cara de foto de verdade.</p></div>
+
+      <p class="texto"><b>Por que isso pesa na avaliação.</b> A paciente que chega com essa imagem já tem um resultado na cabeça. Se ninguém conversa sobre ele, a frustração pode aparecer depois, e a paciente frustrada dificilmente volta ou indica.</p>
+
+      <p class="texto"><b>O outro lado da mesma máquina.</b> A inteligência artificial também está sendo testada para ajudar a olhar a pele. Dermatologistas ouvidos pela CNN Brasil dizem que ela pode ajudar a orientar no início, mas não substitui a avaliação de quem atende.</p>
+
+      <div class="olho">
+        <p>&ldquo;A foto do aplicativo mostra o que ela sonha. A nossa avaliação mostra o que é possível. A confiança nasce no meio dessa conversa.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>Os limites.</b> Nenhuma fonte desta edição mede quantas pacientes chegam com foto editada nem quantas desistem por expectativa frustrada. O relato é de profissionais, não de pesquisa. Por isso não dizemos quanto isso muda a sua agenda, só onde a conversa mudou.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Quatro recortes sobre a inteligência artificial entrando na avaliação da pele e do rosto. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">5</div><div class="lbl"><b>tendências</b> da estética facial; a primeira é a foto editada por inteligência artificial</div></div>
+      <div class="numero"><div class="big">8 em 10</div><div class="lbl">de <b>acerto</b> de um programa que olha lesão de pele, ainda em estudo no SUS</div></div>
+      <div class="numero"><div class="big">4 mil</div><div class="lbl"><b>fotos de lesões</b> usadas para ensinar esse programa</div></div>
+      <div class="numero"><div class="big">0</div><div class="lbl"><b>dado oficial</b> no Brasil sobre quantas pessoas desfazem procedimento estético</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>A paciente chega com o próprio rosto retocado pela inteligência artificial</h3>
+          <div class="credito"><span class="frescor antes">🟡 14/10/2026</span><span>Tribuna do Sertão (texto distribuído pela EdiCase)</span></div>
+          <p class="texto">O cirurgião Georgen Hauagge, autor do livro &ldquo;Seu rosto não é moda&rdquo;, aponta cinco tendências da estética facial. Na lista estão a foto editada por computador, a procura por desfazer procedimentos e o celular mudando como a pessoa enxerga o próprio rosto.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Desarmonização&rdquo; é o nome que se dá à procura por desfazer uma harmonização, geralmente tirando preenchimento que ficou exagerado.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a primeira consulta tende a ficar mais longa, porque parte dela vira conversa sobre a foto que a paciente trouxe. Vale reservar esse tempo em vez de correr.</p>
+          <div class="link"><a href="https://tribunadosertao.com.br/vida-e-saude/2026/10/14/997074-5-tendencias-que-marcam-uma-nova-fase-da-estetica-facial">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>SUS e Einstein testam um programa que olha a foto de uma lesão de pele</h3>
+          <div class="credito"><span class="frescor antes">🟡 06/11/2026</span><span>Mercado&amp;Consumo, com informações da Agência Brasil</span></div>
+          <p class="texto">O Ministério da Saúde e o Hospital Israelita Albert Einstein desenvolvem o Cutis-AI, para ajudar a triar doenças de pele na rede pública. O programa ainda está em estudo e acerta cerca de oito em cada dez casos, segundo a reportagem. A proposta é apoiar, sem substituir a avaliação clínica.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Triagem&rdquo; é a primeira separação: quem precisa ser visto logo e quem pode esperar. É o que a recepção faz quando pergunta o motivo da consulta.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> não é ferramenta de estética, mas mostra para onde a conversa vai. A paciente vai ouvir cada vez mais que &ldquo;o computador olhou a pele&rdquo;, e vai querer saber o que você vê que ele não vê.</p>
+          <div class="link"><a href="https://mercadoeconsumo.com.br/06/11/2026/tecnologia/sus-e-einstein-desenvolvem-ia-para-identificacao-de-doencas-de-pele/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Dermatologistas: a análise de pele por foto orienta, mas não decide o tratamento</h3>
+          <div class="credito"><span class="frescor antes">🟡 dez/2025</span><span>CNN Brasil</span></div>
+          <p class="texto">Programas de inteligência artificial já avaliam textura, manchas, poros e sinais de envelhecimento por foto. O dermatologista Lucas Miranda, da Sociedade Brasileira de Dermatologia, diz que, &ldquo;embora não substituam o raciocínio médico&rdquo;, esses recursos podem facilitar a orientação inicial. Uma biomédica ouvida alerta que o maior risco está em rotina sugerida sem curadoria técnica.</p>
+          <p class="texto"><b>Na sua agenda:</b> a paciente pode chegar com uma rotina de ácidos montada pelo aplicativo. Perguntar &ldquo;o que você já está passando na pele?&rdquo; logo no começo evita surpresa na hora do procedimento.</p>
+          <div class="link"><a href="https://www.cnnbrasil.com.br/saude/como-a-ia-tem-ajudado-nos-cuidados-com-a-pele/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Simular o rosto com menos volume entra na conversa de quem quer desfazer preenchimento</h3>
+          <div class="credito"><span class="frescor antes">🟡 jun/2026</span><span>O Globo (só a manchete foi confirmada)</span></div>
+          <p class="texto">O Globo noticiou que a inteligência artificial passou a simular o rosto com menos volume, como apoio para quem pensa em reverter preenchimento. Uma reportagem da Tribuna de Minas lembra que o Brasil não tem dado oficial sobre quantas pessoas desfazem procedimento estético.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Simulação&rdquo; é uma imagem de como o rosto poderia ficar. Não é promessa de resultado: é um desenho para começar a conversa.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a paciente arrependida volta a procurar alguém. Se ela confia em você para ouvir o arrependimento, é você quem ela procura, e é de você que ela fala para a amiga.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNEZET1JlN2w3ckxTZzZRcnNLRmdzMU5Za24yT2N6RmFQYmVaWjBRLW5xX01UcXJHREhuZXJVV1AtMmx3Q1RyY3J4eUlzT1hpNkEteFZGdXpLTWw4NXY2MklfSkxwcjZac1haZHJGcktWNG5jd0x5TFZDMWZ4MG5hcVVUWXVDbWhrQlZDUkJyQkEyUFFoS2NYV19yV0hHQ20xRnpWWFM4cURwNHdEUmVwR2lxMEUtM2JKRVBkSVdxTDE0YzQxbzNTM3pVamRqNlhLeGg1ejJrNHJvN3dyTk1KeFMzRDEtdjjSAfYBQVVfeXFMT0tMMklaYkpjUEVlUG00Mklzd1BITW9fWmlpZTlRd1BpRmdxZTBQdEhDRjE1U0dwdVBPeVptMm1feDMxdV9JZHhINTc1aGJtOThaaXZSdUdqYVNuVngzbEh5RTlEdGpTeWhjdzVTYUlpUzRnMEhZcTB5WThxWWJnUjI1REVoZjJhSGdhUFZNaThDemQyOG81c3dSSWJzaXhCbmhtZndRUURyMk5kSEM0QXdXUXVlX1VNWGdGS2lEY09VYWx0QmxkOGZ5OWJGcG5lMWF3YVN3aDR0Q3Uzd3JJbXBuQW5MSkVBSDFuNDRkVW1WRDV0ZDhR?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="texto">Volta a ideia do começo: <b>quando a máquina mostra um rosto que talvez não exista, quem conquista a paciente é a profissional que diz, com calma, o que dá e o que não dá para fazer.</b> O aplicativo entrega a foto. A paciente que saiu da sua maca bem orientada é quem conta para a amiga como foi.</p>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">03</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Tudo que está escrito acima saiu de uma destas fontes. O que não deu para confirmar está logo abaixo, com o mesmo destaque.</p>
+
+    <ol class="src">
+      <li><b>Tribuna do Sertão</b>, 14/10/2026, &ldquo;5 tendências que marcam uma nova fase da estética facial&rdquo; (texto da EdiCase, com base no cirurgião Georgen Hauagge): pacientes com foto do rosto editada por inteligência artificial, procura por desfazer procedimentos e o efeito do celular na percepção do rosto. Seção 01 e recortes 01 e 04. <a href="https://tribunadosertao.com.br/vida-e-saude/2026/10/14/997074-5-tendencias-que-marcam-uma-nova-fase-da-estetica-facial">clique aqui para ler</a></li>
+      <li><b>Mercado&amp;Consumo</b>, 06/11/2026, &ldquo;SUS e Einstein desenvolvem IA para identificação de doenças de pele&rdquo; (com informações da Agência Brasil): Cutis-AI, estudo com cerca de mil e quatrocentos pacientes e mais de quatro mil imagens, acerto de cerca de oitenta por cento, ainda em estudo. Recorte 02. <a href="https://mercadoeconsumo.com.br/06/11/2026/tecnologia/sus-e-einstein-desenvolvem-ia-para-identificacao-de-doencas-de-pele/">clique aqui para ler</a></li>
+      <li><b>CNN Brasil</b>, 04/12/2025, &ldquo;Como a IA tem ajudado nos cuidados com a pele&rdquo;: falas do dermatologista Lucas Miranda (SBD), da biomédica Thalita Herek e da dermatologista Camila Salazar. Seção 01 e recorte 03. <a href="https://www.cnnbrasil.com.br/saude/como-a-ia-tem-ajudado-nos-cuidados-com-a-pele/">clique aqui para ler</a></li>
+      <li><b>O Globo</b>, 25/06/2026, &ldquo;Inteligência artificial simula rosto com menos volume e vira aliada na reversão dos preenchimentos&rdquo;: manchete obtida pelo Google Notícias. Recorte 04. <a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNEZET1JlN2w3ckxTZzZRcnNLRmdzMU5Za24yT2N6RmFQYmVaWjBRLW5xX01UcXJHREhuZXJVV1AtMmx3Q1RyY3J4eUlzT1hpNkEteFZGdXpLTWw4NXY2MklfSkxwcjZac1haZHJGcktWNG5jd0x5TFZDMWZ4MG5hcVVUWXVDbWhrQlZDUkJyQkEyUFFoS2NYV19yV0hHQ20xRnpWWFM4cURwNHdEUmVwR2lxMEUtM2JKRVBkSVdxTDE0YzQxbzNTM3pVamRqNlhLeGg1ejJrNHJvN3dyTk1KeFMzRDEtdjjSAfYBQVVfeXFMT0tMMklaYkpjUEVlUG00Mklzd1BITW9fWmlpZTlRd1BpRmdxZTBQdEhDRjE1U0dwdVBPeVptMm1feDMxdV9JZHhINTc1aGJtOThaaXZSdUdqYVNuVngzbEh5RTlEdGpTeWhjdzVTYUlpUzRnMEhZcTB5WThxWWJnUjI1REVoZjJhSGdhUFZNaThDemQyOG81c3dSSWJzaXhCbmhtZndRUURyMk5kSEM0QXdXUXVlX1VNWGdGS2lEY09VYWx0QmxkOGZ5OWJGcG5lMWF3YVN3aDR0Q3Uzd3JJbXBuQW5MSkVBSDFuNDRkVW1WRDV0ZDhR?oc=5">clique aqui para ler</a></li>
+      <li><b>Tribuna de Minas</b>, 2025, &ldquo;Harmonização facial, preenchimentos, próteses: quais procedimentos estéticos são reversíveis?&rdquo;: o texto afirma que não há dado oficial sobre reversão de procedimentos estéticos no Brasil. Recorte 04. <a href="https://tribunademinas.com.br/especiais/saude/31-07-2025/harmonizacao-facial-preenchimentos-proteses-quais-procedimentos-esteticos-sao-reversiveis.html?amp=1">clique aqui para ler</a></li>
+    </ol>
+
+    <div class="traduz">
+      <span class="r">O que não deu para confirmar</span>
+      <p>Não conseguimos ler o texto completo da reportagem do O Globo sobre a simulação do rosto; usamos só a manchete. Um número que circula em outro site, de que trinta por cento das pacientes pensam em reverter preenchimento, ficou de fora porque não achamos a origem. A reportagem do SUS não explica como o acerto de oito em cada dez foi medido. Uma manchete do Terra, de outubro, diz que a análise de pele por inteligência artificial pode aumentar o faturamento de clínicas; não achamos o texto nem os números, e ela ficou fora. O relato das fotos editadas é de um profissional, não de pesquisa. Nenhuma fonte mede o efeito disso na procura por estética.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 072 · segunda-feira, 30 de novembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
