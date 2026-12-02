@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 074 · A vizinha copia o preço e o aparelho. Não copia quem indica você</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up · edição da semana</div>
+    <h1>A beleza é o setor que mais abre marca nova no Brasil. A vizinha pode copiar o seu preço e o seu aparelho. Não copia quem indica você.</h1>
+    <p class="chamada">Um levantamento divulgado em novembro aponta que um terço das marcas que mais crescem no país é de beleza. Mais gente entrando significa mais clínica perto da sua. Esta edição trata do que a concorrente nova não consegue comprar pronto: as pacientes que falam bem de você.</p>
+    <div class="dateline">Edição Nº 074 · quarta-feira, 2 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#movimento">O movimento da semana</a><div class="d">A beleza responde por um terço das marcas que mais crescem. O que isso muda na sua rua.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Cinco recortes: o aparelho brasileiro que quer o mundo, a clínica que virou saúde integrada, a inteligência artificial no pequeno negócio, a gestão no caderno e a indicação que resiste.</div></li>
+      <li><a href="#trazer">Como trazer paciente nova</a><div class="d">A parceria de vizinhança: quem atende a sua paciente em outra área também pode indicar você.</div></li>
+      <li><a href="#voltar">Como fazer a paciente voltar</a><div class="d">O caderno não avisa quem sumiu. Como achar essas pacientes antes do dia 18.</div></li>
+      <li><a href="#postar">O que postar esta semana</a><div class="d">Três ganchos prontos: um reels, um carrossel e um story.</div></li>
+    </ol>
+    
+    <ol style="counter-reset:sm 6;border-top:0;margin-top:0">
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+
+    <p class="abertura">Um levantamento noticiado em 18 de novembro aponta que o setor de beleza responde por trinta e quatro por cento das marcas de maior crescimento no Brasil. Uma em cada três.</p>
+
+    <p class="texto capitular">Para quem tem clínica, a tradução é simples: mais gente está abrindo negócio de beleza, e parte dele abre perto de você. A clínica nova chega com aparelho novo, preço de inauguração e, cada vez mais, um robô respondendo no WhatsApp.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>preço, aparelho e robô se compram prontos. Uma rede de pacientes que indicam você, não.</b> Ela leva tempo, nasce do cuidado depois da sessão e é a única coisa da sua clínica que a vizinha não consegue copiar.</p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <p class="texto"><b>Não é um número isolado.</b> Em janeiro, o Sebrae divulgou que, em 2025, abriram no país vinte e sete negócios de beleza por hora, com crescimento de dezoito e meio por cento sobre o ano anterior. Em setembro, um portal especializado noticiou que uma consultoria internacional coloca o Brasil como o terceiro maior mercado de estética do mundo.</p>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Marca de maior crescimento&rdquo; é a empresa que mais aumentou de tamanho num período, em venda ou em procura. &ldquo;Mercado&rdquo;, aqui, é todo o dinheiro que as pessoas gastam com estética no país. Mercado grande atrai gente nova, e gente nova disputa a mesma paciente.</p></div>
+
+      <p class="texto"><b>Por que isso é com você.</b> Quando abre uma clínica a duas quadras, a primeira reação costuma ser baixar o preço ou comprar o aparelho da moda. As duas coisas a clínica nova também faz, no mesmo mês. O que ela não tem é a sua paciente de três anos, que já mandou a irmã e a colega de trabalho.</p>
+
+      <div class="olho">
+        <p>&ldquo;Aparelho se compra. Paciente que indica a gente se conquista, uma de cada vez.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>A ligação com a semana.</b> Na edição anterior, contamos que quem faz anúncio para clínica está comprando quem responde a paciente com robô. Trazer e responder estão virando pacote, vendido para qualquer uma. Com mais clínicas abrindo, esse pacote vai chegar à sua rua também. O que sobra para diferenciar é o que vem depois da primeira sessão.</p>
+
+      <p class="texto"><b>Os limites.</b> Lemos o título e a chamada do levantamento, não o estudo inteiro. Não sabemos quantas marcas entraram na conta nem que período ele mede. Usamos o número para mostrar a direção, não para medir a sua cidade.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Cinco recortes. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">34%</div><div class="lbl">das <b>marcas de maior crescimento</b> no Brasil são de beleza, segundo levantamento noticiado em novembro</div></div>
+      <div class="numero"><div class="big">27 por hora</div><div class="lbl"><b>negócios de beleza abertos</b> no país em 2025, segundo o Sebrae</div></div>
+      <div class="numero"><div class="big">18,5%</div><div class="lbl">foi o <b>crescimento</b> na abertura de negócios de beleza em 2025, pelo mesmo levantamento</div></div>
+      <div class="numero"><div class="big">3º</div><div class="lbl">lugar do Brasil entre os <b>maiores mercados de estética</b> do mundo, segundo consultoria citada pela imprensa</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Fabricante brasileira de tecnologia para medicina estética acelera para disputar o mercado lá fora</h3>
+          <div class="credito"><span class="frescor hoje">🟢 02/12</span><span>Campinas Café</span></div>
+          <p class="texto">Segundo o título da reportagem publicada hoje, a VYDENCE, empresa brasileira de tecnologia para medicina estética, entra numa nova fase para competir fora do país. É sinal de que aparelho novo vai continuar chegando, e rápido.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Tecnologia para medicina estética&rdquo;, aqui, quer dizer os equipamentos usados nos procedimentos, como laser e luz. Fabricante que cresce tende a lançar mais modelos e a vender para mais clínicas.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> antes de comprar o aparelho que a vizinha comprou, pergunte quantas das suas pacientes atuais pediram por ele. Aparelho atrai curiosidade. Quem volta, volta pelo cuidado.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxPTUx5N2FnOUxibFV1dWd6UUpGXzRMS29mME9Ic0ZXRjlKbVFmTzgxVUVtZlZONlNKSXhhR05VUThnWGtSWVUwRTN0TGM5X09hdy1tQ25FcEFRTGU2UXVWU215bjdZMENpQ0wwYmdGaVJJbVdvenVrN01DTzdMVjZkMUNGTHB1c20zRFc3bnZyUi1MVXA1TUQxdGx2anVJQV9wcmFLcFVkYkVzY011VkVCWlNwSy0wZV9WNEY2eDBMZHRHcW1sNWFQb3ZzQUxjdUxJc2lra3ZnSXY0UFoxMDFj?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Clínica de estética amplia atuação e passa a oferecer saúde integrada</h3>
+          <div class="credito"><span class="frescor hoje">🟢 01/12</span><span>Portal do Val · notícia local</span></div>
+          <p class="texto">A Clínica Belavie anunciou que amplia a atuação para saúde integrada e estética. É um caminho que aparece em várias cidades: a clínica deixa de ser só o lugar do procedimento e passa a reunir outros cuidados.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Saúde integrada&rdquo; é juntar, no mesmo lugar ou na mesma rede, profissionais de áreas diferentes, como nutrição, fisioterapia e estética, cuidando da mesma paciente.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> você não precisa contratar ninguém para isso. Pode começar com uma parceria: a nutricionista ou a fisioterapeuta que já atende as suas pacientes. Cada uma indica a outra, com regra combinada.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPSWJMS1FnZzFVZFRkTG05SVlVOUhBNnRrLUtoUkhMckltMnNGclNrWEJfZ2NEc3dwNEF4emc5R3pLbm9BRmd1RnY3T3JHbF84V1Z4SmpNd0VQY0FUdmtwSFB6THAtekhEN2hBdEFjNDdWeFlIcmJ3R0swNTAxNnBzZ3V1dXJzZExIWEFEd1I0aU9QcmpvTi1weWl5Sk1OTVFVMm5V?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Seis dicas para usar inteligência artificial na rotina do pequeno negócio</h3>
+          <div class="credito"><span class="frescor">🟡 24/11</span><span>GZH</span></div>
+          <p class="texto">Um jornal gaúcho publicou um guia prático de inteligência artificial para quem tem negócio pequeno. Em outubro, outro jornal listou dez cuidados para usar a mesma tecnologia sem pôr a reputação do negócio em risco.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Na prática, a inteligência artificial ajuda a escrever um rascunho: a legenda do post, a mensagem de lembrete, a resposta para a pergunta que toda paciente faz. Quem confere e assina é você.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> use para ganhar tempo no texto, nunca para prometer resultado nem para falar de saúde no seu lugar. Leia tudo antes de mandar para a paciente.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxNOHVvOWs0Rmt1Qnd1ckYzWEp4c3h0dUFwcEdhSFdOZHVEbGpWSmwyUS01X0xCTlhzTFJrcDFmczZpNmRwT1p5QUxQb3RoelFMQU00bFBnNG5zbXFHSW03OUVHdmVLRndKdWhCcFVLVVdtWXllMU1TQjFwWTlPMG55alhpUDZHQkt1QUs0RDhGUWUzWlU5ZDRXS01lZ3ZZNWROem9jakI4NUtfZl83THFvZ0NsX1d1MWlRaERJV2Y2NzgwOEVWTGlXZS1fV2xHZFFPRllWVUVVXzRCa0o1eTFUZG9yYjduZnNodlU2QllqTUtKemliMGVaRlNR?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>O setor de beleza fatura bilhões, mas muita clínica ainda anota tudo no caderno</h3>
+          <div class="credito"><span class="frescor">🟡 05/10</span><span>O Globo</span></div>
+          <p class="texto">Reportagem de outubro mostrou que, apesar do tamanho do setor, a gestão de salões e clínicas ainda é feita, em boa parte, no caderno. A matéria volta a fazer sentido agora, com o mês mais corrido do ano começando.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Gestão&rdquo; é o controle do dia a dia: quem marcou, quem pagou, quem fez o quê e quando. No caderno, a informação existe, mas não chama você quando uma paciente some.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> não precisa jogar o caderno fora. Basta uma coluna a mais: a data da última visita. É ela que mostra quem está há tempo demais sem aparecer.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxPWWVWTV9JYUh0UlFsM0pEMTZJcHV4RlJQVzRZWWRYenhrSHhVamp2NTdzcWVQRnk4Qzd6aTlvcW5mTlhUOUdZNUNUMENaV1NpZjBqd0NBNnZ6WV9qYWFxSnRnaDRYY3E5c01leHQzN2xsS0w4TFR0Y1hQZzFNUjV1SmJ0bzhlSk9HVnlPSHpMWUZXdVF1VnVLaUtFMnVJNGhTVm1qZk5hNkoyLVQ3anpNWWcyNmZSQmstSVdCSzVjYXk3bTVSMUNrQTIyRzRHZVQwWUVHY0pHX0lFa3lPWFdHQWRNd0lUbVZTb2NGRjlncDNZT3JycVHSAYQCQVVfeXFMUFJqN1FoUTdaOWNPdFZRWm1yZ3JnTHR4NVMzZWRKYms4NTZzNGtybXJ0Xy1sbjF2NUI2X2hNdld4Yzh5cUlxTGJwNUMxSm9YLUFKQTBxM0RhWDFjMWZYYXdkQXFsdElsdEMyRTdzVWtmYlpscjFOTDd5MmhuV3g0ejZ5TjBmM0dtODdKTHhRTzh0QUNWMWdwTWxNa3JTaUlJTTZSVUZTc1U2aFNMeTVzdUM3UnpKbWRUUk5XWk10ZEQ1dWJWWklrQmJ5eHk2c1BBUWpSV1dOM1ROMmduc281QTNTTmV5NU1zb1BhdUprRVcyRXFYRzFXVWJIZk5xemNFWjZpUkw?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Mesmo com a inteligência artificial em alta, a indicação continua movendo o comércio local</h3>
+          <div class="credito"><span class="frescor">🟡 23/09</span><span>Boqnews · Baixada Santista</span></div>
+          <p class="texto">Um jornal da Baixada Santista mostrou que, em tempos de inteligência artificial, a indicação de quem já é cliente segue movimentando os negócios da região.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Indicação&rdquo; é o boca a boca: a pessoa que já foi atendida conta para outra onde foi e como foi. É a propaganda que ninguém compra.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a tecnologia muda o jeito de responder, mas a pergunta da paciente nova continua a mesma: &ldquo;alguém que eu conheço já foi lá?&rdquo;. Saiba quem, entre as suas pacientes, costuma responder &ldquo;sim, eu&rdquo;.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxPMWZBRW9GRFhTelM3X1JPa3cxWEs5MW5mc09aX0pxcFg1QjZVU1JsRVFUbk14dS1YSGpwSVFxMlZna0xsVWtqSmsxX0p1bVpUX2ZvX25EY2FCQzhJMnFxSnRzTEdZdGNELU5CREg2MDh3X0J4YTVYUWdsSnUzR25VdHRTOG4wZXRldXRuckh4dklBbHktc1hDMk5TRHRUV3hFOXlwTmxRc0VoS2FHcUgzWmVBSEYyaTA?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="trazer">
+    <div class="titulo"><span class="n">03</span><h2>Como trazer paciente nova</h2><span class="fio"></span></div>
+    <p class="abertura">A sua paciente não é atendida só por você. Quem cuida dela em outra área também pode trazer a próxima.</p>
+
+    <p class="texto">Pense na sua paciente de pele. Ela provavelmente tem uma nutricionista, uma cabeleireira, talvez uma personal ou uma fisioterapeuta. Cada uma dessas profissionais ouve, toda semana, a pergunta &ldquo;você conhece alguém bom para…?&rdquo;.</p>
+
+    <p class="texto">A clínica que ampliou para saúde integrada, no recorte 02, fez isso debaixo do mesmo teto. Você pode fazer parecido sem obra: com uma parceria combinada com duas ou três profissionais de confiança, de áreas que não disputam a mesma paciente com você.</p>
+
+    <p class="texto"><b>Como combinar, em três pontos.</b> Uma indica a outra só quando faz sentido para a paciente. Cada uma sabe exatamente o que a outra faz e não faz. E as duas se avisam quando alguém chegou pela indicação, para agradecer.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Parceria&rdquo;, aqui, não é sociedade nem contrato. É um combinado entre colegas: &ldquo;eu falo de você para as minhas pacientes, você fala de mim para as suas, e a gente se avisa&rdquo;. Antes de oferecer qualquer agradecimento em troca, confira a regra do seu conselho profissional.</p></div>
+  </section>
+
+  <!-- ═════════ 04 ═════════ -->
+  <section class="materia" id="voltar">
+    <div class="titulo"><span class="n">04</span><h2>Como fazer a paciente voltar</h2><span class="fio"></span></div>
+    <p class="abertura">O caderno guarda tudo, mas não avisa quem sumiu. Esta semana é a hora de procurar essas pacientes.</p>
+
+    <p class="texto">A segunda parte do décimo terceiro deve cair até sexta, dia 18, como contamos na segunda-feira. É a última leva de dinheiro novo antes do Natal. Quem decide primeiro onde gastar é quem já conhece você e só precisa de um lembrete.</p>
+
+    <p class="texto"><b>O primeiro passo é achar quem sumiu.</b> Abra o caderno, a agenda ou o histórico do WhatsApp. Separe as pacientes que fizeram pelo menos um procedimento e não aparecem há mais de três meses.</p>
+
+    <div class="olho">
+      <p>&ldquo;Quem já confiou em você uma vez está mais perto de voltar do que qualquer pessoa nova está de chegar.&rdquo;</p>
+      <span class="quem">A regra da recepção para dezembro</span>
+    </div>
+
+    <p class="texto"><b>A mensagem certa é pessoal, não promoção.</b> &ldquo;Oi, Paula, aqui é a [seu nome]. Faz um tempo que você fez a limpeza de pele com a gente. Como está a sua pele? Se quiser cuidar antes das festas, tenho horários na semana do dia 14&rdquo;. Uma mensagem só. Se ela não responder, anote e não insista na mesma semana.</p>
+
+    <p class="texto"><b>E a lista da Black Friday?</b> Na semana que vem ela completa catorze dias. É a segunda conferência: quem já fez a segunda sessão e quem ainda não tem data.</p>
+  </section>
+
+  <!-- ═════════ 05 ═════════ -->
+  <section class="materia" id="postar">
+    <div class="titulo"><span class="n">05</span><h2>O que postar esta semana</h2><span class="fio"></span></div>
+    <p class="abertura">Três ganchos prontos. Todos mostram o que a clínica nova da esquina ainda não tem: história e gente que fala bem de você. Use do seu jeito, sem prometer resultado e sem mostrar paciente sem autorização.</p>
+
+    <div class="nota">
+      <div class="r">Gancho 1 · Reels</div>
+      <p class="texto">&ldquo;Quem cuida de você além de mim.&rdquo; Trinta segundos apresentando uma profissional parceira, com a autorização dela: o nome, o que ela faz e por que você confia nela. Fecho: &ldquo;cuidado bom é cuidado em rede&rdquo;.</p>
+    </div>
+
+    <div class="nota">
+      <div class="r">Gancho 2 · Carrossel</div>
+      <p class="texto">&ldquo;Cinco perguntas para fazer antes de escolher onde fazer o seu procedimento.&rdquo; Cartões: quem vai fazer e qual o registro; como é a avaliação; o que acontece depois da sessão; com quem falar se tiver dúvida; quem você conhece que já foi. Último cartão: as suas respostas a cada uma. Sem citar nenhuma outra clínica.</p>
+    </div>
+
+    <div class="nota">
+      <div class="r">Gancho 3 · Story</div>
+      <p class="texto">Caixinha de perguntas: &ldquo;Quem te indicou para cá?&rdquo;. Com a autorização das duas, mostre algumas respostas e agradeça a madrinha pelo nome. É um obrigado público e, ao mesmo tempo, lembra a todas que indicar é bem-vindo.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 06 — aguardando validação do André ═════════ -->
+  
+
+  <!-- ═════════ 07 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">07</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="abertura">Cada afirmação desta edição vem de uma destas fontes. O que não deu para confirmar está logo abaixo, com o mesmo destaque.</p>
+
+    <ol class="src">
+      <li><b>Vero Notícias, 18/11/2026</b> — &ldquo;Setor de beleza representa 34% das marcas de maior crescimento no Brasil&rdquo;, via Google Notícias. Capa, seção 01 e números. <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTWpPN2pTWG5oUFI1a1ctWFltU3BPelVMeU5GR3JtQmVVbk5kRjZZV08zV09yUHlSa0FHWVF4Y3lWbG9NSkQ1MmFLNURvaHFaU1Ewc21GLTlPQ3RnRTJwU0J4SmdYTG9yM1NqbGd5bVBlS1k0X3hDV09IWGFDNFdXb0pPWUFWUlg3YksxZlFlYmNfZXV0YVJiaTNzVkdPYmlXVW12WGhNQVlBdw?oc=5">clique aqui para ler</a></li>
+      <li><b>Agência Sebrae de Notícias, 16/01/2026</b> — &ldquo;A cada hora, 27 negócios de beleza são abertos no país. Crescimento foi de 18,5% em 2025&rdquo;, via Google Notícias. Seção 01 e números. <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxOd3hpdHdOWXFMZGJEN2xLZ0MyWGlGRjBld3JJdU1fTXBEd0RTYll0ZTRQNWZSVlVIdDRRUXlxajdXc1FpWDZ3MnRsd3RQeHJBS0hPUEkzQzJOZGFUbnZjUTdoOGtQUTRWQ1NwMVRMeHN2bnVISVVrNnlkMjdyTklPaExLNVhaMlhrRHlBYUEtQlJIdjdHZTZtbXpUbFlCWXZlQ3RXT3NoR0FpTDlLUU1RamttTTk1V1ltWWpnVVZQRWVWVE4tdXBlQ1NmV3hRQ1pHRmc?oc=5">clique aqui para ler</a></li>
+      <li><b>Panorama GO Comunicação, 01/09/2026</b> — &ldquo;Brasil é o 3º maior mercado de estética do mundo, aponta BCG&rdquo;, via Google Notícias. Seção 01 e números. <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPb3ZlWHhMazZIZkFpb01oUnMzbTRvM1JRdDdBYzNzQkt4emFKMmZYakd3TzdnOTVWbmwzWEY3MEoyX2doS1JSY21WRldSR2dXdWt5LTdQRGZWVHRydnZJU3ZWLWRlZm1DbC1WYWZOdjJBSHBNcVRsMGZUN1FCajNOeHFCZjdHSGs5dXljMnowbFVkRzktdkpkelZfaXNsUQ?oc=5">clique aqui para ler</a></li>
+      <li><b>Campinas Café, 02/12/2026</b> — &ldquo;Tecnologia brasileira, ambição global: VYDENCE acelera nova fase para disputar o futuro da medicina estética&rdquo;, via Google Notícias. Recorte 01. <a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxPTUx5N2FnOUxibFV1dWd6UUpGXzRMS29mME9Ic0ZXRjlKbVFmTzgxVUVtZlZONlNKSXhhR05VUThnWGtSWVUwRTN0TGM5X09hdy1tQ25FcEFRTGU2UXVWU215bjdZMENpQ0wwYmdGaVJJbVdvenVrN01DTzdMVjZkMUNGTHB1c20zRFc3bnZyUi1MVXA1TUQxdGx2anVJQV9wcmFLcFVkYkVzY011VkVCWlNwSy0wZV9WNEY2eDBMZHRHcW1sNWFQb3ZzQUxjdUxJc2lra3ZnSXY0UFoxMDFj?oc=5">clique aqui para ler</a></li>
+      <li><b>Portal do Val, 01/12/2026</b> — &ldquo;Clínica Belavie amplia atuação em saúde integrada e estética&rdquo;, via Google Notícias. Recorte 02 e seção 03. <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPSWJMS1FnZzFVZFRkTG05SVlVOUhBNnRrLUtoUkhMckltMnNGclNrWEJfZ2NEc3dwNEF4emc5R3pLbm9BRmd1RnY3T3JHbF84V1Z4SmpNd0VQY0FUdmtwSFB6THAtekhEN2hBdEFjNDdWeFlIcmJ3R0swNTAxNnBzZ3V1dXJzZExIWEFEd1I0aU9QcmpvTi1weWl5Sk1OTVFVMm5V?oc=5">clique aqui para ler</a></li>
+      <li><b>GZH, 24/11/2026</b> — &ldquo;6 dicas práticas para usar inteligência artificial na rotina de pequenos negócios&rdquo;, via Google Notícias. Recorte 03. <a href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxNOHVvOWs0Rmt1Qnd1ckYzWEp4c3h0dUFwcEdhSFdOZHVEbGpWSmwyUS01X0xCTlhzTFJrcDFmczZpNmRwT1p5QUxQb3RoelFMQU00bFBnNG5zbXFHSW03OUVHdmVLRndKdWhCcFVLVVdtWXllMU1TQjFwWTlPMG55alhpUDZHQkt1QUs0RDhGUWUzWlU5ZDRXS01lZ3ZZNWROem9jakI4NUtfZl83THFvZ0NsX1d1MWlRaERJV2Y2NzgwOEVWTGlXZS1fV2xHZFFPRllWVUVVXzRCa0o1eTFUZG9yYjduZnNodlU2QllqTUtKemliMGVaRlNR?oc=5">clique aqui para ler</a></li>
+      <li><b>DComercio, 24/10/2026</b> — &ldquo;10 dicas para usar inteligência artificial sem colocar a reputação do negócio em risco&rdquo;, via Google Notícias. Recorte 03. <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZTZ5TlJRSHdvaUk2X3BiZkQ5RExWOTN0MV9jR1dOQU9EV2VnQkFna1JQSWprMDQ1cU01RkJvMkUxZ2J2S2ttQUU1dW9oTzRrZ1BxTzJvNzlJSEZ2UklsY0laWHpWMkNIQnlPVFRKRE5kYWZYREZhMzhCT0RsSzdzVDhFUUhRRE05cjZtLXpvMXdnV3RXd1hZTXpqLXM4VFFVVmJkS0Y2WWllY01HODFMYTFtcXFLVWFPRG9fWXFMcTZXZw?oc=5">clique aqui para ler</a></li>
+      <li><b>O Globo, 05/10/2026</b> — &ldquo;Setor de beleza fatura bilhões, mas gestão de salões e clínicas ainda é feita no caderno&rdquo;, via Google Notícias. Recorte 04 e seção 04. <a href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxPWWVWTV9JYUh0UlFsM0pEMTZJcHV4RlJQVzRZWWRYenhrSHhVamp2NTdzcWVQRnk4Qzd6aTlvcW5mTlhUOUdZNUNUMENaV1NpZjBqd0NBNnZ6WV9qYWFxSnRnaDRYY3E5c01leHQzN2xsS0w4TFR0Y1hQZzFNUjV1SmJ0bzhlSk9HVnlPSHpMWUZXdVF1VnVLaUtFMnVJNGhTVm1qZk5hNkoyLVQ3anpNWWcyNmZSQmstSVdCSzVjYXk3bTVSMUNrQTIyRzRHZVQwWUVHY0pHX0lFa3lPWFdHQWRNd0lUbVZTb2NGRjlncDNZT3JycVHSAYQCQVVfeXFMUFJqN1FoUTdaOWNPdFZRWm1yZ3JnTHR4NVMzZWRKYms4NTZzNGtybXJ0Xy1sbjF2NUI2X2hNdld4Yzh5cUlxTGJwNUMxSm9YLUFKQTBxM0RhWDFjMWZYYXdkQXFsdElsdEMyRTdzVWtmYlpscjFOTDd5MmhuV3g0ejZ5TjBmM0dtODdKTHhRTzh0QUNWMWdwTWxNa3JTaUlJTTZSVUZTc1U2aFNMeTVzdUM3UnpKbWRUUk5XWk10ZEQ1dWJWWklrQmJ5eHk2c1BBUWpSV1dOM1ROMmduc281QTNTTmV5NU1zb1BhdUprRVcyRXFYRzFXVWJIZk5xemNFWjZpUkw?oc=5">clique aqui para ler</a></li>
+      <li><b>Boqnews, 23/09/2026</b> — &ldquo;Em tempos de inteligência artificial, indicações movimentam negócios na Baixada Santista&rdquo;, via Google Notícias. Recorte 05. <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxPMWZBRW9GRFhTelM3X1JPa3cxWEs5MW5mc09aX0pxcFg1QjZVU1JsRVFUbk14dS1YSGpwSVFxMlZna0xsVWtqSmsxX0p1bVpUX2ZvX25EY2FCQzhJMnFxSnRzTEdZdGNELU5CREg2MDh3X0J4YTVYUWdsSnUzR25VdHRTOG4wZXRldXRuckh4dklBbHktc1hDMk5TRHRUV3hFOXlwTmxRc0VoS2FHcUgzWmVBSEYyaTA?oc=5">clique aqui para ler</a></li>
+      <li><b>Itatiaia, 16/11/2026</b> — &ldquo;13º salário deve movimentar quase R$ 400 bilhões na economia em 2026&rdquo;: segunda parcela antecipada para 18 de dezembro porque o dia 20 cai num domingo. Seção 04. <a href="https://www.itatiaia.com.br/economia/13o-salario-deve-movimentar-quase-r-400-bilhoes-na-economia-em-2026/">clique aqui para ler</a></li>
+      <li><b>Edição Nº 073 deste dossiê, 02/12/2026</b> — a compra de uma empresa de atendimento com inteligência artificial por uma agência de anúncios para clínicas e a lista da Black Friday. Seções 01 e 04.</li>
+    </ol>
+
+    <div class="traduz"><span class="r">O que não deu para confirmar</span><p>Lemos o título e a chamada das reportagens, não o texto completo; os links passam pelo Google Notícias. Não confirmamos a metodologia do levantamento dos trinta e quatro por cento: quantas marcas, que período, quem fez. O dado do terceiro maior mercado vem de um portal que cita a consultoria; não lemos o estudo original. Da VYDENCE e da Clínica Belavie, sabemos o que diz o título: não confirmamos valores, prazos nem quais serviços entram. O número do Sebrae se refere a 2025, não a 2026. Os exemplos de mensagem são modelos, não resultados medidos.</p></div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <section class="materia" id="fecho">
+    <p class="texto">Para fechar, a ideia do começo: <b>preço, aparelho e robô se compram prontos. Uma rede de pacientes que indicam você, não.</b> Com mais clínicas abrindo, é essa rede que separa a sua agenda da agenda da vizinha.</p>
+  </section>
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 074 · quarta-feira, 2 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
