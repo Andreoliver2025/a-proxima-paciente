@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 073 · Responder rápido virou o mínimo. Ser lembrada é o que faz a paciente voltar</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up · edição da semana</div>
+    <h1>Quem vende anúncio para clínica agora também quer responder a sua paciente com robô. Responder rápido virou o mínimo. Ser lembrada é o que faz ela voltar.</h1>
+    <p class="chamada">Uma agência que faz anúncio para dentistas anunciou a compra de uma empresa de inteligência artificial que atende pelo WhatsApp. Trazer a paciente e responder a primeira mensagem estão virando um pacote pronto, vendido junto. O que não vem no pacote é o que acontece depois da primeira sessão. É disso que esta edição trata.</p>
+    <div class="dateline">Edição Nº 073 · quarta-feira, 2 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#movimento">O movimento da semana</a><div class="d">Anúncio e robô de atendimento passam a ser vendidos juntos. O que isso muda para quem tem clínica.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Quatro recortes: a compra, o prêmio que vira jogo, a paciente que marca à noite e o cliente indicado que confere antes de ligar.</div></li>
+      <li><a href="#trazer">Como trazer paciente nova</a><div class="d">A indicação abre a porta, mas a paciente indicada confere você antes de mandar a primeira mensagem.</div></li>
+      <li><a href="#voltar">Como fazer a paciente voltar</a><div class="d">Uma semana depois da Black Friday: o primeiro balanço de quem já tem a segunda sessão marcada.</div></li>
+      <li><a href="#postar">O que postar esta semana</a><div class="d">Três ganchos prontos: um reels, um carrossel e um story.</div></li>
+    </ol>
+    
+    <ol style="counter-reset:sm 6;border-top:0;margin-top:0">
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+
+    <p class="abertura">Na segunda-feira, saiu o anúncio de que uma agência especializada em anúncio para dentistas comprou uma empresa de inteligência artificial que atende paciente. O título fala em &ldquo;ampliar o uso de inteligência artificial na odontologia&rdquo;.</p>
+
+    <p class="texto capitular">Na prática, isso junta duas pontas que antes eram separadas. Uma empresa traz a paciente pelo anúncio. A outra responde a mensagem dela, a qualquer hora, com um programa que conversa e marca horário. Agora, as duas coisas tendem a ser vendidas num pacote só.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>responder rápido virou o mínimo.</b> Quando qualquer clínica pode ter um robô respondendo às onze da noite, isso deixa de ser o que diferencia você. O que continua sendo seu é o que acontece depois da primeira sessão: lembrar da paciente, chamar de volta e ser lembrada quando a amiga dela perguntar &ldquo;onde você fez?&rdquo;.</p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <p class="texto"><b>Não é um fato isolado.</b> Em julho, uma empresa de atendimento para clínicas anunciou investimento de milhões em inteligência artificial. Em setembro, uma empresa que vende linhas de WhatsApp disse ter sido pega de surpresa pela procura por robôs de atendimento, como contamos na edição de segunda passada. Agora, quem faz anúncio compra quem responde. É a terceira peça da mesma fila.</p>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Agente de inteligência artificial&rdquo;, nesses anúncios, é um programa que lê a mensagem da paciente no WhatsApp, responde e marca na agenda sozinho. &ldquo;Agência de performance&rdquo; é a empresa que você paga para fazer anúncio no Instagram e no Google e trazer gente nova.</p></div>
+
+      <p class="texto"><b>Por que isso é com você.</b> Se você paga alguém para fazer anúncio, é provável que receba, nos próximos meses, a oferta do robô junto. Pode ser útil: a paciente que manda mensagem à noite e ninguém responde costuma procurar outro lugar. Mas o robô resolve a primeira conversa. Ele não sabe que a Carla fez a primeira sessão há sete dias e ainda não marcou a segunda.</p>
+
+      <div class="olho">
+        <p>&ldquo;O robô responde a mensagem. Quem faz a paciente voltar é alguém que lembra dela.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>A ligação com a indicação.</b> Paciente que chega pelo anúncio ainda não conhece você. Paciente que chega indicada já chega com a confiança de uma amiga. As duas podem ser bem atendidas por um robô na primeira mensagem. Só uma delas costuma trazer a próxima: a que foi bem cuidada depois e voltou.</p>
+
+      <p class="texto"><b>Os limites.</b> A notícia saiu num espaço de conteúdo de divulgação de um grande jornal, escrito a partir de informação da própria empresa. Não confirmamos valor, prazo nem o que muda para as clínicas que já são clientes. Usamos aqui a direção do movimento, não os detalhes da compra.</p>
+
+      <p class="texto"><b>O que isso continua.</b> Na quarta passada, a pauta era a lista das pacientes novas da Black Friday, com a segunda data já marcada. Hoje faz uma semana. Esta edição mostra que trazer e responder estão ficando automáticos, e propõe olhar para a parte que não fica: quem dessa lista já voltou.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Quatro recortes. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">1 semana</div><div class="lbl">desde a <b>Black Friday</b>, sexta-feira, 27 de novembro</div></div>
+      <div class="numero"><div class="big">33%</div><div class="lbl">dos pacientes <b>preferem marcar antes das 9h ou depois das 18h</b>, segundo estudo de uma plataforma de agendamento</div></div>
+      <div class="numero"><div class="big">13%</div><div class="lbl">preferem <b>marcar no fim de semana</b>, pelo mesmo estudo</div></div>
+      <div class="numero"><div class="big">74%</div><div class="lbl">dos <b>clientes indicados</b> pesquisam o profissional na internet antes do primeiro contato, numa pesquisa sobre advocacia</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Agência de anúncio para dentistas compra empresa que atende paciente com inteligência artificial</h3>
+          <div class="credito"><span class="frescor hoje">🟢 30/11</span><span>Estadão Blue Studio · conteúdo de divulgação</span></div>
+          <p class="texto">Uma agência que faz anúncio só para clínicas odontológicas, presente em sete países, anunciou a compra de uma empresa de inteligência artificial para atendimento. O título diz que a compra amplia o uso dessa tecnologia na odontologia.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Comprar uma empresa&rdquo;, aqui, quer dizer juntar dois serviços. Quem trazia a paciente pelo anúncio passa a oferecer também o programa que responde a mensagem dela.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> se você paga anúncio, pergunte o que acontece com a paciente depois da primeira mensagem respondida. Quem anota de onde ela veio? Quem chama de volta quem não marcou? Essas respostas importam mais do que a velocidade do robô.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNRVkyNUxhdWhid0g3Sjk5SjU0MThRRUtBRk5mMC13SmZkYnE5TFdRbGlVREo2UXloUDNZUWphbWotbjI5U2E4UkF6d1B5OV9zSGZES0hEZm1XUC1jY2FScWk0eVBjaDFQU3FDdDZPQkNYdVZrb05ZNjJydE41S3BEanJBUUhrWU4xS2Rqdmg2dkdESnY2Sk1aS2g0RktxM1lyNlo0R1BYamtEc1V3eW5uRng5V28wV2hMM3A1czhKZmF4RVpwd3JZ?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Rede de restaurantes transforma o programa de fidelidade em jogo, e o prêmio é um objeto exclusivo</h3>
+          <div class="credito"><span class="frescor hoje">🟢 01/12</span><span>Sopa Cultural</span></div>
+          <p class="texto">O Spoleto aposta em missões e níveis no programa de fidelidade. Segundo o título da notícia, o prêmio da vez é um jogo americano exclusivo da marca, aquele forro de mesa. Não é desconto: é um objeto que só tem quem participou.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Gamificação&rdquo; é transformar a volta do cliente num jogo: cumprir pequenas tarefas, subir de nível e ganhar um reconhecimento. Na clínica, seria a paciente saber quais são os passos e o que acontece quando ela cumpre cada um.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> o agradecimento a quem volta ou indica não precisa ser dinheiro nem desconto. Um mimo com a cara da sua clínica, com regra clara e sem prometer resultado, também marca. Confira antes a regra do seu conselho sobre brinde e indicação.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOQV8xNkNJN1EyWWxncExFVkVFN09NYjk4VDZWRWF1aG9MMWd1a3BrdkRQNEg1dEN0ZC1EMEpsV3RrSm1OS1FIRmgxLXdienZsd0M4aHU5enM1VGtQX2t0bDltd1VZcnZSMkVvYldlTDAzUTY3clREV0t6U2ZXWHdJMndnZllEaW5kWVBnZnBlV2FGX2FwLU1fZXdhUnkzOGd5dGlZQ1lQOE5rVWJNTEptTzZLcTktdXZnaXNfRjBFdTFWYVp2WS1hQkVRMV8?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Um em cada três pacientes prefere marcar consulta antes das nove ou depois das seis da tarde</h3>
+          <div class="credito"><span class="frescor antes">🟡 2026</span><span>Medicina S/A · estudo de uma plataforma de agendamento online</span></div>
+          <p class="texto">Um estudo divulgado por uma plataforma de agendamento de consultas aponta que 33% dos pacientes preferem marcar fora do horário comercial. É justamente a hora em que a recepção da maioria das clínicas está fechada.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Fora do horário comercial&rdquo;, no estudo, é antes das 9h ou depois das 18h. É a paciente que só consegue pensar em si quando sai do trabalho ou põe o filho para dormir.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> é por isso que o robô que responde à noite está sendo vendido. Antes de contratar um, veja quantas mensagens chegaram depois das 18h na última semana e quanto tempo levaram para ser respondidas. É a medida mais simples do problema.</p>
+          <div class="link"><a href="https://medicinasa.com.br/doctoralia-panorana-2026/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Na advocacia, o cliente indicado também pesquisa o profissional na internet antes de ligar</h3>
+          <div class="credito"><span class="frescor antes">🟡 2025–2026</span><span>Migalhas · artigo de opinião · e Jornal Tribuna</span></div>
+          <p class="texto">Um artigo sobre escritórios de advocacia cita pesquisa com três mil consumidores: 74% dos clientes que chegaram indicados pesquisaram o escritório na internet antes do primeiro contato. Nesta terça, outro jornal noticiou que muitos consumidores consultariam a inteligência artificial antes de procurar um advogado.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>A amiga indica, mas a pessoa confere. Ela abre o seu Instagram, procura o seu nome no Google ou pergunta para um programa de inteligência artificial. Se o que encontra é pouco ou confuso, a indicação esfria.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> não é dado de clínica, mas a lógica é a mesma. A paciente indicada vai olhar o seu perfil antes de mandar mensagem. Confira hoje se ali está claro quem você é, qual o seu registro e como marcar.</p>
+          <div class="link"><a href="https://www.migalhas.com.br/depeso/454372/a-ia-ja-pesquisou-o-seu-escritorio-e-o-que-ela-encontrou">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="trazer">
+    <div class="titulo"><span class="n">03</span><h2>Como trazer paciente nova</h2><span class="fio"></span></div>
+    <p class="abertura">A indicação abre a porta. Mas, antes de bater, a paciente indicada dá uma olhada pela janela.</p>
+
+    <p class="texto">Quando a amiga diz &ldquo;faz com a Dra. Ana, ela é ótima&rdquo;, a conversa não termina ali. A pessoa indicada abre o perfil, procura o nome e, cada vez mais, pergunta para um programa de inteligência artificial. O que ela encontra decide se a indicação vira mensagem ou fica no esquecimento.</p>
+
+    <p class="texto">Três coisas ajudam a indicação a chegar inteira. Seu nome completo e seu registro profissional visíveis no perfil. Uma explicação simples de como marcar, com o número certo. E um jeito fácil de quem indica passar o seu contato adiante, como uma mensagem pronta que ela só encaminha.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Mensagem pronta para encaminhar&rdquo; é um texto curto com o seu nome, o que você faz e o link do seu WhatsApp. A paciente satisfeita manda para a amiga sem precisar explicar nada.</p></div>
+
+    <p class="texto">E pergunte sempre, na primeira mensagem: &ldquo;como você chegou até a gente?&rdquo;. Na semana passada, essa pergunta entrou na recepção para a Black Friday. Ela vale o ano todo. Se a resposta for um nome, mande o obrigado para quem indicou na mesma semana.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>Hoje, abra o seu perfil no celular como se fosse uma paciente que nunca ouviu falar de você. Em dez segundos dá para saber quem você é, onde fica e como marcar? Se não, ajuste a primeira linha da apresentação.</p></div>
+  </section>
+
+  <!-- ═════════ 04 ═════════ -->
+  <section class="materia" id="voltar">
+    <div class="titulo"><span class="n">04</span><h2>Como fazer a paciente voltar</h2><span class="fio"></span></div>
+    <p class="abertura">Faz uma semana da Black Friday. É a hora de olhar a lista e ver quem já tem a segunda sessão marcada.</p>
+
+    <p class="texto">Na edição passada, a proposta foi anotar cada paciente nova da Black Friday numa folha, com a segunda data já marcada. Os números do comércio mostravam que quem chega nessa data volta menos do que quem chega num mês comum. Sete dias depois, a lista mostra onde está o buraco.</p>
+
+    <div class="olho">
+      <p>&ldquo;Paciente sem a próxima data marcada é paciente que ainda não decidiu voltar.&rdquo;</p>
+      <span class="quem">A regra da recepção para dezembro</span>
+    </div>
+
+    <p class="texto"><b>Quem tem a segunda data:</b> mande o lembrete dois dias antes, com dia e hora. Simples e no prazo.</p>
+
+    <p class="texto"><b>Quem não tem:</b> uma mensagem pessoal, com o nome dela e o procedimento que fez. &ldquo;Oi, Bia, aqui é a [seu nome]. Como você ficou depois da sessão da semana passada? Quer que eu reserve um horário para a próxima?&rdquo;. Sem &ldquo;últimas vagas&rdquo;, sem pressa inventada.</p>
+
+    <p class="texto"><b>Quem saiu muito satisfeita:</b> depois da segunda sessão, e não antes, o convite para indicar, com a mensagem pronta para encaminhar. Agradecimento com regra clara, sem cobrança para a paciente e respeitando o seu conselho.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>Essa mensagem pessoal é o que um robô de primeira conversa não faz sozinho: ele não sabe quem fez o quê, quando, e quem ainda não voltou. Para isso, alguém precisa lembrar da paciente, seja você, a recepção ou um sistema que guarde a história dela.</p></div>
+  </section>
+
+  <!-- ═════════ 05 ═════════ -->
+  <section class="materia" id="postar">
+    <div class="titulo"><span class="n">05</span><h2>O que postar esta semana</h2><span class="fio"></span></div>
+    <p class="abertura">Três ganchos prontos. Todos ajudam a paciente indicada a encontrar você e a confiar antes da primeira mensagem. Use do seu jeito, sem prometer resultado e sem mostrar paciente sem autorização.</p>
+
+    <div class="nota">
+      <div class="r">Gancho 1 · Reels</div>
+      <p class="texto">&ldquo;Uma amiga te indicou? Prazer, eu sou a [seu nome].&rdquo; Trinta segundos: quem você é, sua profissão e registro, o que você faz e o que não faz, e como marcar. Fecho: &ldquo;se ela te mandou aqui, ela confia em mim. Vem conhecer&rdquo;.</p>
+    </div>
+
+    <div class="nota">
+      <div class="r">Gancho 2 · Carrossel</div>
+      <p class="texto">&ldquo;O que acontece depois da sua primeira sessão aqui.&rdquo; Cartão 1: o título. Cartões 2 a 5: a mensagem do dia seguinte; os cuidados em casa; quando é a próxima sessão e por quê; como tirar dúvida fora do horário. Último: o seu nome, a sua profissão e o seu registro.</p>
+    </div>
+
+    <div class="nota">
+      <div class="r">Gancho 3 · Story</div>
+      <p class="texto">Enquete: &ldquo;Antes de marcar com alguém que te indicaram, você…&rdquo; Opções: &ldquo;olha o Instagram&rdquo; e &ldquo;marca direto&rdquo;. No story seguinte, mostre o que a pessoa encontra no seu perfil e onde fica o botão para marcar.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 06 — aguardando validação do André ═════════ -->
+  
+
+  <section class="materia" id="fecho">
+    <p class="texto">A ideia volta aqui, e é por ela que a edição fecha. Anúncio e robô de atendimento estão virando um pacote que qualquer clínica pode contratar. <b>Responder rápido virou o mínimo.</b> O que continua sendo seu é lembrar da paciente depois da primeira sessão. É isso que faz ela voltar, e é a paciente que volta que traz a próxima.</p>
+  </section>
+
+  <!-- ═════════ 07 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">07</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Tudo que está escrito acima saiu de uma destas fontes. O que não deu para confirmar está logo abaixo, com o mesmo destaque.</p>
+
+    <ol class="src">
+      <li><b>Estadão Blue Studio, 30/11/2026</b> — conteúdo de divulgação, via Google Notícias, anunciando a compra de uma empresa de inteligência artificial para atendimento por uma agência de anúncios para odontologia. Capa, seção 01 e recorte 01. <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNRVkyNUxhdWhid0g3Sjk5SjU0MThRRUtBRk5mMC13SmZkYnE5TFdRbGlVREo2UXloUDNZUWphbWotbjI5U2E4UkF6d1B5OV9zSGZES0hEZm1XUC1jY2FScWk0eVBjaDFQU3FDdDZPQkNYdVZrb05ZNjJydE41S3BEanJBUUhrWU4xS2Rqdmg2dkdESnY2Sk1aS2g0RktxM1lyNlo0R1BYamtEc1V3eW5uRng5V28wV2hMM3A1czhKZmF4RVpwd3JZ?oc=5">ver</a></li>
+      <li><b>Super Rádio Tupi, 2026</b> — &ldquo;Agência criada por dentista leva método a seis países&rdquo;. Perfil da agência: fundada em 2017 por um cirurgião-dentista, atua só em odontologia, com anúncio no Instagram e no Google e atendimento com apoio de inteligência artificial, presente no Brasil e em mais seis países. Recorte 01. <a href="https://www.tupi.fm/?p=2432139">ver</a></li>
+      <li><b>Sopa Cultural, 01/12/2026</b> — &ldquo;Spoleto aposta em gamificação e oferece jogo americano exclusivo como recompensa no programa de fidelidade&rdquo;, via Google Notícias. Outra matéria do mesmo portal descreve o programa reformulado com missões, níveis e recompensas. Recorte 02. <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOQV8xNkNJN1EyWWxncExFVkVFN09NYjk4VDZWRWF1aG9MMWd1a3BrdkRQNEg1dEN0ZC1EMEpsV3RrSm1OS1FIRmgxLXdienZsd0M4aHU5enM1VGtQX2t0bDltd1VZcnZSMkVvYldlTDAzUTY3clREV0t6U2ZXWHdJMndnZllEaW5kWVBnZnBlV2FGX2FwLU1fZXdhUnkzOGd5dGlZQ1lQOE5rVWJNTEptTzZLcTktdXZnaXNfRjBFdTFWYVp2WS1hQkVRMV8?oc=5">ver</a> · <a href="https://sopacultural.com/?p=137621">ver a reformulação</a></li>
+      <li><b>Medicina S/A, 2026</b> — cobertura de estudos de uma plataforma de agendamento online (Panorama das Clínicas e Hospitais 2026 e Perfil do Paciente Digital): 33% dos pacientes preferem agendar antes das 9h ou depois das 18h; 13% preferem o fim de semana. Conteúdo com apoio da própria empresa. Recorte 03 e painel de números. <a href="https://medicinasa.com.br/doctoralia-panorana-2026/">ver</a> · <a href="https://medicinasa.com.br/perfil-paciente-digital/">ver o perfil do paciente</a></li>
+      <li><b>Migalhas</b> — &ldquo;A IA já pesquisou o seu escritório. E o que ela encontrou?&rdquo;, artigo de opinião. Cita pesquisa de 2025 com três mil consumidores: 74% dos clientes indicados pesquisam o escritório na internet antes de contatá-lo. Recorte 04, painel de números e seção 03. <a href="https://www.migalhas.com.br/depeso/454372/a-ia-ja-pesquisou-o-seu-escritorio-e-o-que-ela-encontrou">ver</a></li>
+      <li><b>Jornal Tribuna, 01/12/2026</b> — &ldquo;Marketing jurídico em transformação: 46% dos consumidores consultariam IA antes de procurar um advogado&rdquo;, via Google Notícias. Recorte 04. <a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxQUENaM1JpZXdicnZRbVJtT0lBaHNSTGFmeFo1LXZKT05ycjJIWDBpNHVmclJUU0JIZ1dPbEJTVzA2Y3loUFMzN2Y3TzA1cjJrT0pKcEVudERSM2xTVnBLcmV2amZ0UG9OeGZJRXNKMmctVVlPOFdHUG1fc1VHOUlNdnlYNURET0JtOGpnWktsT0IxX2s4N01lRFpDd09aWXhZekFqMXhfRVhJQUR5LVpWM0dva3BZRC02alRjZDFSbURIZGNEcktUN3BzUTlxR1laUFlBdTB5ZzhCdw?oc=5">ver</a></li>
+      <li><b>Pequenas Empresas &amp; Grandes Negócios, 29/07/2026</b> — investimento de milhões em inteligência artificial para atendimento clínico. Seção 01, análise completa. <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxORzR0cV9pUTN5ZkE0TFUtSl9zNkVrTjZBVEw2emRQZGFPaEhIVXNLeUluNkVvdnZlTzIwUGY0X28tZmdWNzhIcDM3LWZmQTFPYXBycUVudjMwN3lyOFpZNmhMSnFYLXY4Zm1MTmd2NDFNc0VPa0xsekUxbEplZlljRExaRzFUdElQMFZRZzExcGJkblNnbUw1UHVqUkk0WFlZTlZ6bVJ2RE91MDRBLTk4M291RWJuX0VLSXpXbmZQbkFmLTBQeXlFODhKWFBSd1VT0gHfAUFVX3lxTFBHWDNHR3VVMWNnd2hULUlNSXNDRnBwSmlGWUtfS3lydEVXMURoVFpHbENxWjAwQm5fYnAwOXVLUmxHOXp1WGxMQ0hReTY1RFBUejJVMGNUNFp6N2hqdk51NVNwRGJhVzRERjRwbWpkQWR4UkctZTR4WWhndWNDNFZXc1l6QnpFcUE1QlRkSkhvcmxDNXFBZkRYQWNWcmFBdlFXUjFTaVR6V01FaGQyTzBaWlVzVTYtNnI0aUZpMkhNbDBSTVlDQnlWVVJNeXRrY2hab0JWRVg2Q3pBSnhGWkE?oc=5">ver</a></li>
+      <li><b>Publicação no Instagram, 17/09/2026</b> — a procura por robôs de atendimento no WhatsApp pegou de surpresa uma empresa de linhas virtuais. Já usada na edição Nº 069. Seção 01, análise completa. <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE50NzlTUG92UEFwemdKakFmVV9qclVMQjkwUkRaejIxSUN0ZkhuTkZ4MUlGMDJBMWlKemVpaVFoYjNMTk96OUpNQU5SVnNfczBkTWc?oc=5">ver</a></li>
+      <li><b>Data da Black Friday</b> — 27 de novembro de 2026, quarta sexta-feira do mês; a lista de pacientes novas vem da edição Nº 064. Painel de números e seções 04 e 06.</li>
+    </ol>
+
+    <div class="traduz">
+      <span class="r">O que não deu para confirmar</span>
+      <p>A compra do recorte 01 aparece só num conteúdo de divulgação, cujo texto completo não abriu; não confirmamos valor, data de fechamento nem o que muda para as clínicas clientes, e uma busca independente não achou outra reportagem sobre ela. O número de países da agência varia entre as fontes (seis países além do Brasil). Do recorte 02, só confirmamos o título da notícia; o detalhe do prêmio vem dele. Os números do recorte 03 vêm da base da própria plataforma de agendamento, em conteúdo com apoio dela; parte da imprensa fala em &ldquo;preferem marcar&rdquo; e parte em &ldquo;agendamentos feitos&rdquo;, e não ficou claro se o dado é de 2026 ou de anos anteriores, por isso usamos &ldquo;preferem&rdquo;. O dado de 74% é de advocacia, de um artigo de opinião, e a pesquisa original não foi localizada. O número de 46% da matéria do Jornal Tribuna não foi confirmado em outra fonte: a única pesquisa com 46% encontrada fala de advogados, não de consumidores. Por isso o número ficou fora do texto. Nenhum dado desta edição mede clínica de estética: a aplicação à clínica é leitura deste dossiê.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 073 · quarta-feira, 2 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
