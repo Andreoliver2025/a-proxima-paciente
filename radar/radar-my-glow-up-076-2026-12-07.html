@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 076 · A mensagem que volta na hora certa recupera quem sumiu</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up</div>
+    <h1>A mensagem que volta na hora certa já recupera quase metade de quem sumiu, pelo menos na cobrança</h1>
+    <p class="chamada">Uma reportagem de 4 de dezembro diz que programas de inteligência artificial que retomam a conversa com quem deve elevaram a recuperação para quarenta e oito por cento. A média histórica era quarenta e quatro. A paciente que sumiu da sua agenda não deve nada, mas também parou no meio de uma conversa.</p>
+    <div class="dateline">Edição Nº 076 · segunda-feira, 7 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#mudou">O que mudou</a><div class="d">Na cobrança, a conversa retomada por um programa passou a recuperar mais. O que isso ensina sobre a paciente que disse &ldquo;depois&rdquo;.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Cinco recortes: os quarenta e oito por cento da cobrança, o tratamento montado sob medida, a paciente que compara preço com ajuda da máquina, o pedido que chega da novela e um roteiro para pedir indicação.</div></li>
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="mudou">
+    <div class="titulo"><span class="n">01</span><h2>O que mudou</h2><span class="fio"></span></div>
+    <p class="abertura">Segundo reportagem publicada em 4 de dezembro, programas de inteligência artificial que conversam com quem está devendo elevaram a recuperação para quarenta e oito por cento. A média histórica, diz o mesmo título, era quarenta e quatro.</p>
+    <p class="texto capitular">Cobrança não é clínica, e a sua paciente não deve nada. Mas o mecanismo é parecido: uma conversa que parou no meio e alguém que precisa voltar a ela. O ganho, pelo que diz o título, veio de retomar essa conversa, não de uma oferta nova.</p>
+    <p class="texto">A ideia desta edição, que volta no fim: <b>quem some da agenda quase nunca disse &ldquo;não&rdquo;; disse &ldquo;depois&rdquo;. O que traz de volta é a mensagem que não esquece e não pressiona.</b></p>
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Agente de IA&rdquo; é um programa que responde e conversa sozinho, por mensagem, como se fosse alguém da recepção. Na cobrança, ele lembra a pessoa da conta, tira dúvida e combina um jeito de pagar, a qualquer hora.</p></div>
+      <p class="texto"><b>Por que importa para você.</b> Na clínica, &ldquo;depois&rdquo; aparece de três jeitos: o orçamento que parou em &ldquo;vou ver&rdquo;, o pacote que ficou na terceira sessão e a paciente que fazia retorno e não marcou mais. Em todos, a conversa não acabou. Só ninguém voltou a ela.</p>
+      <div class="olho">
+        <p>&ldquo;Paciente que sumiu não é paciente perdida. É conversa que ninguém retomou.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+      <p class="texto"><b>Os limites.</b> Lemos o título e a chamada da reportagem, não o texto inteiro. Não sabemos quem mediu, em quantas cobranças, nem se a diferença vem do programa ou de outra mudança. É um dado de cobrança, não de clínica: serve para mostrar a direção, não para prometer número na sua agenda.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Cinco recortes. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">48%</div><div class="lbl">de <b>recuperação de dívidas</b> com programas de inteligência artificial conversando com o devedor, segundo reportagem de 4 de dezembro</div></div>
+      <div class="numero"><div class="big">44%</div><div class="lbl">era a <b>média histórica</b> de recuperação, segundo a mesma reportagem</div></div>
+      <div class="numero"><div class="big">4</div><div class="lbl"><b>pontos de diferença</b> entre os dois números: cerca de quatro devedores a mais a cada cem, pela conta que o título permite fazer</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Na cobrança, a conversa retomada por um programa passou a recuperar quarenta e oito por cento</h3>
+          <div class="credito"><span class="frescor hoje">🟢 04/12</span><span>TI Inside Online</span></div>
+          <p class="texto">Um site de tecnologia publicou que programas de inteligência artificial elevaram a recuperação de dívidas para quarenta e oito por cento, acima da média histórica de quarenta e quatro. O programa conversa com a pessoa no lugar de um atendente.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Recuperação&rdquo; aqui é quantos devedores voltaram a pagar. Na clínica, o parecido é quantas pacientes que pararam no meio voltaram a marcar.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> separe as pacientes que pararam no meio de um pacote neste ano. Antes de pensar em ferramenta, confira se alguém da clínica já mandou mensagem para elas. Muitas vezes ninguém mandou.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNN0p4dUNydDBSNlIzRGtod19xQmlmbnc5RXFjb0d1Tl9aV28yNWRMWFVYcVNDSE9vUHIwY2ZiaDBOeW5ZeU42eUlfMUN5Y1pGX3pld3ZDcnRSM2c5eTg4aEVHM1pFSmdfZWNPZGlqZjhQTEh4alhHbkxNQ0lTT0VXOTIwSzJleTNqa0djN1dGem01Q1EtMno3bW5jbUJjVHZJZzItOGlxZEYtVkR6dHhnMy1LaWFJeTdjU3JaeDlQSmE?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Tratamento estético montado sob medida com ajuda da inteligência artificial ganha espaço</h3>
+          <div class="credito"><span class="frescor">🟡 27/11</span><span>Rádio Itatiaia</span></div>
+          <p class="texto">Uma rádio de Minas Gerais publicou que tratamentos estéticos personalizados estão avançando com o uso da inteligência artificial. O assunto chegou à imprensa de grande público, onde a sua paciente também está.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Personalizado&rdquo;, nesse contexto, é usar um programa para ajudar a montar o plano de cada paciente a partir do que ela tem e do que ela quer. A decisão continua sendo de quem atende.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a paciente que ouviu essa notícia pode perguntar se a clínica &ldquo;usa inteligência artificial&rdquo;. Combine com a equipe uma resposta curta e verdadeira sobre como o plano dela é montado aí.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPN0xNbXAtVjl4VEhlRFhpX2RsUzhNSHJNdFB0ZWZ3bDdoUXplem9SNXFIcThpV2xaaGhqNnA2bTN3ZkVOZHJ3dmVXS3VWYjhzRzlydkQtYUt1TUU5V0lnQkhQbkM1RXhqX2hGWkRCb0ViQUJZMmxZcGNCdVl0TVY4dWptNGNyYkljdTZIRnY3VkpzT2xJVXlWcjZzTm9UMVNrWjlYYnhrSG9yNllqbV9mVXJYc2xkNEt1WFdvQi15X29xQ1dz?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Na Black Friday, especialista ensinou a usar a inteligência artificial para achar preço melhor</h3>
+          <div class="credito"><span class="frescor">🟡 27/11</span><span>CBN</span></div>
+          <p class="texto">Uma rádio de notícias deu dicas de como o consumidor pode usar a inteligência artificial para conseguir preços melhores. É a mesma pessoa que, em dezembro, pede orçamento para o procedimento de fim de ano.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Na prática, a pessoa cola o orçamento ou o nome do procedimento numa ferramenta de perguntas e pede para comparar. A máquina compara preço com facilidade; o que ela não vê é quem vai atender.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> deixe o orçamento dizer o que está incluído, como avaliação, retorno e produto usado. Orçamento só com o valor é o mais fácil de ser comparado e trocado.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMi8gFBVV95cUxNeWU3MURndURfNEdEN2tmaXRYaWxtS3pwdHVUTkd5SVFuWHo3dGlZNWh6ZkhObE4xUWNFbWtnUGhtbWVVYldCRHRrYnZRN3huSjhoeGl5U0Q0QnB1MVdSRzlwblFMdkdzRm9LLUM2SVhuOGIwQVNuVlA1VWRRcXBBLW1peXJpTHBIZjZZMHhqSDdHY29OUnExdkVpZ2dHNm5MQTEwVTJwVWE2U29Lbk1UVU5hSlhRZEtERTFjY0pSU3RZaUtNRFY5ZkFsZkFVNmQyNEczNjlzZTFmM3JUQThCT2FnWmVtTzhkc0VhalJyUHRtUdIBgAJBVV95cUxOME1xRTdybUtBMU1TRWFZREdBYmlWYVEtZ1pkcWZVTGZNVThVUE9Ga2ROSHFsTDhwaWUwRVZkaFpsblgyQXJxMlJmZ2syZTJrVXNMUXBrYjN0TG1NWmZVd2VQZWZBc1pTZEVjZXFqRnBaWE1FQW9nYkZtN0kwUWFaWnVXYWZBSFhRWnkzaGdHdnBWTWNDV3ZHbmpsc3dQemYwY1lfTnY5WlBYbXVXeFlNeTFIZ2JJTzVCZzZ6UmREcDI2SElqWDg1Nk9aN2dNVHFHa0dkM2w5MjhGcU9HUVN0SVJsUnlYR0xoTFZkTTYyZGUxdlpKR3FSbUlzbmlMNVFX?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Atriz de novela conta que fez tratamento com aparelho coreano, e o pedido chega à recepção</h3>
+          <div class="credito"><span class="frescor">🟡 13/11</span><span>Globo</span></div>
+          <p class="texto">Uma reportagem contou que uma atriz de novela no ar fez um tratamento com uma tecnologia coreana de radiofrequência, a mesma citada como usada por uma celebridade americana. Notícia de famosa costuma virar pergunta de paciente.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Radiofrequência é o aparelho que aquece a pele para estimular firmeza. O nome comercial muda de marca para marca; o que a paciente traz é o nome que ouviu na TV.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> se chegar o pedido &ldquo;quero o da atriz&rdquo;, use como porta para a avaliação, não como promessa. Explique o que você tem, para quem serve e o que não dá para garantir.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxNeXJDd0lhNW5GRDdLbjRCQUxKeF94RVluSnN3U2VYUjhPX085T0RBbnFJZzdpNk0yMGxJbWZQVklHOEVKaFVjcDZnUjVsNGxZRm0wSU50bkMyTUxKQm1hbDNsbWJGdFNJX0R3bThWTldxWUs3dmUzTFFEcG9PSWRKdHFhZ0RSVlEwd0E0eWFPYzJ6ZXA5bFJ4VVJ5cDIyeVJwOWdadEFZd201Sl8tbkJ0Rk1OQ3NmSXdKbEhOQk9KU1ZCT0d0VWZlVFJVZmk1ZzhRbTdIT2FTTU9zNnJrZXJRZkp2Q1pzZVFlWmVmQUtDUknSAf8BQVVfeXFMUHV2RlVlMVdCaTFkcmZFVXZTYUk5T1JFYUtTY2lhaVVpU2ZENGJfWW5pdjBZUmUxU281MHdHSVN2SGV6OTBoT0VIenZHbFdVVXFaSVFCOVVCU2hfWnpGNmowNmlhZzkxRk5DQUVpUnJCQklnbFdiYkZzcHFTNGZqakdLall1SFZFWXREb0l6RGFQUm5vYjJFTmpuT1c3VTNQLWZLU0s0S3NXUXg3SE1QNndLRGpFNGQ0VkF2TTJnXzF6QVVSTFo5NU0wWXdPM1d5cXZFbnB5QjB3YlB6Yzk3UFdhdll6VlZUYXR0QWR5MVFfY3JLY1l6TDRJR2hBZUpB?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Vídeo ensina um roteiro para pedir indicação de paciente</h3>
+          <div class="credito"><span class="frescor">🟡 vídeo</span><span>YouTube · Filipe Souza</span></div>
+          <p class="texto">Um vídeo no YouTube propõe um roteiro pronto de como a clínica pode pedir indicação. O tema aparece cada vez mais nas buscas de quem administra clínica.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Roteiro&rdquo;, aqui, é o texto combinado do que falar e quando falar, para a equipe não depender de improviso na hora de pedir.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> o melhor momento de pedir indicação é quando a paciente está feliz com o resultado. Combine com a equipe quem pede e em que momento, para o pedido não ficar esquecido.</p>
+          <div class="link"><a href="https://www.youtube.com/watch?v=TY6GFnN4GA0">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="texto"><b>Para fechar.</b> Na cobrança, retomar a conversa fez diferença. Na clínica, quem some quase nunca disse &ldquo;não&rdquo;; disse &ldquo;depois&rdquo;. O que traz de volta é a mensagem que não esquece e não pressiona.</p>
+  </section>
+
+  <!-- ═════════ FONTES ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">03</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="abertura">Cada afirmação desta edição vem de uma destas fontes. O que não deu para confirmar está logo abaixo, com o mesmo destaque.</p>
+    <ol class="src">
+      <li><b>TI Inside Online, 04/12/2026</b> — &ldquo;Agentes de IA elevam para 48% a recuperação de dívidas, acima da média histórica de 44%&rdquo;, via Google Notícias. Capa, seção 01, números e recorte 01. <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNN0p4dUNydDBSNlIzRGtod19xQmlmbnc5RXFjb0d1Tl9aV28yNWRMWFVYcVNDSE9vUHIwY2ZiaDBOeW5ZeU42eUlfMUN5Y1pGX3pld3ZDcnRSM2c5eTg4aEVHM1pFSmdfZWNPZGlqZjhQTEh4alhHbkxNQ0lTT0VXOTIwSzJleTNqa0djN1dGem01Q1EtMno3bW5jbUJjVHZJZzItOGlxZEYtVkR6dHhnMy1LaWFJeTdjU3JaeDlQSmE?oc=5">clique aqui para ler</a></li>
+      <li><b>Rádio Itatiaia, 27/11/2026</b> — &ldquo;Tratamentos estéticos personalizados avançam com o uso da inteligência artificial&rdquo;, via Google Notícias. Recorte 02. <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPN0xNbXAtVjl4VEhlRFhpX2RsUzhNSHJNdFB0ZWZ3bDdoUXplem9SNXFIcThpV2xaaGhqNnA2bTN3ZkVOZHJ3dmVXS3VWYjhzRzlydkQtYUt1TUU5V0lnQkhQbkM1RXhqX2hGWkRCb0ViQUJZMmxZcGNCdVl0TVY4dWptNGNyYkljdTZIRnY3VkpzT2xJVXlWcjZzTm9UMVNrWjlYYnhrSG9yNllqbV9mVXJYc2xkNEt1WFdvQi15X29xQ1dz?oc=5">clique aqui para ler</a></li>
+      <li><b>CBN, 27/11/2026</b> — &ldquo;Black Friday: Especialista dá dicas de como usar a inteligência artificial para conseguir melhores preços&rdquo;, via Google Notícias. Recorte 03. <a href="https://news.google.com/rss/articles/CBMi8gFBVV95cUxNeWU3MURndURfNEdEN2tmaXRYaWxtS3pwdHVUTkd5SVFuWHo3dGlZNWh6ZkhObE4xUWNFbWtnUGhtbWVVYldCRHRrYnZRN3huSjhoeGl5U0Q0QnB1MVdSRzlwblFMdkdzRm9LLUM2SVhuOGIwQVNuVlA1VWRRcXBBLW1peXJpTHBIZjZZMHhqSDdHY29OUnExdkVpZ2dHNm5MQTEwVTJwVWE2U29Lbk1UVU5hSlhRZEtERTFjY0pSU3RZaUtNRFY5ZkFsZkFVNmQyNEczNjlzZTFmM3JUQThCT2FnWmVtTzhkc0VhalJyUHRtUdIBgAJBVV95cUxOME1xRTdybUtBMU1TRWFZREdBYmlWYVEtZ1pkcWZVTGZNVThVUE9Ga2ROSHFsTDhwaWUwRVZkaFpsblgyQXJxMlJmZ2syZTJrVXNMUXBrYjN0TG1NWmZVd2VQZWZBc1pTZEVjZXFqRnBaWE1FQW9nYkZtN0kwUWFaWnVXYWZBSFhRWnkzaGdHdnBWTWNDV3ZHbmpsc3dQemYwY1lfTnY5WlBYbXVXeFlNeTFIZ2JJTzVCZzZ6UmREcDI2SElqWDg1Nk9aN2dNVHFHa0dkM2w5MjhGcU9HUVN0SVJsUnlYR0xoTFZkTTYyZGUxdlpKR3FSbUlzbmlMNVFX?oc=5">clique aqui para ler</a></li>
+      <li><b>Globo, 13/11/2026</b> — &ldquo;Letícia Colin, de &lsquo;Quem Ama Cuida&rsquo;, aposta em tecnologia coreana usada por Kim Kardashian&rdquo;, via Google Notícias. Recorte 04. <a href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxNeXJDd0lhNW5GRDdLbjRCQUxKeF94RVluSnN3U2VYUjhPX085T0RBbnFJZzdpNk0yMGxJbWZQVklHOEVKaFVjcDZnUjVsNGxZRm0wSU50bkMyTUxKQm1hbDNsbWJGdFNJX0R3bThWTldxWUs3dmUzTFFEcG9PSWRKdHFhZ0RSVlEwd0E0eWFPYzJ6ZXA5bFJ4VVJ5cDIyeVJwOWdadEFZd201Sl8tbkJ0Rk1OQ3NmSXdKbEhOQk9KU1ZCT0d0VWZlVFJVZmk1ZzhRbTdIT2FTTU9zNnJrZXJRZkp2Q1pzZVFlWmVmQUtDUknSAf8BQVVfeXFMUHV2RlVlMVdCaTFkcmZFVXZTYUk5T1JFYUtTY2lhaVVpU2ZENGJfWW5pdjBZUmUxU281MHdHSVN2SGV6OTBoT0VIenZHbFdVVXFaSVFCOVVCU2hfWnpGNmowNmlhZzkxRk5DQUVpUnJCQklnbFdiYkZzcHFTNGZqakdLall1SFZFWXREb0l6RGFQUm5vYjJFTmpuT1c3VTNQLWZLU0s0S3NXUXg3SE1QNndLRGpFNGQ0VkF2TTJnXzF6QVVSTFo5NU0wWXdPM1d5cXZFbnB5QjB3YlB6Yzk3UFdhdll6VlZUYXR0QWR5MVFfY3JLY1l6TDRJR2hBZUpB?oc=5">clique aqui para ler</a></li>
+      <li><b>YouTube, canal Filipe Souza</b> — &ldquo;Como Fazer Conseguir Indicações de Pacientes (Script de Indicação Para Clínicas)&rdquo;. Recorte 05. <a href="https://www.youtube.com/watch?v=TY6GFnN4GA0">clique aqui para ler</a></li>
+    </ol>
+    <div class="traduz"><span class="r">O que não deu para confirmar</span><p>Lemos o título e a chamada das reportagens, não o texto completo; os links passam pelo Google Notícias. Dos quarenta e oito por cento, não sabemos quem mediu, com quantas cobranças, em que período, nem se o número vem de uma empresa que vende esse tipo de programa. A conta dos &ldquo;quatro a mais a cada cem&rdquo; é nossa, feita só a partir dos dois números do título. Da reportagem sobre tratamento personalizado, não sabemos quais ferramentas ou clínicas foram citadas. Da tecnologia coreana, não avaliamos segurança nem resultado; citamos a notícia, não recomendamos o aparelho. Do vídeo, não sabemos a data de publicação e não avaliamos o roteiro. Os exemplos de agenda são sugestões, não resultados medidos. Antes de oferecer qualquer agradecimento por indicação, confira a regra do seu conselho profissional.</p></div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 076 · segunda-feira, 7 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+</div>
+</body>
+</html>
