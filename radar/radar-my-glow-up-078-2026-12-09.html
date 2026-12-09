@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 078 · Com o risco nas manchetes, a paciente escolhe por confiança</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up · edição da semana</div>
+    <h1>Com o risco nas manchetes, a paciente nova escolhe por confiança. A mais forte é a da amiga que já foi atendida por você.</h1>
+    <p class="chamada">A imprensa voltou a falar de complicação em procedimento estético e de regras mais duras para o setor. Quem lê isso não desiste do procedimento: passa a escolher com mais cuidado onde fazer. E a primeira pergunta ela faz para alguém de confiança.</p>
+    <div class="dateline">Edição Nº 078 · quarta-feira, 9 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#movimento">O movimento da semana</a><div class="d">O risco voltou às manchetes. O que isso muda na hora em que a paciente escolhe uma clínica.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Cinco recortes: as regras mais duras, a paciente que vive mais, o boca a boca que segue na frente, a hora certa de pedir indicação e a chuva que esvazia a agenda.</div></li>
+      <li><a href="#trazer">Como trazer paciente nova</a><div class="d">A paciente indicada chega com a confiança emprestada. Não deixe essa confiança cair na primeira mensagem.</div></li>
+      <li><a href="#voltar">Como fazer a paciente voltar</a><div class="d">A reavaliação como motivo honesto para chamar de volta quem passou do tempo.</div></li>
+      <li><a href="#postar">O que postar esta semana</a><div class="d">Três ganchos prontos: um reels, um carrossel e um story.</div></li>
+    </ol>
+    
+    <ol style="counter-reset:sm 6;border-top:0;margin-top:0">
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+
+    <p class="abertura">Uma reportagem da Folhapress, republicada pelo jornal Bem Paraná, diz no título que a complicação em procedimento estético disparou e pressiona por regras mais duras no Brasil.</p>
+
+    <p class="texto capitular">Para quem atende com cuidado, isso não é notícia ruim. É uma mudança na cabeça da paciente. Quem lê esse tipo de reportagem raramente desiste do procedimento. Ela passa a escolher com mais medo de errar, e por isso pergunta antes para alguém em quem confia.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>quando o assunto é risco, a paciente escolhe por confiança, e a confiança mais forte é a emprestada de uma amiga que já foi atendida por você.</b> Nesta época, a indicação não é só um jeito barato de trazer gente. É a resposta que a paciente nova procura para o medo dela.</p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <p class="texto"><b>O que a reportagem diz e o que não diz.</b> Pelo que conseguimos ler, ela trata do aumento de denúncias de complicação e lembra que, desde 2018, o país discute tornar obrigatória a notificação desses casos. Cita também países que endureceram as regras. Não conseguimos confirmar a data de publicação, por isso o selo é amarelo.</p>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Complicação&rdquo; é quando o procedimento dá errado ou deixa uma sequela, como uma infecção. &ldquo;Notificação obrigatória&rdquo; seria a clínica ter de avisar a autoridade de saúde sempre que isso acontecer, como já acontece com algumas doenças.</p></div>
+
+      <p class="texto"><b>Não é um caso isolado.</b> Ao longo do ano, esse assunto apareceu várias vezes em jornal, rádio e televisão. A paciente de dezembro chega mais informada, e também mais desconfiada. Ela quer saber quem vai atender, com o quê, e o que acontece se algo sair do esperado.</p>
+
+      <div class="olho">
+        <p>&ldquo;A paciente com medo não procura a clínica mais barata. Procura a que alguém de confiança já testou.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>Por que a indicação responde a esse medo.</b> A amiga já viu a sua maca, ouviu a sua explicação e recebeu a sua mensagem depois. Quando ela diz &ldquo;vai lá, eu fui&rdquo;, entrega o que nenhum anúncio entrega: alguém que ela conhece já passou por ali e foi bem cuidada.</p>
+
+      <p class="texto"><b>O que isso continua.</b> Mais cedo, nesta mesma quarta, o dossiê propôs o convite de fim de ano para a paciente satisfeita passar o seu nome para uma amiga. Esta edição cuida do passo seguinte: o que fazer quando essa amiga manda a primeira mensagem.</p>
+
+      <p class="texto"><b>O cuidado com o tom.</b> Falar de segurança não é assustar. Não cite caso de outra clínica, não fale mal de ninguém e não use o medo para vender. Mostre como você trabalha e deixe a paciente tirar as próprias conclusões.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Cinco recortes. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">58,7%</div><div class="lbl">dos empreendedores ouvidos pela FGV citaram o <b>boca a boca</b> como forma de divulgar o negócio</div></div>
+      <div class="numero"><div class="big">52,5%</div><div class="lbl">citaram as <b>redes sociais</b>, na mesma pesquisa: muita gente usa as duas juntas</div></div>
+      <div class="numero"><div class="big">76,9 anos</div><div class="lbl">foi a <b>expectativa de vida</b> no Brasil em 2025, a maior da série, segundo dado do IBGE citado em coluna de 6 de dezembro</div></div>
+      <div class="numero"><div class="big">18/12</div><div class="lbl">prazo para a <b>segunda parcela do 13º</b>, daqui a nove dias</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Complicação em procedimento estético cresce e pressiona por regras mais duras</h3>
+          <div class="credito"><span class="frescor antes">🟡 sem data confirmada</span><span>Folhapress · republicada pelo Bem Paraná</span></div>
+          <p class="texto">A reportagem fala do aumento de denúncias de complicação em procedimento estético e lembra que um projeto para tornar obrigatória a notificação desses casos é discutido desde 2018. Ela compara o Brasil com países que já apertaram as regras.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Pressiona por regras mais duras&rdquo; quer dizer que cresce a cobrança para que o governo fiscalize mais e exija mais de quem faz procedimento. Ainda não é lei nova.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> combine com a recepção três respostas curtas e verdadeiras: quem vai atender, com qual registro profissional, e como a paciente fala com você depois da sessão se algo a preocupar.</p>
+          <div class="link"><a href="https://www.bemparana.com.br/bem-estar/complicacao-em-procedimento-estetico-dispara-e-pressiona-por-regras-mais-duras-no-brasil/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>O brasileiro vive mais, e &ldquo;envelhecimento&rdquo; aparece entre as buscas do dia</h3>
+          <div class="credito"><span class="frescor hoje">🟢 06/12 e hoje</span><span>Diário do Nordeste · coluna com dado do IBGE · e Google Trends</span></div>
+          <p class="texto">Uma coluna de 6 de dezembro cita dado do IBGE: a expectativa de vida chegou a quase setenta e sete anos em 2025, a maior marca da série. Nesta quarta, &ldquo;envelhecimento&rdquo; está entre os assuntos mais buscados no Google no Brasil.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Expectativa de vida&rdquo; é quantos anos, em média, uma pessoa deve viver. O &ldquo;Google Trends&rdquo; é a lista do Google com os assuntos que mais cresceram nas buscas do dia. Ele não diz o motivo.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a paciente madura pode ficar com você por muitos anos. Para ela, um plano de cuidado em etapas, com a próxima data combinada, vale mais que a promessa de &ldquo;rejuvenescer&rdquo;, que é justamente a promessa que você não deve fazer.</p>
+          <div class="link"><a href="https://diariodonordeste.verdesmares.com.br/opiniao/colaboradores/o-brasileiro-esta-vivendo-mais-mas-esta-conseguindo-envelhecer-com-dignidade-1.3809559">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>O boca a boca segue como o jeito mais citado de divulgar um pequeno negócio</h3>
+          <div class="credito"><span class="frescor antes">🟡 09/10/2025</span><span>SBT News · pesquisa da FGV</span></div>
+          <p class="texto">Numa pesquisa da FGV com mais de cinco mil empreendedores, o boca a boca foi o jeito de divulgar mais citado, à frente das redes sociais. A reportagem mostra que muita gente mistura os dois: a amiga indica e a pessoa confere o perfil.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Boca a boca é a indicação de uma pessoa para outra, na conversa. A rede social, nesse caso, funciona como vitrine: é onde a indicada vai conferir se a indicação faz sentido.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> trate o seu perfil como a sala de espera da paciente indicada. Antes de chamar você, ela vai olhar. Deixe à vista o seu nome, a sua profissão, o seu registro e como é o atendimento.</p>
+          <div class="link"><a href="https://sbtnews.sbt.com.br/noticia/economia/empreendedores-misturam-boca-a-boca-e-redes-sociais-para-impulsionar-negocios">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Indicação vira fonte de cliente quando é pedida na hora certa e o contato continua depois</h3>
+          <div class="credito"><span class="frescor antes">🟡 28/08</span><span>Times Brasil · quadro &ldquo;Vendas na Prática&rdquo;</span></div>
+          <p class="texto">Um comentarista de vendas defende que cliente satisfeito pode virar uma fonte constante de clientes novos. Para isso, diz ele, é preciso escolher bem a hora de pedir a indicação e manter contato depois da venda. Ele sugere começar com cinco clientes satisfeitos.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Canal de vendas&rdquo; é qualquer caminho por onde chega cliente novo: anúncio, Instagram, a vitrine. A ideia aqui é que a sua paciente satisfeita também é um desses caminhos, se alguém lembrar de pedir.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> escolha cinco pacientes que saíram felizes neste ano. Para cada uma, anote a melhor hora de pedir: logo depois de um retorno que ela elogiou, nunca junto com uma cobrança.</p>
+          <div class="link"><a href="https://timesbrasil.com.br/empresas-e-negocios/indicacao-transforma-clientes-em-canal-de-vendas-para-empresas/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>&ldquo;Alerta laranja de tempestade&rdquo; está entre as buscas mais altas do dia</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje</span><span>Google Trends · Brasil</span></div>
+          <p class="texto">Nesta quarta, &ldquo;alerta laranja tempestade&rdquo; aparece entre os assuntos mais buscados no Google no Brasil. Dezembro é mês de chuva forte em boa parte do país, e chuva forte costuma esvaziar a agenda.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Alerta laranja&rdquo; é o aviso de perigo da meteorologia para chuva e vento fortes. A lista do Google não diz quais cidades estão em alerta: confira o aviso da sua.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> em dia de alerta, mande de manhã uma mensagem para quem tem horário: &ldquo;se ficar difícil vir, me avisa que a gente remarca&rdquo;. Paciente que remarca com gentileza volta. Paciente que falta sem jeito de avisar, às vezes, some.</p>
+          <div class="link"><a href="https://trends.google.com.br/trending?geo=BR">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="trazer">
+    <div class="titulo"><span class="n">03</span><h2>Como trazer paciente nova</h2><span class="fio"></span></div>
+    <p class="abertura">A paciente indicada chega com a confiança emprestada da amiga. O seu trabalho na primeira mensagem é não deixar essa confiança cair.</p>
+
+    <p class="texto">Pense na amiga que indicou como uma fiadora. Ela colocou o nome dela junto com o seu. A indicada chega mais tranquila, mas ainda com dúvidas, muitas vezes as que leu no jornal: quem faz, com o quê, e se der algo errado?</p>
+
+    <p class="texto">A primeira resposta precisa ser de gente, não de tabela de preço. Comece pelo nome de quem indicou: &ldquo;Oi, Paula! A Carla me falou de você, que bom que veio&rdquo;. Depois, apresente-se com o seu nome e a sua profissão, e convide para uma avaliação antes de qualquer procedimento.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Avaliação&rdquo; é a primeira conversa, com calma, em que você entende o que ela quer, explica o que é possível e o que não é, e só então combina o procedimento. É nela que a confiança emprestada vira confiança em você.</p></div>
+
+    <p class="texto">Na avaliação, responda antes de ela perguntar. Diga o que vai ser usado, como é o cuidado em casa e por onde ela fala com você depois. A paciente com medo não quer ouvir que não há risco. Quer ouvir que tem alguém olhando por ela.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>Hoje, escreva a primeira mensagem para a paciente indicada, com espaço para o nome dela e o de quem indicou. Deixe salva no celular da clínica, ao lado da mensagem do dia seguinte que o dossiê propôs mais cedo.</p></div>
+  </section>
+
+  <!-- ═════════ 04 ═════════ -->
+  <section class="materia" id="voltar">
+    <div class="titulo"><span class="n">04</span><h2>Como fazer a paciente voltar</h2><span class="fio"></span></div>
+    <p class="abertura">Muita paciente some sem motivo nenhum. Passou o tempo do retorno, a vida apertou, e ninguém chamou. A reavaliação é o motivo honesto para chamar.</p>
+
+    <p class="texto">Procure, na sua lista, quem fez um procedimento que pede retorno e já passou do prazo que você costuma combinar. Não é a lista toda. São as pacientes que você sabe que deveriam ter voltado e não voltaram.</p>
+
+    <div class="olho">
+      <p>&ldquo;Não chame de volta com promoção. Chame com cuidado: quero ver como você está.&rdquo;</p>
+      <span class="quem">A regra da recepção para dezembro</span>
+    </div>
+
+    <p class="texto">Para cada uma, uma mensagem só, com o nome e o procedimento: &ldquo;Oi, Marta, faz um tempo desde a sua última sessão. Quero ver como você está e se vale ajustar o plano. Tenho horário na semana que vem&rdquo;. É um convite para conversar, não uma oferta.</p>
+
+    <p class="texto">A paciente madura merece atenção especial. Ela costuma confiar em quem já conhece e indicar para amigas da mesma fase da vida. Para ela, a próxima data já combinada na saída da sessão vale mais do que qualquer lembrete depois.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Reativar&rdquo; é trazer de volta quem sumiu. &ldquo;Reavaliação&rdquo; é a consulta para ver como está o que foi feito e decidir, junto com ela, se precisa de mais alguma coisa ou não.</p></div>
+
+    <p class="texto"><b>A regra de silêncio continua valendo.</b> Quem não respondeu, espere quinze dias antes de tentar de novo. E se ela disser que não quer, agradeça e tire da lista.</p>
+  </section>
+
+  <!-- ═════════ 05 ═════════ -->
+  <section class="materia" id="postar">
+    <div class="titulo"><span class="n">05</span><h2>O que postar esta semana</h2><span class="fio"></span></div>
+    <p class="abertura">Três ganchos prontos. Todos respondem ao medo da paciente nova mostrando como você trabalha. Use do seu jeito, sem prometer resultado, sem citar caso de outra clínica e sem mostrar paciente sem autorização.</p>
+
+    <div class="nota">
+      <div class="r">Gancho 1 · Reels</div>
+      <p class="texto">&ldquo;Três perguntas para fazer antes de qualquer procedimento, inclusive aqui.&rdquo; Você, de frente para a câmera: quem vai me atender e qual é o registro? O que vai ser usado? Se algo me preocupar depois, falo com quem? Fecho: &ldquo;pode perguntar, a gente gosta&rdquo;.</p>
+    </div>
+
+    <div class="nota">
+      <div class="r">Gancho 2 · Carrossel</div>
+      <p class="texto">&ldquo;Por que aqui a avaliação vem antes do procedimento.&rdquo; Cartão 1: o título. Cartões 2 a 5: entender o que você quer; explicar o que é possível e o que não é; combinar o cuidado em casa; deixar o canal aberto para depois. Último: o seu nome, a sua profissão, o seu registro e como marcar a avaliação.</p>
+    </div>
+
+    <div class="nota">
+      <div class="r">Gancho 3 · Story</div>
+      <p class="texto">Enquete: &ldquo;Você já escolheu onde fazer um procedimento por indicação de amiga?&rdquo;. Sim ou não. No story seguinte, caixa de perguntas: &ldquo;O que você perguntou para ela antes de ir?&rdquo;. Responda as melhores ao longo da semana, mostrando como a sua clínica faz.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 06 — aguardando validação do André ═════════ -->
+  
+
+  <section class="materia" id="fecho">
+    <p class="texto">A ideia volta aqui, e é por ela que a edição fecha. O risco voltou às manchetes, e a paciente nova vai escolher com mais cuidado. <b>Quando o assunto é risco, ela escolhe por confiança, e a confiança mais forte é a emprestada de uma amiga que já foi atendida por você.</b> O seu papel é honrar esse empréstimo: receber pelo nome, explicar antes, lembrar depois e agradecer a quem confiou.</p>
+  </section>
+
+  <!-- ═════════ 07 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">07</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Tudo que está escrito acima saiu de uma destas fontes. O que não deu para confirmar está logo abaixo, com o mesmo destaque.</p>
+
+    <ol class="src">
+      <li><b>Bem Paraná, republicando a Folhapress, sem data confirmada</b> — &ldquo;Complicação em procedimento estético dispara e pressiona por regras mais duras no Brasil&rdquo;. Capa, seção 01 e recorte 01. <a href="https://www.bemparana.com.br/bem-estar/complicacao-em-procedimento-estetico-dispara-e-pressiona-por-regras-mais-duras-no-brasil/">ver</a></li>
+      <li><b>Diário do Nordeste, 06/12/2026</b> — coluna &ldquo;O brasileiro está vivendo mais, mas está conseguindo envelhecer com dignidade?&rdquo;, com o dado do IBGE de expectativa de vida de 76,9 anos em 2025. Recorte 02 e painel de números. <a href="https://diariodonordeste.verdesmares.com.br/opiniao/colaboradores/o-brasileiro-esta-vivendo-mais-mas-esta-conseguindo-envelhecer-com-dignidade-1.3809559">ver</a></li>
+      <li><b>Google Trends, 09/12/2026</b> — assuntos em alta no Brasil no dia da coleta, entre eles &ldquo;envelhecimento&rdquo; e &ldquo;alerta laranja tempestade&rdquo;. Recortes 02 e 05. <a href="https://trends.google.com.br/trending?geo=BR">ver</a></li>
+      <li><b>SBT News, 09/10/2025</b> — &ldquo;Empreendedores misturam boca a boca e redes sociais para impulsionar negócios&rdquo;: pesquisa da FGV com 5.442 empreendedores; boca a boca citado por 58,7% e redes sociais por 52,5%. Recorte 03 e painel de números. <a href="https://sbtnews.sbt.com.br/noticia/economia/empreendedores-misturam-boca-a-boca-e-redes-sociais-para-impulsionar-negocios">ver</a></li>
+      <li><b>Times Brasil, 28/08/2026</b> — &ldquo;Indicação transforma clientes em canal de vendas para empresas&rdquo;, quadro &ldquo;Vendas na Prática&rdquo;. Recorte 04. <a href="https://timesbrasil.com.br/empresas-e-negocios/indicacao-transforma-clientes-em-canal-de-vendas-para-empresas/">ver</a></li>
+      <li><b>Itatiaia, 16/11/2026</b> — &ldquo;13º salário deve movimentar quase R$ 400 bilhões na economia em 2026&rdquo;: segunda parcela antecipada para 18 de dezembro. Já usada nas edições Nº 070 e Nº 077. Painel de números. <a href="https://www.itatiaia.com.br/economia/13o-salario-deve-movimentar-quase-r-400-bilhoes-na-economia-em-2026/">ver</a></li>
+      <li><b>Edição Nº 077, 09/12/2026</b> — o convite de fim de ano para a paciente satisfeita, a mensagem do dia seguinte e a regra de esperar quinze dias antes de nova mensagem. Seções 01, 03, 04 e 06.</li>
+    </ol>
+
+    <div class="traduz"><span class="r">O que não deu para confirmar</span>
+      <p>Não confirmamos a data da reportagem do recorte 01 nem os números de denúncias citados nela; usamos a direção, não os números. O dado do IBGE do recorte 02 vem de uma coluna de opinião, não do comunicado do próprio IBGE. O Google Trends mostra que o assunto cresceu nas buscas, não o motivo, nem as cidades em alerta de chuva. A pesquisa da FGV do recorte 03 é de outubro de 2025 e ouviu empreendedores de todos os setores, não só clínicas. Do recorte 04, lemos a apresentação do quadro, não o vídeo inteiro. Nenhum dado desta edição mede clínica de estética: a aplicação à clínica é leitura deste dossiê.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 078 · quarta-feira, 9 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
