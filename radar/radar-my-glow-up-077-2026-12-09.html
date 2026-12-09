@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 077 · A experiência que enche a agenda é a que a paciente conta para a amiga</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up · edição da semana</div>
+    <h1>Para 2027, a aposta da beleza é a experiência. A que enche a sua agenda é a que a paciente conta para a amiga.</h1>
+    <p class="chamada">Uma revista de marketing publicou nesta terça que inteligência artificial, exagero e experiências vão dominar a beleza em 2027. Na clínica, experiência não é luz cênica nem robô: é o que a paciente sente da primeira mensagem até a semana depois da sessão. E é isso que ela repete quando a amiga pergunta &ldquo;onde você fez?&rdquo;.</p>
+    <div class="dateline">Edição Nº 077 · quarta-feira, 9 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#movimento">O movimento da semana</a><div class="d">A beleza de 2027 vai disputar experiência. O que isso quer dizer dentro de uma clínica.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Cinco recortes: a previsão para 2027, a rede que quer quinhentas unidades, o 13º, a indicação paga em dinheiro e os vídeos que ensinam a chamar de volta quem sumiu.</div></li>
+      <li><a href="#trazer">Como trazer paciente nova</a><div class="d">A experiência que vira indicação cabe em três momentos, e nenhum deles é caro.</div></li>
+      <li><a href="#voltar">Como fazer a paciente voltar</a><div class="d">Duas semanas depois da Black Friday, e nove dias antes do 13º: a segunda conferência da lista.</div></li>
+      <li><a href="#postar">O que postar esta semana</a><div class="d">Três ganchos prontos: um reels, um carrossel e um story.</div></li>
+    </ol>
+    
+    <ol style="counter-reset:sm 6;border-top:0;margin-top:0">
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+
+    <p class="abertura">Nesta terça, 8 de dezembro, a revista de marketing Marketeer publicou que a beleza está mudando. Segundo o título, três coisas vão dominar 2027: inteligência artificial, extravagância e experiências.</p>
+
+    <p class="texto capitular">A palavra que interessa a quem tem clínica é a última. Quando uma revista de marketing diz &ldquo;experiência&rdquo;, costuma pensar em loja bonita, evento e vitrine. Na sua clínica, a experiência é mais simples: como a paciente foi recebida, como foi a sessão e se alguém lembrou dela depois.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>a experiência que enche a sua agenda é a que a paciente conta para a amiga.</b> Você não precisa de cenário novo para 2027. Precisa que a paciente saia com uma história boa para repetir, e que alguém a chame de volta no tempo certo.</p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <p class="texto"><b>O que a notícia diz e o que não diz.</b> Só conseguimos confirmar o título. A Marketeer é uma revista de marketing de Portugal, e o texto completo não abriu. Por isso usamos a direção da previsão, não os detalhes. A busca por outras fontes achou previsões parecidas para o mesmo ano, mas não o artigo original.</p>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Extravagância&rdquo;, nesse tipo de previsão, é a marca chamando atenção com coisa exagerada, colorida, fora do comum. &ldquo;Experiência&rdquo; é tudo o que a pessoa sente enquanto compra ou é atendida, não só o produto que ela leva para casa.</p></div>
+
+      <p class="texto"><b>Por que isso é com você.</b> Nas últimas semanas, este dossiê mostrou o anúncio e o robô de atendimento virando pacote pronto. Mostrou também a paciente perguntando para a inteligência artificial antes de chamar você. Quando a primeira conversa fica igual em todo lugar, o que separa uma clínica da outra é o que vem depois dela.</p>
+
+      <div class="olho">
+        <p>&ldquo;A paciente não indica o aparelho. Ela indica como se sentiu na sua maca, e depois dela.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>Experiência, na clínica, cabe em três momentos.</b> Antes: a resposta clara, com nome, horário e o que esperar. Durante: a explicação do que você está fazendo e do que ela vai sentir. Depois: a mensagem do dia seguinte e o convite para a próxima sessão. O terceiro é o mais esquecido, e é ele que vira história para contar.</p>
+
+      <p class="texto"><b>O calendário ajuda.</b> A segunda parte do 13º deve cair até sexta, 18 de dezembro. Muita paciente vai decidir em que gastar nas duas próximas semanas. Quem saiu da sua clínica com uma boa história tem um motivo a mais para voltar, e para levar alguém junto.</p>
+
+      <p class="texto"><b>O que isso continua.</b> Na quarta passada, a pauta era a conferência de sete dias da lista da Black Friday. Na sexta, 11, fazem catorze dias. Esta edição propõe a segunda conferência, agora olhando para quem já voltou e saiu satisfeita.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Cinco recortes. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">18/12</div><div class="lbl">prazo para a <b>segunda parcela do 13º</b>, antecipada porque o dia 20 cai num domingo</div></div>
+      <div class="numero"><div class="big">R$ 399 bi</div><div class="lbl">que o <b>13º deve colocar na economia</b> em 2026, segundo estimativa do Dieese</div></div>
+      <div class="numero"><div class="big">500</div><div class="lbl">unidades é a meta de uma <b>rede de clínicas de estética masculina</b> até 2031</div></div>
+      <div class="numero"><div class="big">14 dias</div><div class="lbl">desde a <b>Black Friday</b>, completados na sexta, 11 de dezembro</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Inteligência artificial, exagero e experiências: a previsão para a beleza em 2027</h3>
+          <div class="credito"><span class="frescor hoje">🟢 08/12</span><span>Marketeer · revista de marketing de Portugal</span></div>
+          <p class="texto">Segundo o título da reportagem, a beleza está mudando, e 2027 será dominado por três apostas: a inteligência artificial, a extravagância e as experiências. É uma previsão de mercado, olhando sobretudo para marcas e lojas.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Previsão de tendência não é regra. É o que quem acompanha o mercado acha que vai crescer. Serve para você olhar a sua clínica e perguntar: o que a paciente sente aqui, do começo ao fim?</p></div>
+          <p class="texto"><b>Na sua agenda:</b> antes de pensar em decoração nova, cuide do momento mais barato da experiência: a mensagem do dia seguinte à sessão. É ela que transforma um bom atendimento numa história que a paciente conta.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNVHlMTmNGdEhmN0J3Y3lEbjAyRFpCSXRHdktaSHlfbVA0MDFzVzE4eE11X0VPcnl4MDU3dGdOM3R6Mzg3NDRjNnFIbmVIWjNDSmpLNDJMaUJDZFFVRGxrUkVCU0ZyOE9HcTlUQ3VWcXg2ME85LXozZU1faTZxN2N1amJ2RVRHTDQtdDJQOUdHaGs5b1ZiUUd5R2xQSldkcjdiY2ZfNUlQNndhNUs2T244ZlUzYno3cF9KZ0E?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Rede de clínicas de estética masculina anuncia nova gestão e quer chegar a quinhentas unidades</h3>
+          <div class="credito"><span class="frescor antes">🟡 02/12</span><span>Radar Digital Brasília · e Diário do Comércio</span></div>
+          <p class="texto">A Homenz, rede de clínicas de saúde e estética masculina, anunciou uma nova fase de gestão, com investimento de três milhões de reais, segundo o título da notícia. A meta é chegar a quinhentas unidades até 2031.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Rede&rdquo;, aqui, é o modelo de franquia: várias clínicas com a mesma marca, o mesmo jeito de atender e o mesmo anúncio. Ela chega ao bairro já conhecida.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> uma rede compete com marca e anúncio. Você compete com relação: o nome da paciente, a história dela e quem ela indicou. Se o público masculino já procura você, vale perguntar na recepção como ele chegou.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTl9FZERFYUdoMU9kRlRNQUI2ZnczQ1lQd2NCRnFldl95QVJRdTZkYk9XYTJjMVg2RmM2dU1vQi1JQXFMMy1mNVQ3ZExEbWtzdDFfajV1NkVHVDJHb2FnR1F6czZQdTItbXdZX0RZM1dOdHhCbE13TGVLQkxqRXVTd1gxLUNRTUdsdUdhQUJKZXcyY2NrNVI4NWdtMDVrRG1OU1d4M3RlaU4wWEJOcnhtZWFjNVRBdTZNLTRFZVlOSW1hSjB3dEdpQ1BkTTV3Q1haQnc?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>A segunda parte do 13º deve cair até sexta, 18 de dezembro</h3>
+          <div class="credito"><span class="frescor antes">🟡 16/11</span><span>Itatiaia · estimativa do Dieese</span></div>
+          <p class="texto">Como o dia 20 cai num domingo, a segunda parcela foi antecipada para o dia 18. O Dieese estima que o 13º coloque quase quatrocentos bilhões de reais na economia este ano.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Dieese&rdquo; é o departamento de estudos ligado aos sindicatos que calcula, todo ano, quanto o 13º movimenta. O número é estimativa, não conta fechada.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a semana de 14 a 18 de dezembro é quando muita paciente decide o último gasto do ano. Deixe livres, desde já, alguns horários nessa semana para quem já é paciente e ainda não marcou a próxima sessão.</p>
+          <div class="link"><a href="https://www.itatiaia.com.br/economia/13o-salario-deve-movimentar-quase-r-400-bilhoes-na-economia-em-2026/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Empresa de internet por satélite passa a pagar em dinheiro no programa de indicação</h3>
+          <div class="credito"><span class="frescor antes">🟡 09/10</span><span>Notebookcheck</span></div>
+          <p class="texto">A Starlink, de internet via satélite, passou a pagar em dinheiro no seu programa de indicação de novos assinantes, em todo o mundo, segundo o título da notícia. Grandes empresas estão tratando a indicação como canal de venda, com regra e recompensa.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Indique e ganhe&rdquo; é quando o cliente que traz outro cliente recebe algo em troca. Na empresa grande, costuma ser dinheiro ou crédito. Na saúde e na estética, a regra é outra.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> não copie o dinheiro. Conselhos profissionais costumam ter regra sobre recompensa por indicação; confira a do seu. O que dá para copiar é a parte boa: regra clara, fácil de entender e o obrigado que chega rápido.</p>
+          <div class="link"><a href="">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Vídeos ensinam a chamar de volta, pelo WhatsApp e com robô, quem pediu informação e sumiu</h3>
+          <div class="credito"><span class="frescor antes">🟡 2026</span><span>YouTube · vídeos de canais de vendas</span></div>
+          <p class="texto">Na busca sobre chamar de volta quem sumiu, os vídeos que mais aparecem ensinam a usar inteligência artificial no WhatsApp para retomar conversas paradas. O mais visto do grupo passa de mil visualizações.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Reativar lead morto&rdquo;, no jargão desses vídeos, é mandar mensagem para a paciente que pediu informação e não voltou. &ldquo;Robô&rdquo; é um programa que escreve e manda a mensagem sozinho.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a mesma mensagem para todo mundo, de uma vez, costuma soar como propaganda. Funciona melhor uma mensagem com o nome dela e o que ela perguntou, pelo número de sempre, e uma só.</p>
+          <div class="link"><a href="https://www.youtube.com/watch?v=-L4soVK6XrI">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="trazer">
+    <div class="titulo"><span class="n">03</span><h2>Como trazer paciente nova</h2><span class="fio"></span></div>
+    <p class="abertura">A indicação nasce de uma história. Quanto mais fácil for contar a história, mais longe ela vai.</p>
+
+    <p class="texto">Quando a amiga pergunta &ldquo;onde você fez?&rdquo;, a paciente não descreve o aparelho. Ela conta que foi bem recebida, que você explicou tudo e que, no dia seguinte, recebeu uma mensagem perguntando como estava. É esse pedaço que faz a amiga querer ir também.</p>
+
+    <p class="texto">Três detalhes transformam a sessão numa história. A paciente sabe o seu nome e o seu registro profissional. Ela sai com um cuidado simples para fazer em casa. E recebe, no dia seguinte, uma mensagem pessoal sua ou da recepção.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Mensagem pessoal&rdquo; é a que tem o nome dela e o procedimento que ela fez. &ldquo;Oi, Ju, como você acordou depois da sessão de ontem?&rdquo; é pessoal. &ldquo;Agradecemos a sua visita&rdquo; não é.</p></div>
+
+    <p class="texto">Para a história chegar até você, deixe pronta uma mensagem curta para a paciente encaminhar. Seu nome, o que você faz e o link do seu WhatsApp. Ela manda para a amiga sem precisar explicar nada. E continue perguntando a toda paciente nova: &ldquo;como você chegou até a gente?&rdquo;.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>Hoje, escreva a mensagem do dia seguinte à sessão e combine com a equipe quem manda e a que horas. Deixe salva no celular da clínica, com espaço para o nome da paciente e o procedimento.</p></div>
+  </section>
+
+  <!-- ═════════ 04 ═════════ -->
+  <section class="materia" id="voltar">
+    <div class="titulo"><span class="n">04</span><h2>Como fazer a paciente voltar</h2><span class="fio"></span></div>
+    <p class="abertura">Na sexta fazem catorze dias da Black Friday. E faltam nove dias para o 13º. É a semana de olhar a lista pela segunda vez.</p>
+
+    <p class="texto">Na quarta passada, a lista das pacientes novas da Black Friday ganhou uma coluna: &ldquo;segunda sessão marcada? sim ou não&rdquo;. Quem estava no &ldquo;não&rdquo; recebeu uma mensagem pessoal. Agora dá para ver quem respondeu, quem marcou e quem ficou em silêncio.</p>
+
+    <div class="olho">
+      <p>&ldquo;Quem sumiu quase nunca disse não. Disse depois.&rdquo;</p>
+      <span class="quem">A regra da recepção para dezembro</span>
+    </div>
+
+    <p class="texto"><b>Quem respondeu e marcou:</b> confirme dois dias antes, com dia e hora. E capriche no dia seguinte a essa segunda sessão: é ali que a experiência vira história.</p>
+
+    <p class="texto"><b>Quem ficou em silêncio:</b> não mande de novo agora. A regra da semana passada vale: espere quinze dias. Para quem pediu informação e nunca veio, a mesma ideia: uma mensagem só, com o nome dela e o que ela perguntou.</p>
+
+    <p class="texto"><b>Quem voltou e saiu satisfeita:</b> é a paciente da seção 06. Ela já teve duas boas experiências com você e tem o que contar.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Reativar&rdquo; é trazer de volta quem sumiu. Não é mandar promoção para a lista toda. É lembrar de uma pessoa, pelo nome, no momento em que faz sentido para ela.</p></div>
+  </section>
+
+  <!-- ═════════ 05 ═════════ -->
+  <section class="materia" id="postar">
+    <div class="titulo"><span class="n">05</span><h2>O que postar esta semana</h2><span class="fio"></span></div>
+    <p class="abertura">Três ganchos prontos. Todos mostram a experiência da sua clínica, que é o que a paciente indicada quer conferir. Use do seu jeito, sem prometer resultado e sem mostrar paciente sem autorização.</p>
+
+    <div class="nota">
+      <div class="r">Gancho 1 · Reels</div>
+      <p class="texto">&ldquo;O que acontece no dia seguinte à sua sessão aqui.&rdquo; Trinta segundos mostrando você escrevendo a mensagem do dia seguinte, sem mostrar nome de paciente. Fecho: &ldquo;o cuidado não acaba quando você levanta da maca&rdquo;.</p>
+    </div>
+
+    <div class="nota">
+      <div class="r">Gancho 2 · Carrossel</div>
+      <p class="texto">&ldquo;Sua visita aqui, do começo ao fim.&rdquo; Cartão 1: o título. Cartões 2 a 5: como você é recebida; a conversa antes de começar; o cuidado em casa; a mensagem do dia seguinte. Último: o seu nome, a sua profissão, o seu registro e como marcar.</p>
+    </div>
+
+    <div class="nota">
+      <div class="r">Gancho 3 · Story</div>
+      <p class="texto">Caixa de perguntas: &ldquo;O que faz você voltar a um lugar e indicar para uma amiga?&rdquo;. Nos dias seguintes, responda as melhores em stories curtos e mostre como a sua clínica faz aquilo, sem prometer resultado.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 06 — aguardando validação do André ═════════ -->
+  
+
+  <section class="materia" id="fecho">
+    <p class="texto">A ideia volta aqui, e é por ela que a edição fecha. As previsões dizem que a beleza de 2027 vai disputar experiência. Na clínica, essa disputa não se ganha com cenário. <b>A experiência que enche a sua agenda é a que a paciente conta para a amiga</b>, e ela só conta o que foi lembrada para viver: a mensagem do dia seguinte, a volta no tempo certo e um jeito fácil de passar o seu nome adiante.</p>
+  </section>
+
+  <!-- ═════════ 07 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">07</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Tudo que está escrito acima saiu de uma destas fontes. O que não deu para confirmar está logo abaixo, com o mesmo destaque.</p>
+
+    <ol class="src">
+      <li><b>Marketeer, 08/12/2026</b> — &ldquo;A beleza está a mudar: inteligência artificial, extravagância e experiências vão dominar 2027&rdquo;, via Google Notícias. Capa, seção 01 e recorte 01. <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNVHlMTmNGdEhmN0J3Y3lEbjAyRFpCSXRHdktaSHlfbVA0MDFzVzE4eE11X0VPcnl4MDU3dGdOM3R6Mzg3NDRjNnFIbmVIWjNDSmpLNDJMaUJDZFFVRGxrUkVCU0ZyOE9HcTlUQ3VWcXg2ME85LXozZU1faTZxN2N1amJ2RVRHTDQtdDJQOUdHaGs5b1ZiUUd5R2xQSldkcjdiY2ZfNUlQNndhNUs2T244ZlUzYno3cF9KZ0E?oc=5">ver</a></li>
+      <li><b>Radar Digital Brasília, 02/12/2026</b> — &ldquo;Homenz anuncia nova fase de gestão e investe R$ 3 milhões para chegar a 500 unidades até 2031&rdquo;, via Google Notícias. Recorte 02 e painel de números. <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTl9FZERFYUdoMU9kRlRNQUI2ZnczQ1lQd2NCRnFldl95QVJRdTZkYk9XYTJjMVg2RmM2dU1vQi1JQXFMMy1mNVQ3ZExEbWtzdDFfajV1NkVHVDJHb2FnR1F6czZQdTItbXdZX0RZM1dOdHhCbE13TGVLQkxqRXVTd1gxLUNRTUdsdUdhQUJKZXcyY2NrNVI4NWdtMDVrRG1OU1d4M3RlaU4wWEJOcnhtZWFjNVRBdTZNLTRFZVlOSW1hSjB3dEdpQ1BkTTV3Q1haQnc?oc=5">ver</a></li>
+      <li><b>Diário do Comércio</b> — &ldquo;Rede de clínicas Homenz expande atuação em Minas Gerais&rdquo;: descreve a rede como clínicas de saúde e estética masculina, com plano de chegar a quinhentas unidades no Brasil. Recorte 02. <a href="https://diariodocomercio.com.br/economia/rede-clinicas-homenz-expande-atuacao-minas-gerais-dez-unidades/">ver</a></li>
+      <li><b>Itatiaia, 16/11/2026</b> — &ldquo;13º salário deve movimentar quase R$ 400 bilhões na economia em 2026&rdquo;: estimativa do Dieese de R$ 399,1 bilhões; segunda parcela antecipada para 18 de dezembro porque o dia 20 cai num domingo. Já usada na edição Nº 070. Recorte 03, painel de números e seções 01, 04 e 06. <a href="https://www.itatiaia.com.br/economia/13o-salario-deve-movimentar-quase-r-400-bilhoes-na-economia-em-2026/">ver</a></li>
+      <li><b>Notebookcheck, 09/10/2026</b> — &ldquo;A Starlink agora paga em dinheiro a novos assinantes com indicação em todo o mundo&rdquo;, via Google Notícias. Recorte 04. <a href="">ver</a></li>
+      <li><b>YouTube, 2026</b> — &ldquo;IA + WhatsApp: Como Reativar Leads Mortos e Vender Mais (Passo a Passo)&rdquo;, cerca de mil e cinquenta visualizações no dia da coleta, e outros vídeos da mesma busca sobre reativação de clientes. Recorte 05. <a href="https://www.youtube.com/watch?v=-L4soVK6XrI">ver</a></li>
+      <li><b>Data da Black Friday</b> — 27 de novembro de 2026; a lista de pacientes novas vem das edições Nº 064 e Nº 073. Painel de números e seções 04 e 06.</li>
+      <li><b>Edição Nº 076, 07/12/2026</b> — a frase &ldquo;quem sumiu quase nunca disse não, disse depois&rdquo; vem da leitura feita ali sobre a reportagem da TI Inside a respeito da recuperação de conversas na cobrança. Seção 04.</li>
+    </ol>
+
+    <div class="traduz">
+      <span class="r">O que não deu para confirmar</span>
+      <p>Do recorte 01, só confirmamos o título: o texto completo da Marketeer não abriu, e uma busca independente achou previsões parecidas para 2027, mas não o artigo. O recorte 02 vem do título de um portal regional; o investimento de três milhões de reais e o prazo de 2031 não foram confirmados em outra fonte. O Diário do Comércio fala na mesma meta de quinhentas unidades, mas num prazo de cerca de três anos contados da publicação. Do recorte 04, só confirmamos o título; não ficou claro se o dinheiro vai para quem indica ou para quem chega indicado, e valores, regras e se a novidade vale no Brasil não foram verificados. Os vídeos do recorte 05 são de canais de vendas e não medem clínica de estética; a contagem de visualizações é a do dia da coleta. O valor do 13º é estimativa do Dieese. Nenhum dado desta edição mede clínica de estética: a aplicação à clínica é leitura deste dossiê.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 077 · quarta-feira, 9 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
