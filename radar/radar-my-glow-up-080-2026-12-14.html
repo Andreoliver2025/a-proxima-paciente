@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 080 · Dois dias de folga na recepção, nenhuma paciente sem resposta</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up</div>
+    <h1>A sua recepcionista passa a ter dois dias de folga por semana. A paciente não pode ficar sem resposta em nenhum deles.</h1>
+    <p class="chamada">A nova regra dos dois dias de descanso está marcada para começar nesta quarta, 16 de dezembro. O Supremo confirma ou muda a data até amanhã à noite. A clínica pode continuar abrindo no sábado. O que muda é quem está lá para responder, confirmar e lembrar quem indicou quem.</p>
+    <div class="dateline">Edição Nº 080 · segunda-feira, 14 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#mudou">O que mudou</a><div class="d">O fim da escala de seis dias por um chega à recepção da clínica na semana do Natal.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Quatro recortes: a decisão do Supremo, o sábado com revezamento, as grandes marcas cansadas do clique e o peso dos comentários de pacientes.</div></li>
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="mudou">
+    <div class="titulo"><span class="n">01</span><h2>O que mudou</h2><span class="fio"></span></div>
+    <p class="abertura">A partir desta quarta, 16 de dezembro, quem tem carteira assinada passa a ter direito a <b>dois dias de descanso por semana</b>. É essa a data em vigor hoje.</p>
+    <p class="texto capitular">A mudança está na Constituição desde outubro. Além da segunda folga, a semana de trabalho cai de quarenta e quatro para quarenta e duas horas, sem redução de salário. O Supremo retomou hoje o julgamento sobre a data e as regras de começo, e a votação vai até amanhã, às 23h59.</p>
+    <p class="texto">Faça a conta da sua recepção. Se a clínica abre de segunda a sábado e tem uma recepcionista só, em um desses dias ela não vai estar. Se tudo mora na cabeça e no celular dela, a paciente que chamar nesse dia espera. A ideia desta edição, que volta no fim: <b>a paciente precisa ser da clínica, não de quem está de plantão.</b></p>
+    <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Escala seis por um&rdquo; é trabalhar seis dias e folgar um. &ldquo;Cinco por dois&rdquo; é trabalhar cinco e folgar dois. Os dois dias não precisam ser seguidos, e um deles deve cair de preferência no domingo.</p></div>
+
+    <div class="olho">
+      <p>&ldquo;A folga é da recepcionista. A resposta para a paciente continua sendo da clínica.&rdquo;</p>
+      <span class="quem">A frase para levar à equipe</span>
+    </div>
+
+    <details class="mais"><summary>Ler a análise completa</summary>
+      <p class="texto"><b>O que já está escrito.</b> A emenda foi promulgada em 16 de outubro. O texto garante dois dias de repouso pago por semana. O limite cai para quarenta e duas horas agora e para quarenta horas um ano depois.</p>
+      <p class="texto"><b>Quantas horas por dia.</b> Uma decisão provisória do ministro Flávio Dino trata de quem não tem acordo coletivo. Nesse caso, as quarenta e duas horas podem ser divididas em cinco dias de até oito horas e vinte e quatro minutos. Esses vinte e quatro minutos não contam como hora extra. Essa é a parte que o Supremo está julgando, e ela pode mudar.</p>
+      <p class="texto"><b>E a clínica pequena?</b> O texto não deixa as pequenas de fora. Ele diz que uma lei futura poderá criar medidas de adaptação para microempreendedoras e pequenas empresas. Não encontramos essa lei aprovada até hoje.</p>
+      <p class="texto"><b>E quem atende sozinha?</b> A regra fala de quem é empregada. Se você não tem funcionária registrada, a sua escala não muda por causa dela. Para quem trabalha na clínica como parceira ou autônoma, a situação é outra, e quem responde é o seu contador.</p>
+      <p class="texto"><b>O que costuma ficar só na cabeça de uma pessoa.</b> A paciente que pediu informação ontem e ficou de responder. A que está no meio de um pacote. A que chegou porque a cunhada indicou, e a cunhada que ainda não recebeu um obrigado. Nada disso aparece na agenda do dia. É o que se perde primeiro quando outra pessoa assume a recepção.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Quatro recortes. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">16/12</div><div class="lbl">data marcada para começarem os <b>dois dias de folga</b> por semana</div></div>
+      <div class="numero"><div class="big">42 horas</div><div class="lbl">é o novo <b>limite da semana</b> de trabalho; hoje são 44</div></div>
+      <div class="numero"><div class="big">14,9 milhões</div><div class="lbl">de trabalhadores estavam na <b>escala de seis por um</b>, segundo o Ministério do Trabalho</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>O Supremo decide até amanhã à noite se a nova folga começa mesmo na quarta</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje</span><span>Gazeta do Paraná · O Povo</span></div>
+          <p class="texto">Os ministros votam pela internet até as 23h59 desta terça. Antes da pausa, havia quatro votos a favor de manter a data e nenhum contra. Todos precisam votar de novo, então o resultado ainda está aberto.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Plenário virtual&rdquo; é quando os ministros não se reúnem: cada um registra o voto no sistema, dentro de um prazo. &ldquo;Decisão provisória&rdquo; vale agora, mas pode ser trocada pela final.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> enquanto não sai outra decisão, vale o dia 16. A escala desta semana, a mais cheia antes do Natal, já nasce com essa dúvida. A resposta sai na véspera.</p>
+          <div class="link"><a href="https://gazetadoparana.com.br/publico/stf-retoma-julgamento-sobre-regras-da-escala-5x2-nesta-segunda-feira">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Dá para continuar abrindo no sábado. A folga é da pessoa, não da porta</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem, 13 de dezembro</span><span>A Tarde</span></div>
+          <p class="texto">A reportagem fala do comércio no Natal e explica que a nova escala não obriga a fechar aos sábados, domingos e feriados. O que precisa ser respeitado é o descanso de cada funcionária.</p>
+          <p class="texto"><b>Na sua agenda:</b> o sábado da paciente que trabalha a semana inteira continua possível, com revezamento. Só que, com revezamento, quem atende no sábado pode não ser quem conversou com ela na terça. Se a conversa não estiver anotada, a paciente conta tudo de novo.</p>
+          <div class="link"><a href="https://atarde.com.br/economia/natal-sera-o-primeiro-teste-da-nova-escala-5x2-no-comercio-entenda-1412532">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>As grandes marcas descobrem que clique em anúncio não faz ninguém gostar delas</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem, 13 de dezembro</span><span>The Economist, no Estadão e no Sem Pauta</span></div>
+          <p class="texto">A revista inglesa conta que empresas grandes voltaram a investir em ser lembradas, e não só em anúncio que pede clique. A chefe de marketing da grife Coach diz, em resumo, que só com esse tipo de anúncio a marca não fica importante para ninguém.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Marketing de performance&rdquo; é o anúncio que você paga para a pessoa clicar agora, como o do Instagram com o botão do WhatsApp. &ldquo;Marca&rdquo; é o que ela lembra de você quando não tem anúncio na frente.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> o anúncio traz a mensagem, mas alguém precisa responder. Se ele roda no dia de folga da recepção, você paga por uma conversa que fica parada. A paciente que chega pela amiga também quer resposta, só que já chega confiando.</p>
+          <div class="link"><a href="https://sempauta.com.br/noticia/54846/the-economist-marketing-quer-ir-alem-dos-cliques-e-resgatar-a-forca-das-marcas-na-era-da-ia.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Sem comentário de cliente, até a inteligência artificial fica com o pé atrás</h3>
+          <div class="credito"><span class="frescor antes">🟡 sem data na página</span><span>Trustpilot, em inglês</span></div>
+          <p class="texto">Uma empresa de avaliações estudou respostas de programas como o ChatGPT. Em cerca de uma a cada três respostas, o ChatGPT apontou a falta de avaliações como um risco para confiar na empresa. Leia com cuidado: quem fez o estudo vende justamente avaliações, e ele não é sobre clínicas.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Avaliação&rdquo; é o comentário com estrelas que a cliente deixa na internet, como no perfil da clínica no Google.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> a paciente satisfeita vale duas vezes. Ela fala de você para a amiga e deixa por escrito o que uma desconhecida vai ler. Esse pedido costuma ser feito no balcão, na saída, e some no dia em que a pessoa que sempre pede está de folga. Antes de usar depoimento na sua divulgação, confira a regra do seu conselho profissional.</p>
+          <div class="link"><a href="https://business.trustpilot.com/blog/build-trusted-brand/year-of-brand-2027">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="materia" id="fecho">
+    <p class="texto">A ideia volta aqui para fechar. A segunda folga é um direito de quem cuida da sua recepção. Ela também mostra onde a clínica depende da memória de uma pessoa só. <b>A paciente precisa ser da clínica, não de quem está de plantão.</b> Vale para a mensagem que chegou, para o retorno combinado e para o nome de quem indicou.</p>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">03</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Os fatos acima saíram destas fontes. As consequências para a agenda são leitura nossa. O que não deu para confirmar está logo abaixo.</p>
+
+    <ol class="src">
+      <li><b>Planalto, Emenda Constitucional 141, de 16/10/2026</b> — o texto oficial: dois dias de repouso, 42 horas dois meses após a publicação, 40 horas um ano depois, sem redução de salário. Seção 01. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm">ver</a></li>
+      <li><b>Agência Senado, 16/10/2026</b> — a promulgação, a possível lei para pequenas empresas e o número de 14,9 milhões, do Ministério do Trabalho. Seção 01 e painel de números. <a href="https://www12.senado.leg.br/noticias/materias/2026/10/16/congresso-promulga-o-fim-da-escala-6x1-e-aposentadoria-de-agentes-de-saude">ver</a></li>
+      <li><b>Gazeta do Paraná, 14/12/2026</b> — a retomada do julgamento no Supremo, os votos anteriores e as jornadas de até 8h24. Seção 01 e recorte 01. <a href="https://gazetadoparana.com.br/publico/stf-retoma-julgamento-sobre-regras-da-escala-5x2-nesta-segunda-feira">ver</a></li>
+      <li><b>O Povo, com Agência Estado, 11/12/2026</b> — o prazo até 23h59 de terça e a data de 16 de dezembro mantida. Seção 01 e recorte 01. <a href="https://www.opovo.com.br/noticias/economia/2026/12/11/stf-vai-retomar-julgamento-sobre-escala-5x2-na-segunda-feira-dia-14.html">ver</a></li>
+      <li><b>Sindilojas-SP, 30/11/2026</b> — orientação a lojistas: os dias de folga podem ser seguidos ou não. Seção 01. <a href="https://sindilojas-sp.org.br/escala-5x2-orientacoes-ao-empresario-do-comercio/">ver</a></li>
+      <li><b>A Tarde, 13/12/2026</b> — Natal como primeiro teste da nova escala e a abertura aos sábados. Recorte 02. <a href="https://atarde.com.br/economia/natal-sera-o-primeiro-teste-da-nova-escala-5x2-no-comercio-entenda-1412532">ver</a></li>
+      <li><b>The Economist, em português, 13/12/2026</b> — as marcas além dos cliques. Lemos a tradução publicada pelo Sem Pauta. Recorte 03. <a href="https://sempauta.com.br/noticia/54846/the-economist-marketing-quer-ir-alem-dos-cliques-e-resgatar-a-forca-das-marcas-na-era-da-ia.html">ver no Sem Pauta</a> · <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOZ3V3VlZydXB5TFhsekExaDZEUmg4aEVERG9oYzlyZDFQVHVGcVduaFhkTEhZSVRVdHhrQU96NzBKVUxtVzF6WTBkbmtfTl9VRlQ0cHZoWWY3UHd1aGNDcDNsQXlCODVFTm9ob3BWQnBkdkpLMU8xVHdGMXNDdmppZEFlRkRkRzVWRzg2MFRha1llbmFCNDZ2adIBngFBVV95cUxOMDJ2LUVlanJscE9qeGx0V0VnQnZiWmxkTDdDcUZ4RldqNkVfamR3MHJ1NlJadl85XzZuMGIyclAxbVZTQVYxZ2VIOVc4WVkwaHR3WTRTV0Vib1FJUlRXdFNLdEVURHpyY3V5SHZBbDNmYjFkRkV4N3NXSEEzb0wtcHMtU3o2M2ZON29WZU55ZW5ZazBpU2RmVkV3MWNNQQ?oc=5">ver no Estadão</a></li>
+      <li><b>Trustpilot, blog da empresa, sem data visível</b> — estudo feito com a Seer Interactive; o número exato é 34,4% das respostas do ChatGPT. Recorte 04. <a href="https://business.trustpilot.com/blog/build-trusted-brand/year-of-brand-2027">ver</a></li>
+    </ol>
+
+    <div class="traduz"><span class="r">O que não deu para confirmar</span><p>O resultado do Supremo não existia quando fechamos esta edição. Não achamos orientação específica para clínicas de estética: a reportagem sobre o sábado fala de lojas. A regra da sua cidade ou categoria pode estar em acordo do sindicato, e o contador é quem confirma. A contagem do prazo também varia: uma chamada do Senado fala em 15 de dezembro, e as reportagens desta semana falam em 16. Da reportagem da The Economist, lemos só a tradução do Sem Pauta, não o original nem a versão do Estadão. O estudo sobre avaliações é da própria empresa que as vende.</p></div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 080 · segunda-feira, 14 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
