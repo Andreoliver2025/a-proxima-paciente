@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 084 · Na semana da ceia, muita conversa fica para depois. É dela que sai a sua agenda de janeiro.</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up · edição da semana</div>
+    <h1>Na semana da ceia, muita conversa fica para depois. É dela que sai a sua agenda de janeiro.</h1>
+    <p class="chamada">Uma pesquisa nacional publicada ontem mostra que parte dos brasileiros segurou o dinheiro de dezembro para a mesa de Natal e de Ano-Novo. Quem perguntou e não marcou nem sempre desistiu: muitas vezes só deixou para depois das festas. A clínica que anotar essas conversas antes do recesso não começa o ano do zero.</p>
+    <div class="dateline">Edição Nº 084 · quarta-feira, 23 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#movimento">O movimento da semana</a><div class="d">A pesquisa de Natal dos lojistas saiu ontem. O que ela diz sobre o dinheiro de dezembro e sobre quem deixou o cuidado para depois.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Quatro recortes: a ceia na frente do presente, o presente que a pessoa dá a si mesma, o conselho de planejar o ano em dezembro e o robô que retoma conversa parada.</div></li>
+      <li><a href="#trazer">Como trazer paciente nova</a><div class="d">A indicação da ceia chega pelo WhatsApp no meio do recesso. O que ela precisa encontrar quando escrever.</div></li>
+      <li><a href="#voltar">Como fazer a paciente voltar</a><div class="d">O retorno de quem fez procedimento em dezembro cai em janeiro. E quem sumiu em 2026 merece uma mensagem de ano novo sem promoção.</div></li>
+      <li><a href="#postar">O que postar esta semana</a><div class="d">Três ganchos prontos: um reels, um carrossel e um story.</div></li>
+    </ol>
+    
+    <ol style="counter-reset:sm 6;border-top:0;margin-top:0">
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+
+    <p class="abertura">Saiu ontem mais um pedaço da pesquisa de Natal dos lojistas. Entre os brasileiros que não vão comprar presente neste ano, <b>quarenta e três por cento dizem que preferem guardar o dinheiro para a ceia</b> de Natal ou de Ano-Novo.</p>
+
+    <p class="texto capitular">A pesquisa é da confederação dos lojistas e do SPC Brasil. Ela fala de presente e de ceia, e não de clínica. Mas mostra uma coisa que você vê no seu WhatsApp todo dezembro: nesta semana, o dinheiro da casa já tem destino. A paciente que perguntou o valor e não marcou pode não ter dito não. Pode só ter posto a mesa na frente.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>janeiro não começa do zero para a clínica que anotou as conversas de dezembro.</b> A ligação entre a pesquisa e a sua agenda é leitura nossa. O que ela sugere é simples: antes de fechar para as festas, vale saber com quem a conversa ficou aberta, e quando voltar a ela.</p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <p class="texto"><b>O que a pesquisa mediu.</b> O levantamento se chama &ldquo;Intenção de compras no Natal 2026&rdquo;. Segundo os textos que lemos, setenta e seis por cento dos consumidores pretendem presentear alguém ou a si mesmos. Onze por cento dizem que não vão comprar presente. É dentro desse grupo menor que aparece a ceia como primeiro motivo.</p>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Intenção de compra&rdquo; é o que a pessoa diz que pretende fazer, e não o que ela fez. A pesquisa pergunta antes do Natal. Serve para entender o humor do bolso, e não para prever o seu movimento.</p></div>
+
+      <p class="texto"><b>O limite do número.</b> Os quarenta e três por cento valem só para quem não vai presentear. Não é quase metade do país. O próprio texto dos lojistas avisa isso, e avisa também que a pesquisa não mediu quanto as pessoas vão gastar com a ceia.</p>
+
+      <div class="olho">
+        <p>&ldquo;Em dezembro, quem não marcou quase nunca disse não. Disse depois da ceia.&rdquo;</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>O outro lado do mesmo levantamento.</b> A pessoa que compra um presente para si mesma prevê gastar bem mais do que gasta com o presente dos outros. Esse dado está no recorte 02. Somado ao da ceia, ele desenha a semana: primeiro a mesa e a família, depois o cuidado próprio.</p>
+
+      <p class="texto"><b>Onde a estética entra.</b> Esta parte é leitura nossa. Procedimento não é presente de prateleira. Ele pede avaliação, horário e alguns dias sem sol ou sem festa. Por isso é comum a conversa parar em dezembro e ser retomada em janeiro. A diferença está em quem retoma: a paciente, se lembrar, ou a clínica, se tiver anotado.</p>
+
+      <p class="texto"><b>O que isso continua.</b> Na quarta passada, este dossiê propôs a lista de quem indicou em 2026. Na segunda, mostrou que a paciente confia mais quando consegue chamar uma pessoa. Hoje as duas coisas se encontram: a conversa aberta de dezembro precisa de um lugar para ficar anotada e de uma pessoa com nome para voltar a ela.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Quatro recortes nesta semana curta. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">76%</div><div class="lbl">dos consumidores <b>pretendem comprar presente</b> neste Natal, para alguém ou para si</div></div>
+      <div class="numero"><div class="big">43%</div><div class="lbl">dos que <b>não vão presentear</b> dizem guardar o dinheiro para a ceia</div></div>
+      <div class="numero"><div class="big">R$ 319</div><div class="lbl">é o gasto médio previsto de quem compra <b>um presente para si</b>; para os outros, R$ 172</div></div>
+      <div class="numero"><div class="big">6º lugar</div><div class="lbl">é a posição de <b>perfumes e cosméticos</b> entre os presentes mais citados</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Para parte dos brasileiros, a ceia passa na frente do presente</h3>
+          <div class="credito"><span class="frescor antes">🟡 22/12</span><span>Varejo S.A., portal da confederação dos lojistas</span></div>
+          <p class="texto">Entre quem não vai comprar presente neste Natal, quarenta e três por cento citam a ceia como motivo principal. Desemprego e falta de dinheiro vêm depois. O texto é do portal da própria entidade que encomendou a pesquisa.</p>
+          <p class="texto"><b>Na sua agenda:</b> nesta semana, a resposta &ldquo;vou ver e te falo&rdquo; costuma ter a ver com o bolso de dezembro. Anote o nome e o que ela perguntou. É conversa para retomar em janeiro.</p>
+          <div class="link"><a href="https://cndl.org.br/varejosa/nem-todo-natal-passa-pela-troca-de-presentes-ceia-ganha-prioridade-para-parte-dos-brasileiros/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>O presente mais caro do Natal é o que a pessoa dá a si mesma</h3>
+          <div class="credito"><span class="frescor antes">🟡 14/12</span><span>TV Sim Brasil, com dados dos lojistas e do SPC Brasil</span></div>
+          <p class="texto">Segundo a mesma pesquisa, quem compra algo para si prevê gastar em média trezentos e dezenove reais. Com o presente de outra pessoa, a média é bem menor. Perfumes e cosméticos aparecem em sexto lugar entre os presentes mais citados.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Gasto médio previsto&rdquo; é a conta que a pessoa fez de cabeça antes de comprar. A pesquisa fala de produto de loja. Procedimento de clínica não foi medido.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> o cuidado próprio costuma vir depois que a família foi atendida. A primeira semana de janeiro é quando a paciente volta a pensar nela. Ajuda se a clínica já tiver horário aberto para mostrar.</p>
+          <div class="link"><a href="https://tvsimbrasil.com.br/brasil/beleza-lifestyle/noticia/2026/12/14/presente-beleza-fica-6-lugar-natal-boticario-projeta-alta">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Dezembro, com a agenda mais lenta, é o mês de olhar o ano que passou</h3>
+          <div class="credito"><span class="frescor antes">🟡 11/12</span><span>O Povo · artigo de opinião</span></div>
+          <p class="texto">Um artigo de opinião defende que a clínica planeje o ano pelo próprio histórico: pacientes novas por mês, faltas e semanas paradas. O autor é dentista e dono de uma consultoria para consultórios. Ele diz que com dois anos de agenda o desenho se repete.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Histórico&rdquo; é a sua agenda antiga lida como um mapa: em que mês chega mais gente, em que semana some todo mundo. O artigo traz opinião, e não pesquisa.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> o autor recomenda avisar a paciente antes do mês fraco, e não quando a agenda já esvaziou. Se janeiro costuma ser lento aí, a mensagem que conta é a desta semana e a da primeira semana do ano.</p>
+          <div class="link"><a href="https://mais.opovo.com.br/jornal/opiniao/2026/12/11/a-clinica-que-planeja-o-ano-nao-vive-de-susto.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Retomar a conversa que parou virou função de sistema de clínica</h3>
+          <div class="credito"><span class="frescor antes">🟡 09/12</span><span>Estado de Minas · texto pago por uma empresa</span></div>
+          <p class="texto">Um texto de publicidade apresenta programas que voltam a procurar, pelo WhatsApp, a paciente que recebeu um valor e não respondeu. Quem assina é a empresa que vende o sistema. O texto diz que o programa responde sem prometer resultado.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Orçamento em aberto&rdquo; é a proposta que a paciente recebeu e deixou sem resposta. &ldquo;Agente de inteligência artificial&rdquo; é um programa que escreve e agenda sozinho, no lugar da recepcionista.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> o mercado já trata a conversa parada como parte do trabalho. Dá para fazer à mão: uma lista com o nome, o que ela perguntou e o dia de voltar. O programa só faz isso sem esquecer.</p>
+          <div class="link"><a href="https://www.em.com.br/networking-e-negocios/2026/12/7551835-como-a-ia-retoma-orcamentos-em-aberto-na-clinica-de-estetica.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="trazer">
+    <div class="titulo"><span class="n">03</span><h2>Como trazer paciente nova</h2><span class="fio"></span></div>
+    <p class="abertura">A indicação da ceia não espera a clínica reabrir. A prima manda mensagem no sábado, de pijama, com o seu nome ainda fresco na cabeça.</p>
+
+    <p class="texto">Na quarta passada, a pauta era saber quem indicou quem. Nesta semana, o cuidado é outro: o que a indicada encontra quando escreve e a clínica está fechada. Silêncio de dez dias esfria qualquer recomendação.</p>
+
+    <p class="texto"><b>Deixe uma resposta de ausência com data e com nome.</b> Algo como: &ldquo;Oi! A clínica volta no dia 4. Quem vai te responder é a Ana, da recepção. Me conta o seu nome e quem te falou da gente?&rdquo;. Na segunda, mostramos que a paciente confia mais quando sabe que existe uma pessoa do outro lado.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>&ldquo;Mensagem de ausência&rdquo; é o texto que o WhatsApp da clínica manda sozinho quando ninguém está atendendo. No aplicativo para empresas, ela fica nas ferramentas da conta. A pergunta &ldquo;quem te falou da gente?&rdquo; cabe ali dentro.</p></div>
+
+    <p class="texto"><b>Na volta, comece por quem chegou indicada.</b> Antes de qualquer outra mensagem, responda quem citou o nome de uma paciente sua. Ela chegou pela confiança de alguém. A ordem da resposta mostra que a clínica percebeu isso.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>Hoje, antes de sair, escreva a mensagem de ausência com a data de volta, o nome de quem responde e a pergunta &ldquo;quem te falou da gente?&rdquo;. Na reabertura, cada resposta vai para a lista de quem indicou.</p></div>
+  </section>
+
+  <!-- ═════════ 04 ═════════ -->
+  <section class="materia" id="voltar">
+    <div class="titulo"><span class="n">04</span><h2>Como fazer a paciente voltar</h2><span class="fio"></span></div>
+    <p class="abertura">Quem fez procedimento em dezembro tem retorno em janeiro. Esse retorno é a parte da agenda do ano novo que já existe, se alguém marcou.</p>
+
+    <p class="texto"><b>Marque o retorno antes de ela sair.</b> Passe pela agenda de dezembro e veja quem ainda não tem a volta marcada. Uma mensagem curta resolve: &ldquo;Oi, Bia, o seu retorno cai na semana do dia 11. Prefere terça ou quinta?&rdquo;. Ela começa o ano com um horário seu no calendário.</p>
+
+    <p class="texto"><b>Quem fez procedimento nesta semana precisa saber a quem recorrer.</b> Com a clínica fechada, a dúvida do dia seguinte não tem para onde ir. Diga na saída qual número atende no recesso e em que horário. É o mesmo cuidado da segunda-feira: uma pessoa que ela consegue chamar.</p>
+
+    <div class="olho">
+      <p>&ldquo;A agenda de janeiro tem três nomes: quem tem retorno, quem deixou conversa aberta e quem sumiu em 2026.&rdquo;</p>
+      <span class="quem">A régua para a virada do ano</span>
+    </div>
+
+    <p class="texto"><b>Para quem sumiu em 2026, uma mensagem de ano novo.</b> Com o nome dela e o que ela fez, sem desconto e sem cobrança: &ldquo;Oi, Carla, feliz ano novo. Lembrei de você e da sua limpeza de pele em março. Se quiser voltar a se cuidar, estou por aqui&rdquo;. O artigo do recorte 03 pede o mesmo cuidado: nada de inventar urgência.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>Até o último dia de atendimento, confira a agenda de dezembro e marque o retorno de quem ainda não tem. Quem não responder agora entra na lista da seção 06.</p></div>
+  </section>
+
+  <!-- ═════════ 05 ═════════ -->
+  <section class="materia" id="postar">
+    <div class="titulo"><span class="n">05</span><h2>O que postar esta semana</h2><span class="fio"></span></div>
+    <p class="abertura">Três ganchos prontos para a sua clínica. Adapte ao seu jeito de falar e confira a regra do seu conselho profissional antes de mostrar paciente ou falar de procedimento.</p>
+
+    <div class="nota">
+      <div class="r">Gancho 1 · Reels</div>
+      <p class="texto"><b>&ldquo;Quando a gente volta, e quem te responde até lá&rdquo;</b> Quinze segundos na porta da clínica. Você diz o último dia de atendimento, o dia da volta e o nome de quem responde o WhatsApp. Fecha com o número na tela.</p>
+    </div>
+    <div class="nota">
+      <div class="r">Gancho 2 · Carrossel</div>
+      <p class="texto"><b>&ldquo;Deixou o cuidado para depois das festas? Por onde começar em janeiro&rdquo;</b> Cinco telas: avaliação primeiro, o que contar sobre a sua rotina, sol e viagem na conta, como marcar. Sem citar valor nem resultado. A última tela convida a mandar mensagem.</p>
+    </div>
+    <div class="nota">
+      <div class="r">Gancho 3 · Story</div>
+      <p class="texto"><b>&ldquo;Qual cuidado você deixou para 2027?&rdquo;</b> Uma caixinha de perguntas, sem promoção. Cada resposta é uma conversa que começa: anote o nome e o que ela escreveu. Essas respostas entram na mesma lista das conversas de dezembro.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 06 · aguardando validação do André ═════════ -->
+  
+
+  <!-- ═════════ fecho da ideia ═════════ -->
+  <section class="materia" id="fecho">
+    <p class="texto">A ideia volta aqui para fechar. A pesquisa dos lojistas mostra um dezembro em que a mesa da família vem primeiro. O cuidado próprio fica para depois, e o depois tem data: a primeira semana do ano. <b>Janeiro não começa do zero para a clínica que anotou as conversas de dezembro.</b> Boas festas, e até a próxima edição.</p>
+  </section>
+
+  <!-- ═════════ 07 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">07</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Os fatos acima saíram destas fontes. As consequências para a agenda são leitura nossa. O que não deu para confirmar está logo abaixo.</p>
+
+    <ol class="src">
+      <li><b>Varejo S.A., portal da CNDL, 22/12/2026</b> — &ldquo;Nem todo Natal passa pela troca de presentes: ceia ganha prioridade para parte dos brasileiros&rdquo;. Pesquisa &ldquo;Intenção de compras no Natal 2026&rdquo;, da CNDL e do SPC Brasil com a Offerwise Pesquisas: onze por cento não pretendem presentear e, entre eles, quarenta e três por cento citam a ceia. Capa, seção 01, recorte 01 e painel de números. <a href="https://cndl.org.br/varejosa/nem-todo-natal-passa-pela-troca-de-presentes-ceia-ganha-prioridade-para-parte-dos-brasileiros/">ver</a></li>
+      <li><b>TV Sim Brasil, 14/12/2026</b> — &ldquo;Presente de beleza fica em 6º lugar no Natal, mas Boticário vê alta de 30%&rdquo;. Dados da mesma pesquisa: setenta e seis por cento pretendem presentear, perfumes e cosméticos em sexto lugar, gasto médio previsto de R$ 319 para si e de R$ 172 para outra pessoa, seiscentas pessoas ouvidas. Seção 01, recorte 02 e painel de números. <a href="https://tvsimbrasil.com.br/brasil/beleza-lifestyle/noticia/2026/12/14/presente-beleza-fica-6-lugar-natal-boticario-projeta-alta">ver</a></li>
+      <li><b>O Povo, 11/12/2026</b> — &ldquo;A clínica que planeja o ano não vive de susto&rdquo;, artigo de opinião de João Botan, cirurgião-dentista e fundador de uma consultoria para consultórios. Sem dados de pesquisa. Recorte 03 e seção 04. <a href="https://mais.opovo.com.br/jornal/opiniao/2026/12/11/a-clinica-que-planeja-o-ano-nao-vive-de-susto.html">ver</a></li>
+      <li><b>Estado de Minas, 09/12/2026</b> — &ldquo;Como a IA retoma orçamentos em aberto na clínica de estética&rdquo;. A página traz o rótulo &ldquo;Publicidade&rdquo; e é assinada por uma agência de conteúdo de marca. Recorte 04. <a href="https://www.em.com.br/networking-e-negocios/2026/12/7551835-como-a-ia-retoma-orcamentos-em-aberto-na-clinica-de-estetica.html">ver</a></li>
+      <li><b>Dossiê A Próxima Paciente, edições Nº 081 e Nº 083</b> — a lista de quem indicou em 2026 e a pesquisa sobre confiar no robô quando há uma pessoa para chamar. Seções 01, 03 e 04.</li>
+    </ol>
+
+    <div class="traduz"><span class="r">O que não deu para confirmar</span><p>Não abrimos o relatório original da pesquisa de Natal: lemos o texto do portal da própria entidade e uma reportagem. O portal não informa quantas pessoas foram ouvidas nem em que dias; o número de seiscentas pessoas vem da reportagem. A foto do texto dos lojistas traz um valor médio para a ceia que o próprio texto diz não ter sido medido; por isso ele ficou de fora. Um resumo de busca diz que mais da metade de quem compra beleza compra para si; não achamos essa frase nos textos lidos e não a usamos. A pesquisa não mediu clínica, procedimento nem paciente: a ligação com a sua agenda é leitura nossa. O artigo do recorte 03 é opinião de quem vende consultoria. O texto do recorte 04 é publicidade, e os números que ele traz são da empresa anunciante; não usamos nenhum. Não achamos dado brasileiro sobre queda de movimento de clínica de estética em janeiro.</p></div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 084 · quarta-feira, 23 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
