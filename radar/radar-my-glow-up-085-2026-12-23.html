@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 085 · O imposto novo ficou para março. Use os dois meses para saber de onde vem cada paciente.</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up · edição da semana</div>
+    <h1>O imposto novo ficou para março. Use os dois meses para saber de onde vem cada paciente.</h1>
+    <p class="chamada">Na segunda-feira, o Supremo adiou de 1º de janeiro para 1º de março a cobrança dos impostos novos da reforma tributária. Em janeiro e fevereiro, a sua clínica paga como paga hoje. Sobraram dois meses para duas conversas: uma com o contador e outra com a sua própria agenda.</p>
+    <div class="dateline">Edição Nº 085 · quarta-feira, 23 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#movimento">O movimento da semana</a><div class="d">O que o Supremo decidiu na segunda, o que continua igual em janeiro e o que ainda está em aberto.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Cinco recortes: a votação que falta, a porcentagem do Senado, o prazo do Simples que fechou, o desconto da saúde e uma pesquisa sobre indicação.</div></li>
+      <li><a href="#trazer">Como trazer paciente nova</a><div class="d">A paciente indicada chega sem anúncio. Mas só entra na conta se alguém perguntar e anotar.</div></li>
+      <li><a href="#voltar">Como fazer a paciente voltar</a><div class="d">Quem veio uma vez só em 2026 já conhece a sua maca. É a lista mais curta e mais esquecida da clínica.</div></li>
+      <li><a href="#postar">O que postar esta semana</a><div class="d">Três ganchos prontos: um story, um carrossel e um reels.</div></li>
+    </ol>
+    
+    <ol style="counter-reset:sm 6;border-top:0;margin-top:0">
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e a lista honesta do que não deu para confirmar.</div></li>
+    </ol>
+    
+  </nav>
+
+  <!-- ═════════ 01 ═════════ -->
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+
+    <p class="abertura">Na segunda-feira, 21, um ministro do Supremo aprovou um acordo que adia a cobrança dos impostos novos da reforma tributária. Ela começaria em 1º de janeiro. <b>Passou para 1º de março de 2027.</b></p>
+
+    <p class="texto capitular">Para a sua clínica, janeiro e fevereiro ficam como estão. Segundo o acordo, os impostos de hoje continuam valendo nesses dois meses. A decisão já vale, mas ainda falta o voto dos outros ministros. Essa votação não tem data marcada.</p>
+
+    <p class="texto">A ideia desta edição, que volta no fim: <b>imposto você não escolhe; de onde vem a sua paciente, sim.</b> Os dois meses que sobraram servem para duas conversas. Uma com o contador, sobre o que muda em março. Outra com a sua agenda, sobre como cada paciente chegou. Juntar as duas coisas é leitura nossa.</p>
+
+    <details class="mais">
+      <summary>Ler a análise completa</summary>
+
+      <p class="texto"><b>O que foi decidido.</b> O governo federal e confederações de empresas fecharam um acordo e levaram ao Supremo no sábado, 19. O ministro Dias Toffoli aprovou na segunda, 21. O texto chama o adiamento de “excepcional, único e improrrogável”. Em outras palavras: não haverá um segundo.</p>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>“Homologar um acordo” é o juiz assinar embaixo do que as duas partes combinaram. A partir daí, o combinado passa a valer como decisão. “Referendo do plenário” é o voto dos outros ministros, que confirma ou derruba a assinatura de um só.</p></div>
+
+      <p class="texto"><b>Por que adiaram.</b> As empresas reclamavam que faltavam regras e que os sistemas de nota fiscal não estavam prontos. Uma entidade de prefeitos conta que o próprio governo reconheceu que o país não estava preparado para a virada do ano. Segundo ela, em meados de dezembro mais de oito em cada dez empresas do Simples ainda não mostravam o imposto novo na nota.</p>
+
+      <p class="texto"><b>Que imposto é esse.</b> O principal chama-se CBS. É um imposto federal que vai substituir dois que a clínica já paga hoje, o PIS e a Cofins. Ele não é um imposto a mais: entra no lugar de outros. Se a conta final sobe, desce ou fica igual depende de cada clínica, e essa resposta é do contador.</p>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>“Simples Nacional” é o regime em que a pequena empresa paga quase todos os impostos numa guia só, todo mês. Segundo a Receita Federal, a regra para quem está no Simples é o imposto novo entrar dentro dessa mesma guia.</p></div>
+
+      <p class="texto"><b>O que ainda está em aberto.</b> Um ministro pediu que a votação seja feita com todos presentes, e não pelo sistema eletrônico. A data depende do presidente do tribunal. Até lá, o adiamento continua valendo. Também não achamos regra clara sobre a nota fiscal nos dois meses de teste. É pergunta para o contador.</p>
+
+      <div class="nota">
+        <div class="r">Cinco perguntas para levar ao contador em janeiro</div>
+        <ul class="lista">
+          <li><b>A minha clínica está no Simples?</b> Se está, o imposto novo entra na guia única ou é pago à parte?</li>
+          <li><b>O adiamento muda algum prazo meu?</b> As escolhas do Simples para 2027 fecharam em dezembro. Vale confirmar se algo reabre.</li>
+          <li><b>Quais dos meus procedimentos entram no desconto da saúde?</b> E quais ficam de fora por serem só estéticos?</li>
+          <li><b>A descrição na minha nota fiscal está certa?</b> Cada procedimento com o nome e o código corretos.</li>
+          <li><b>O programa que emite a minha nota está pronto para março?</b></li>
+        </ul>
+      </div>
+
+      <div class="olho">
+        <p>“Imposto a gente não escolhe. De onde vem a próxima paciente, a gente escolhe todo dia.”</p>
+        <span class="quem">A frase para levar à equipe</span>
+      </div>
+
+      <p class="texto"><b>Onde a sua agenda entra.</b> Esta parte é leitura nossa. Quando o imposto muda, a conta do mês fica menos previsível por um tempo. O que continua na sua mão é o outro lado da conta: quanto custa trazer cada paciente. A que vem por anúncio custou o anúncio. A que vem pela amiga chegou sem esse gasto.</p>
+
+      <p class="texto"><b>O que isso continua.</b> Na quarta passada, este dossiê propôs a lista de quem indicou em 2026. Na edição anterior, a lista das conversas que ficaram abertas em dezembro. Hoje entra a soma: de todas as pacientes novas do ano, quantas vieram de cada lugar. É a seção 06.</p>
+    </details>
+  </section>
+
+  <!-- ═════════ 02 ═════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Cinco recortes nesta semana curta. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">1º de março</div><div class="lbl">é a nova data de início da <b>cobrança dos impostos novos</b>; antes era 1º de janeiro</div></div>
+      <div class="numero"><div class="big">10,5%</div><div class="lbl">é a <b>porcentagem de partida</b> do imposto federal novo para 2027, fixada pelo Senado</div></div>
+      <div class="numero"><div class="big">60%</div><div class="lbl">é a redução prevista em lei para <b>serviços de saúde listados</b>; procedimento só estético tende a ficar fora</div></div>
+      <div class="numero"><div class="big">30,6%</div><div class="lbl">dos clientes de <b>bares e restaurantes</b> chegaram por indicação de conhecidos, segundo um levantamento</div></div>
+    </div>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>O adiamento já vale, mas os outros ministros do Supremo ainda vão votar</h3>
+          <div class="credito"><span class="frescor antes">🟡 22/12</span><span>Frente Nacional de Prefeitas e Prefeitos, atualizado em 23/12</span></div>
+          <p class="texto">Um ministro pediu que a confirmação do acordo saia da votação eletrônica e vá para uma sessão com todos presentes. A data depende do presidente do tribunal. Segundo o texto, até lá continua valendo o adiamento para 1º de março.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>“Pedido de destaque” é quando um ministro tira o caso do sistema eletrônico para que ele seja discutido ao vivo. Não derruba a decisão. Só muda onde e quando ela será confirmada.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> não é hora de mexer em valor de procedimento por causa do imposto. Nada mudou no seu caixa de janeiro. Peça ao contador que avise se a votação trouxer novidade.</p>
+          <div class="link"><a href="https://fnp.org.br/noticias/item/4099-reforma-tributaria-prorrogada-para-marco-de-2027-entenda-as-movimentacoes-que-levaram-ao-adiamento">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>O Senado fixou em dez e meio por cento a porcentagem de partida do imposto federal novo</h3>
+          <div class="credito"><span class="frescor antes">🟡 11/12</span><span>Resolução do Senado nº 61, no Diário Oficial</span></div>
+          <p class="texto">A resolução vale para 2027 e saiu no Diário Oficial de 11 de dezembro. Um artigo publicado por uma associação de médicos avisa: esse é o número de referência, e não o que cada empresa vai pagar. A conta muda conforme o tipo de serviço e o regime da empresa.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>“Alíquota” é a porcentagem do imposto. “Alíquota de referência” é o ponto de partida da conta. Em cima dele entram descontos, regimes especiais e, para a pequena empresa, as regras próprias do Simples.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> se alguém disser que “a clínica vai pagar dez e meio por cento”, desconfie. Esse número sozinho não diz nada sobre a sua clínica. Quem faz a sua conta é o seu contador.</p>
+          <div class="link"><a href="https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Para quem está no Simples, o prazo de escolha para 2027 fechou no dia 20</h3>
+          <div class="credito"><span class="frescor antes">🟡 15/12</span><span>Receita Federal</span></div>
+          <p class="texto">A Receita avisou que o prazo para desistir das escolhas feitas para 2027 terminava em 20 de dezembro. Eram duas escolhas separadas: ficar no Simples e pagar o imposto novo fora da guia única. Quem não escolheu nada segue na regra geral, com tudo na guia.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>“Guia única” é o boleto mensal do Simples, que os contadores chamam de DAS. “Pagar por fora” é tirar o imposto novo desse boleto e calcular à parte. Costuma interessar a quem vende para outras empresas, e não para a paciente.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> se você não sabe qual escolha foi feita pela sua clínica, a primeira mensagem de janeiro é para o contador. É uma pergunta de dois minutos que evita surpresa em março.</p>
+          <div class="link"><a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/prazo-para-cancelamento-das-opcoes-pelo-simples-nacional-e-pelo-regime-regular-do-ibs-e-da-cbs-termina-em-20-de-dezembro">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>O desconto da saúde existe, mas o procedimento só estético tende a ficar de fora</h3>
+          <div class="credito"><span class="frescor antes">🟡 13/08</span><span>Finanz Contábil · escritório que vende serviço de contabilidade</span></div>
+          <p class="texto">A lei da reforma dá redução de sessenta por cento na porcentagem do imposto para serviços de saúde de uma lista. Um escritório de contabilidade explica que vale o tipo de procedimento, e não o tipo de empresa. Na leitura dele, procedimento sem finalidade de tratamento tende a ficar fora.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Na prática, a mesma clínica pode ter procedimentos com desconto e procedimentos sem. O que separa um do outro é como cada um aparece na nota fiscal. Descrição genérica, do tipo “serviços de estética”, atrapalha.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> faça a lista dos seus procedimentos e leve ao contador. É ele quem diz o que entra em cada grupo. A fonte aqui é uma empresa que vende esse serviço, e ela mesma usa a palavra “tende”.</p>
+          <div class="link"><a href="https://finanzcontabil.com.br/blog/reforma-tributaria-clinicas-estetica-2026">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Em bares e restaurantes, quase um em cada três clientes chegou porque alguém indicou</h3>
+          <div class="credito"><span class="frescor antes">🟡 14/12</span><span>GiroNews · levantamento de uma plataforma de avaliações</span></div>
+          <p class="texto">O levantamento leu avaliações de clientes em mais de dois mil e seiscentos estabelecimentos. A indicação de conhecidos ficou em primeiro lugar, com trinta vírgula seis por cento, à frente das redes sociais. Quem chegou indicado também deu nota mais alta ao lugar.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O dado é de restaurante, e não de clínica. E vem de avaliações deixadas num aplicativo, e não de pesquisa com sorteio de entrevistados. Serve como pista, e não como medida do seu consultório.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> o restaurante sabe a porcentagem dele porque alguém perguntou e anotou. Você sabe a sua? Se a resposta é “acho que é bastante”, a seção 03 é para você.</p>
+          <div class="link"><a href="https://gironews.com/food-service/indicacao-de-amigos-atrai-306-dos-clientes-a-bares-e-restaurantes/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═════════ 03 ═════════ -->
+  <section class="materia" id="trazer">
+    <div class="titulo"><span class="n">03</span><h2>Como trazer paciente nova</h2><span class="fio"></span></div>
+    <p class="abertura">A paciente indicada chega sem anúncio. Mas ela só entra na conta da clínica se alguém perguntar como ela chegou e escrever a resposta.</p>
+
+    <p class="texto">Nas últimas edições, a pergunta “quem te falou da gente?” entrou no roteiro da recepção e na mensagem de ausência. Nesta semana, o passo é outro: <b>somar as respostas.</b> Uma resposta solta na ficha não diz nada. Cem respostas somadas mostram de onde a clínica vive.</p>
+
+    <p class="texto"><b>Use poucas gavetas.</b> Cinco bastam: indicação de paciente, indicação de parceira, rede social, anúncio e “não sei”. Parceira é a profissional vizinha que manda gente para você: o salão, a nutricionista, a personal. A gaveta “não sei” é a mais importante. Ela mostra quanto da sua agenda você não enxerga.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>“Origem da paciente” é só isto: por qual porta ela entrou. Os programas de gestão chamam de “canal”. No caderno da recepção, é uma coluna a mais ao lado do nome.</p></div>
+
+    <div class="olho">
+      <p>“Se a recepção não pergunta quem indicou, a indicação vira sorte. E sorte não entra na conta.”</p>
+      <span class="quem">A regra da recepção para 2027</span>
+    </div>
+
+    <p class="texto"><b>Na gaveta da indicação, escreva o nome de quem indicou.</b> “Indicação” sem nome é metade da informação. Com o nome, você descobre que três ou quatro pacientes trazem boa parte das novas. São elas que merecem o primeiro obrigado de janeiro.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>Na reabertura, toda paciente nova ganha uma linha: nome, data, gaveta e, se for indicação, quem indicou. Combine com a equipe que ninguém fecha a ficha sem preencher a gaveta, nem que seja com “não sei”.</p></div>
+  </section>
+
+  <!-- ═════════ 04 ═════════ -->
+  <section class="materia" id="voltar">
+    <div class="titulo"><span class="n">04</span><h2>Como fazer a paciente voltar</h2><span class="fio"></span></div>
+    <p class="abertura">A paciente que volta não custa anúncio nem depende de sorte. Ela já sabe o caminho. A clínica só precisa lembrar dela antes que ela esqueça da clínica.</p>
+
+    <p class="texto"><b>Procure quem veio uma vez só em 2026.</b> Essa lista costuma ser mais longa do que a dona imagina. Não é a paciente que sumiu depois de anos. É a que fez um procedimento, saiu bem e nunca recebeu um motivo para voltar.</p>
+
+    <p class="texto"><b>Dê o motivo, e não o desconto.</b> O motivo é o cuidado: “Oi, Renata, feliz ano novo. Em agosto você fez a limpeza de pele comigo. Costumo rever a pele a cada poucos meses. Se quiser, tenho horário na semana do dia 11”. Uma mensagem só, com o nome dela e o que ela fez.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>“Paciente de uma vez só” é quem tem uma única linha na sua agenda do ano. Os programas chamam de “taxa de retorno” a conta de quantas voltaram. Você não precisa da taxa. Precisa dos nomes.</p></div>
+
+    <p class="texto"><b>Olhe as duas listas juntas.</b> Ao lado de cada nome da seção 03, marque se ela voltou. Veja na sua própria agenda se quem chegou indicada volta mais do que quem chegou por anúncio. Não temos esse número para clínica de estética. A sua lista é a única fonte que vale para a sua clínica.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>Na primeira semana de janeiro, separe dez nomes que vieram uma vez só em 2026. Escreva para cada uma a mensagem com o nome e o procedimento. Quem não responder fica anotada, e a conversa descansa.</p></div>
+  </section>
+
+  <!-- ═════════ 05 ═════════ -->
+  <section class="materia" id="postar">
+    <div class="titulo"><span class="n">05</span><h2>O que postar esta semana</h2><span class="fio"></span></div>
+    <p class="abertura">Três ganchos prontos para a sua clínica. Adapte ao seu jeito de falar e confira a regra do seu conselho profissional antes de mostrar paciente ou falar de procedimento.</p>
+
+    <div class="nota">
+      <div class="r">Gancho 1 · Story</div>
+      <p class="texto"><b>“Como você chegou até a gente?”</b> Uma enquete com quatro respostas: uma amiga indicou, vi no Instagram, passei na frente, outro jeito. É a seção 03 feita em público. Anote o resultado. Quem marcar “uma amiga indicou” merece a pergunta seguinte, em particular: quem foi?</p>
+    </div>
+    <div class="nota">
+      <div class="r">Gancho 2 · Carrossel</div>
+      <p class="texto"><b>“Obrigada a quem trouxe alguém em 2026”</b> Quatro telas de retrospectiva. A clínica agradece às pacientes que falaram dela para uma amiga, uma irmã, uma colega. Sem citar nome nem mostrar rosto sem autorização. A última tela convida: “se alguém te trouxe até aqui, conta para a gente quem foi”.</p>
+    </div>
+    <div class="nota">
+      <div class="r">Gancho 3 · Reels</div>
+      <p class="texto"><b>“A primeira pergunta que a gente faz a toda paciente nova”</b> Vinte segundos na recepção. Você conta que a pergunta é “quem te falou da gente?” e explica o porquê: para agradecer a pessoa certa. Fecha dizendo o dia em que a clínica volta a atender.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 06 · aguardando validação do André ═════════ -->
+  
+
+  <!-- ═════════ fecho da ideia ═════════ -->
+  <section class="materia" id="fecho">
+    <p class="texto">A ideia volta aqui para fechar. O Supremo deu dois meses a mais antes do imposto novo, e a votação final ainda não tem data. Essa parte não depende de você. A outra depende: saber por qual porta cada paciente entrou e quem abriu a porta para ela. <b>Imposto você não escolhe; de onde vem a sua paciente, sim.</b> Boas festas, e até 2027.</p>
+  </section>
+
+  <!-- ═════════ 07 ═════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">07</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Os fatos acima saíram destas fontes. As consequências para a agenda são leitura nossa. Este dossiê não substitui o contador. O que não deu para confirmar está logo abaixo.</p>
+
+    <ol class="src">
+      <li><b>Exame, 21/12/2026</b> — “Toffoli homologa acordo com governo e adia início da reforma tributária para março de 2027”. Acordo apresentado no sábado, 19, e aprovado na segunda, 21; impostos atuais mantidos nos dois primeiros meses de 2027; adiamento “excepcional, único e improrrogável”; a decisão ainda precisa do voto dos outros ministros. Capa e seção 01. <a href="https://exame.com/brasil/stf-homologa-acordo-com-governo-e-adia-inicio-da-reforma-tributaria-para-marco-de-2027/">ver</a></li>
+      <li><b>IOB Notícias, 21/12/2026</b> — “Reforma: STF adia cobrança de CBS e IBS para 1º de março”. Portal de uma empresa que vende conteúdo e sistemas para contadores. Regime atual vale em janeiro e fevereiro; a fase de testes continua nesses dois meses. Seção 01. <a href="https://noticias.iob.com.br/governo-stf-inicio-reforma-tributaria/">ver</a></li>
+      <li><b>Frente Nacional de Prefeitas e Prefeitos, 22/12/2026, atualizado em 23/12</b> — “Reforma Tributária prorrogada para março de 2027: entenda as movimentações que levaram ao adiamento”. Pedido para levar a votação ao plenário presencial, data a definir; governo reconheceu que o país não estava pronto; em 17/12, 83,8% das empresas do Simples ainda não mostravam o imposto novo na nota. Seção 01 e recorte 01. <a href="https://fnp.org.br/noticias/item/4099-reforma-tributaria-prorrogada-para-marco-de-2027-entenda-as-movimentacoes-que-levaram-ao-adiamento">ver</a></li>
+      <li><b>Resolução do Senado nº 61, de 10/12/2026</b>, publicada no Diário Oficial de 11/12/2026 — fixa em 10,5% a alíquota de referência da CBS para 2027. Texto reproduzido no portal da Câmara dos Deputados. Recorte 02 e painel de números. <a href="https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html">ver</a></li>
+      <li><b>Associação Paulista de Medicina, 16/12/2026</b> — “CBS de 10,5%: o que muda para a sua empresa médica a partir de janeiro de 2027”, artigo assinado por um advogado sócio de uma empresa de serviços para médicos. A CBS substitui o PIS e a Cofins; 10,5% é a referência, e não o que cada empresa paga; redução de 60% para serviços de saúde listados na lei, conforme o código do serviço na nota. Escrito antes do adiamento. Seção 01, recortes 02 e 04. <a href="https://www.apm.org.br/cbs-de-105-o-que-muda-para-a-sua-empresa-medica-a-partir-de-janeiro-de-2027/">ver</a></li>
+      <li><b>Receita Federal, 15/12/2026, atualizado em 16/12</b> — “Prazo para cancelamento das opções pelo Simples Nacional e pelo regime regular do IBS e da CBS termina em 20 de dezembro”. Duas escolhas independentes; sem a escolha de pagar por fora, o imposto novo entra na guia única. Seção 01 e recorte 03. <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/prazo-para-cancelamento-das-opcoes-pelo-simples-nacional-e-pelo-regime-regular-do-ibs-e-da-cbs-termina-em-20-de-dezembro">ver</a></li>
+      <li><b>Receita Federal, 29/09/2026</b> — “Simples Nacional 2027: Entenda os novos prazos e faça sua escolha com consciência e tranquilidade”. Calendário das duas escolhas para 2027. Recorte 03. <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade">ver</a></li>
+      <li><b>Finanz Contábil, 13/08/2026</b> — “Reforma Tributária nas Clínicas de Estética: O Que Muda de Fato”. Escritório de contabilidade que vende serviço; o texto declara apoio de inteligência artificial com revisão de um contador e usa a lei como estava em fevereiro de 2026. A redução depende do tipo de procedimento; o só estético “tende a ficar fora”; descrição genérica na nota atrapalha. Recorte 04. <a href="https://finanzcontabil.com.br/blog/reforma-tributaria-clinicas-estetica-2026">ver</a></li>
+      <li><b>GiroNews, 14/12/2026</b> — “Indicação de amigos atrai 30,6% dos clientes a bares e restaurantes”. Levantamento anual da plataforma de avaliações Falaê: 2,28 milhões de avaliações em 2.678 estabelecimentos de 455 cidades. Recorte 05 e painel de números. <a href="https://gironews.com/food-service/indicacao-de-amigos-atrai-306-dos-clientes-a-bares-e-restaurantes/">ver</a></li>
+      <li><b>Dossiê A Próxima Paciente, edições Nº 081 e Nº 084</b> — a lista de quem indicou em 2026 e a lista das conversas abertas de dezembro. Seções 01, 03 e 06.</li>
+    </ol>
+
+    <div class="traduz"><span class="r">O que não deu para confirmar</span><p>Não abrimos o processo no site do Supremo: a situação da votação vem de uma entidade de prefeitos, e os dois veículos de notícia que lemos não citam o pedido de plenário presencial. As duas páginas da Receita Federal foram lidas só em parte; confira as datas na própria página. Não achamos fonte oficial dizendo se o adiamento reabre as escolhas do Simples. Escritórios falam em uma nova janela em março de 2027; não confirmamos isso na Receita. Não lemos a lista de serviços de saúde da lei: a frase sobre o procedimento só estético é leitura de um escritório que vende contabilidade, feita em agosto. Nenhuma fonte lida explica o que a clínica deve pôr na nota fiscal em janeiro e fevereiro. O dado de indicação é de bares e restaurantes e vem de avaliações num aplicativo. Não achamos pesquisa brasileira que meça quantas pacientes de clínica de estética chegam por indicação, nem se elas voltam mais. Não afirmamos que o imposto da sua clínica vai subir ou cair.</p></div>
+  </section>
+
+  <!-- ═════════ INTERNO ═════════ -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 085 · quarta-feira, 23 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
