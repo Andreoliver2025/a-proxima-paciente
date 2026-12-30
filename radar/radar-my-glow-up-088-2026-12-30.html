@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 088 · A paciente vai perguntar o que foi aplicado nela. Mande a resposta antes.</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up · edição da semana</div>
+    <h1>A paciente vai perguntar o que foi aplicado nela. Mande a resposta antes.</h1>
+    <p class="chamada">Na segunda-feira, a Anvisa mandou apreender cópias falsificadas de dois bioestimuladores de colágeno conhecidos. Um portal de notícias já orienta a paciente a procurar a clínica e conferir o lote. Quem escreve primeiro cuida dela e ainda abre a conversa do retorno.</p>
+    <div class="dateline">Edição Nº 088 · quarta-feira, 30 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#movimento">O movimento da semana</a><div class="d">O que a Anvisa proibiu, quais são os lotes e o que continua liberado.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Cinco recortes: uma terceira marca citada, a paciente que confere o lote, a inteligência artificial que indica clínica, o Natal nos shoppings e o salário mínimo.</div></li>
+      <li><a href="#trazer">Como trazer paciente nova</a><div class="d">A amiga pergunta “é de confiança?”. Dê à sua paciente uma resposta fácil de repetir.</div></li>
+      <li><a href="#voltar">Como fazer a paciente voltar</a><div class="d">Uma mensagem com o que foi feito e a data combinada para rever.</div></li>
+      <li><a href="#postar">O que postar esta semana</a><div class="d">Três ganchos prontos: story, carrossel e reels.</div></li>
+      
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e o que não deu para confirmar.</div></li>
+      
+    </ol>
+  </nav>
+
+  <!-- 01 -->
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+    <p class="abertura">A Anvisa mandou apreender <b>lotes falsificados de Sculptra e de Radiesse</b>, dois produtos usados para estimular o colágeno. A decisão saiu na segunda-feira, 28, no Diário Oficial.</p>
+
+    <p class="texto capitular">São sete lotes, e a lista está na análise logo abaixo. A proibição vale para as cópias. Os produtos originais, com registro, continuam liberados. Quem percebeu as falsificações foram as próprias empresas donas dos registros. Se você trabalha com esses produtos, confira o estoque antes da próxima aplicação.</p>
+
+    <p class="texto">A notícia também chega ao celular da paciente. Quem fez bioestimulador há pouco tempo pode se perguntar: “e o meu?”. Algumas vão escrever para a clínica. Outras vão ficar com a dúvida em silêncio. A ideia desta edição, que volta no fim: <b>a resposta que chega antes da pergunta é cuidado; a que chega depois parece defesa.</b></p>
+
+    <details class="mais"><summary>Ler a análise completa</summary>
+      <div class="nota">
+        <div class="r">Os lotes falsificados</div>
+        <ul class="lista">
+          <li><b>Sculptra:</b> 4J1245, 4J1242, 4J1543, 4J1541, 4J1540 e 4J1539.</li>
+          <li><b>Radiesse + Lidocaine, 1,5 ml:</b> A00221310, com validade até 17 de fevereiro de 2028 e rótulo só em inglês.</li>
+        </ul>
+      </div>
+      <p class="texto"><b>Como a cópia foi descoberta.</b> No Sculptra, o número do lote e a validade não batem com nenhuma unidade verdadeira. No Radiesse, o rótulo em inglês chama a atenção, porque falta a informação em português exigida aqui. Quem fez as cópias não foi identificado.</p>
+      <div class="traduz"><span class="r">Em português claro</span><p>“Bioestimulador de colágeno” é um injetável usado para incentivar o corpo a produzir colágeno, a proteína que dá firmeza à pele. “Lote” é o número que identifica cada leva de fabricação. É a placa do carro: com ela, dá para saber de onde o frasco veio.</p></div>
+      <p class="texto"><b>Se o número bater com a lista.</b> Não use. Separe a embalagem e a nota de compra e avise a vigilância sanitária. Se o produto já foi aplicado, essa conversa não cabe em mensagem pronta. O profissional responsável liga, explica e avalia a paciente.</p>
+      <p class="texto"><b>Se o número não estiver na lista.</b> É uma boa notícia, mas não é um certificado. A lista traz só o que já foi descoberto. Comprar de distribuidor autorizado e guardar a nota continuam valendo.</p>
+      <p class="texto"><b>O que isso continua.</b> Na sexta passada, falamos da toxina falsificada e das três perguntas da paciente: quem aplica, com que formação e com que produto. Agora damos o passo seguinte. Depois da aplicação, a resposta precisa ficar com ela, por escrito.</p>
+    </details>
+
+    <div class="olho">
+      <p>“A resposta que chega antes da pergunta é cuidado. A que chega depois parece defesa.”</p>
+      <span class="quem">A frase para levar à equipe</span>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Cinco recortes. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">7</div><div class="lbl"><b>lotes falsificados</b> de Sculptra e Radiesse que a Anvisa mandou apreender</div></div>
+      <div class="numero"><div class="big">28/12</div><div class="lbl">foi o dia em que a decisão saiu no <b>Diário Oficial</b></div></div>
+      <div class="numero"><div class="big">+18,8%</div><div class="lbl">foi a alta das <b>vendas de Natal nos shoppings do Sudeste</b>, segundo a associação do setor</div></div>
+      <div class="numero"><div class="big">R$ 1.743</div><div class="lbl">é o novo <b>salário mínimo</b>, a partir desta sexta, 1º de janeiro</div></div>
+    </div>
+
+    <div class="recortes">
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Uma reportagem inclui uma terceira marca na lista de falsificados</h3>
+          <div class="credito"><span class="frescor antes">🟡 29/12</span><span>TV Sim Brasil</span></div>
+          <p class="texto">O nome citado é Rennova Diamond, lote L24120225. Segundo o texto, a própria dona do registro apontou a cópia. As outras notícias que lemos falam só de Sculptra e Radiesse. Por isso, trate como alerta a conferir, e não como fato fechado.</p>
+          <p class="texto"><b>Na sua agenda:</b> se você usa essa marca, olhe o número do lote hoje. Na dúvida, pergunte ao fabricante antes de aplicar. Remarcar um horário é menos grave do que aplicar um frasco sem certeza.</p>
+          <div class="link"><a href="https://tvsimbrasil.com.br/brasil/saude/noticia/2026/12/29/anvisa-proibe-bioestimulador-colageno-falsificado-tres-marcas">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Portal orienta a paciente a procurar a clínica e conferir o lote</h3>
+          <div class="credito"><span class="frescor antes">🟡 29/12</span><span>Portal Viu, do Rio de Janeiro</span></div>
+          <p class="texto">A orientação é para quem fez aplicação há pouco tempo. O texto diz que a clínica deve mostrar a embalagem e o registro do produto. Também recomenda pedir o cartão de rastreabilidade, com uma cópia na ficha.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>“Cartão de rastreabilidade” é um cartãozinho com o nome do produto, o lote e a validade. A paciente leva um, e a clínica guarda outro. Funciona como a carteirinha de vacina.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> esse pedido pode chegar no meio do recesso. Deixe combinado quem responde e onde está a informação. Procurar com calma hoje evita uma resposta atrapalhada na sexta.</p>
+          <div class="link"><a href="https://www.portalviu.com.br/saude/bioestimulador-falsificado-anvisa-sculptra-lotes">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>A inteligência artificial já indica clínicas, e só conhece o que está escrito</h3>
+          <div class="credito"><span class="frescor antes">🟡 29/12</span><span>Correio do Litoral, do Paraná · texto de empresa do ramo</span></div>
+          <p class="texto">A pessoa pergunta “onde fazer?” ao ChatGPT ou ao Gemini e recebe dois ou três nomes. O autor lembra que o programa não sabe da sua fama no bairro. Ele lê o que está publicado: serviço, endereço, horário e avaliações. O autor vende esse tipo de serviço, então leia com desconto.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>ChatGPT e Gemini são programas em que a pessoa escreve uma pergunta, como numa conversa de WhatsApp, e recebe uma resposta pronta.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> faça o teste. Pergunte ao programa por uma clínica de estética no seu bairro e veja quem aparece. Se o seu perfil no Google está incompleto, comece por ele. É de graça.</p>
+          <div class="link"><a href="https://www.correiodolitoral.com/quando-o-cliente-pergunta-a-inteligencia-artificial-a-sua-empresa-do-litoral-do-parana-aparece/106073">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Nos shoppings do país, o Natal foi de alta em todas as regiões</h3>
+          <div class="credito"><span class="frescor antes">🟡 29/12</span><span>Blog do Paulo Pereira, com dados da associação dos shoppings</span></div>
+          <p class="texto">Na segunda, contamos que o comércio de Goiânia vendeu menos. O balanço nacional dos shoppings mostra outro desenho: as vendas cresceram do Norte ao Sul. O gasto médio por compra, porém, quase não mudou.</p>
+          <p class="texto"><b>Na sua agenda:</b> o dado é de shopping, e não de clínica. Ele só avisa que uma cidade não explica o país. Antes de decidir que “janeiro vai ser fraco”, olhe o seu janeiro passado e as conversas abertas no WhatsApp.</p>
+          <div class="link"><a href="https://blogdopaulopereira.com.br/noticia/20731/natal-de-recordes-shoppings-faturam-rs-6-83-bilhoes-com-consumo-aquecido.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>O salário mínimo sobe na sexta, e a guia da microempreendedora sobe junto</h3>
+          <div class="credito"><span class="frescor antes">🟡 dezembro</span><span>A Crítica, de Campo Grande</span></div>
+          <p class="texto">O decreto foi publicado no dia 23. O aumento é de cento e vinte e dois reais por mês. A contribuição mensal de quem é microempreendedora individual acompanha o novo valor.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>“MEI” é a microempreendedora individual: a profissional que tem empresa no próprio nome e paga uma guia única por mês.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> se alguém da equipe ganha o mínimo, a folha de janeiro já muda. Peça a conta ao contador antes de montar qualquer promoção de começo de ano. Seu estado ou o sindicato podem ter um piso próprio.</p>
+          <div class="link"><a href="https://acritica.net/economia/salario-minimo-2027-decreto-1743/">clique aqui para ler</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="materia" id="trazer">
+    <div class="titulo"><span class="n">03</span><h2>Como trazer paciente nova</h2><span class="fio"></span></div>
+    <p class="abertura">Quando a amiga pergunta “é de confiança?”, a sua paciente responde com o que lembra. Dê a ela uma lembrança fácil de repetir.</p>
+
+    <p class="texto">Uma pesquisa de agosto ouviu mais de mil consumidores de beleza no Brasil. O influenciador é quem mais apresenta produto novo. Mas, na hora de confiar, ele fica atrás do dermatologista e dos amigos. A pesquisa é sobre produtos, e não sobre procedimentos. Ainda assim, a pista serve.</p>
+
+    <p class="texto"><b>“Ela é ótima” é um elogio. “Ela me mandou o nome e o lote do que usou” é uma prova.</b> A segunda frase responde ao medo que está no noticiário. E a paciente só consegue dizer isso se a clínica tiver mandado.</p>
+
+    <div class="olho">
+      <p>“Elogio a amiga escuta. Prova ela repete.”</p>
+      <span class="quem">Para lembrar na hora de pedir indicação</span>
+    </div>
+
+    <p class="texto"><b>O momento de pedir vem depois do cuidado.</b> Primeiro, mande o registro do que foi feito. Espere a resposta. Se ela agradecer ou contar que gostou, aí cabe a frase: “Se alguma amiga tiver essa mesma dúvida, pode passar o meu contato”. Sem pressão e sem usar a notícia para assustar.</p>
+
+    <p class="texto"><b>Escreva o mesmo cuidado no perfil do Google.</b> Uma linha basta: “Toda paciente recebe por escrito o produto e o lote usados”. Só publique se for verdade em todos os atendimentos. Assim, a amiga indicada encontra na internet o que já ouviu na conversa.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>Combine com a equipe uma frase única para a pergunta “o produto de vocês é original?”. Ela diz de quem a clínica compra, onde fica o lote e que a paciente recebe tudo por escrito.</p></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="materia" id="voltar">
+    <div class="titulo"><span class="n">04</span><h2>Como fazer a paciente voltar</h2><span class="fio"></span></div>
+    <p class="abertura">Muita clínica só escreve para a paciente antiga quando tem oferta. Nesta semana, você tem um motivo melhor: contar a ela o que foi feito e quando vale rever.</p>
+
+    <p class="texto"><b>Uma mensagem, três informações.</b> O que ela fez, com que produto e a data combinada para rever. Assim: “Oi, Renata! Estou organizando as fichas do ano. Em novembro, você fez bioestimulador comigo. Anotei aqui o produto e o lote para você guardar. A nossa revisão ficou para fevereiro. Quer que eu já separe um horário?”.</p>
+
+    <p class="texto"><b>Fale em rever, e não em repetir.</b> A data serve para você olhar a paciente de novo. Se ela precisa de outra aplicação, quem decide é a avaliação. “Está na hora de refazer” soa como venda. “Quero ver como você está” soa como você.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>“Pós-procedimento” é tudo o que acontece depois que a paciente levanta da maca. A orientação do primeiro dia é só o começo. O registro e a data de revisão mantêm a conversa viva até a próxima visita.</p></div>
+
+    <p class="texto"><b>Cuidado com a informação dela.</b> O que a paciente fez é assunto de saúde. Mande só para o número dela, nunca em grupo nem em lista. E, se ela pedir para não receber mensagens, anote e respeite.</p>
+
+    <p class="texto"><b>Para quem sumiu, vale a mesma porta.</b> Na segunda, falamos que quem some não avisa. O registro é um jeito de voltar a falar sem cobrar. Não pergunta “por que você não veio?”. Diz “guardei isto para você”.</p>
+
+    <div class="acao"><div class="r">Na prática</div><p>A partir do próximo atendimento, ninguém sai sem duas coisas: o registro do produto usado, em cartão ou mensagem, e uma data para rever. Se ela não quiser marcar na hora, anote quando pode ser chamada.</p></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="materia" id="postar">
+    <div class="titulo"><span class="n">05</span><h2>O que postar esta semana</h2><span class="fio"></span></div>
+    <p class="abertura">Três ganchos prontos. Confira antes a regra do seu conselho profissional sobre mostrar produto, marca e paciente.</p>
+
+    <div class="nota">
+      <div class="r">Gancho 1 · Story</div>
+      <p class="texto"><b>“Você sabe o nome do produto que usaram em você?”</b> Enquete com duas respostas: “sei” e “nunca perguntei”. No story seguinte, explique onde fica o lote e convide: “Fez comigo e quer saber? Me chama que eu procuro na sua ficha”.</p>
+    </div>
+    <div class="nota">
+      <div class="r">Gancho 2 · Carrossel</div>
+      <p class="texto"><b>“Quatro coisas para pedir antes de um injetável”</b> Uma por tela: o nome de quem aplica e o registro no conselho; o nome do produto; o lote e a validade; a data para rever. A última tela diz: “Salve e mande para aquela amiga que está pesquisando”. Sem falar mal de ninguém.</p>
+    </div>
+    <div class="nota">
+      <div class="r">Gancho 3 · Reels</div>
+      <p class="texto"><b>“O que eu faço antes de abrir um frasco”</b> Vinte segundos, com a câmera nas suas mãos. Você confere a embalagem, lê o lote, olha a validade e anota na ficha. Cubra o nome da paciente. Feche com: “Aqui, essa informação vai para casa com você”.</p>
+    </div>
+  </section>
+
+  <!-- 06 · aguardando validação do André -->
+  
+
+  <section class="materia" id="fecho">
+    <p class="texto">Para fechar o ano. A Anvisa cuida de tirar a cópia de circulação. A parte da clínica é outra: não deixar a paciente sozinha com a dúvida. O nome do produto, o lote e a data para rever cabem em uma mensagem. <b>A resposta que chega antes da pergunta é cuidado.</b> E cuidado é o que ela conta para a amiga. Feliz 2027.</p>
+  </section>
+
+  <!-- 07 -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">07</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Os fatos saíram destas fontes. As consequências para a agenda e os modelos de mensagem são leitura nossa. Este dossiê não substitui a vigilância sanitária, o seu conselho profissional nem o contador.</p>
+    <ol class="src">
+      <li><b>Correio Braziliense, 28/12/2026</b>: apreensão dos lotes, aviso das empresas à Anvisa e o que é um bioestimulador. Seção 01. <a href="https://www.correiobraziliense.com.br/brasil/2026/12/7560610-anvisa-proibe-lotes-falsificados-de-bioestimuladores-de-colageno.html">Abrir</a></li>
+      <li><b>Agência Rádio Gov, 28/12/2026</b>: a lista dos sete lotes e a orientação para conferir o número antes de usar. Seção 01. <a href="https://radiogov.ebc.com.br/programas/e-noticia/anvisa-proibe-venda-e-uso-de-bioestimuladores-de-colageno-falsificados">Abrir</a></li>
+      <li><b>A Crítica, de Campo Grande, 29/12/2026</b>: resoluções nº 5.052 e nº 5.053, rótulo em inglês e proibição restrita às cópias. Seção 01. <a href="https://acritica.net/saude/anvisa-bioestimuladores-falsificados/">Abrir</a></li>
+      <li><b>TV Sim Brasil, 29/12/2026</b>: a terceira marca citada e a orientação de não usar o produto suspeito e avisar a vigilância. Seção 01 e recorte 01. <a href="https://tvsimbrasil.com.br/brasil/saude/noticia/2026/12/29/anvisa-proibe-bioestimulador-colageno-falsificado-tres-marcas">Abrir</a></li>
+      <li><b>Portal Viu, 29/12/2026</b>: orientação à paciente, cartão de rastreabilidade e fabricante das cópias não identificado. Seção 01 e recorte 02. <a href="https://www.portalviu.com.br/saude/bioestimulador-falsificado-anvisa-sculptra-lotes">Abrir</a></li>
+      <li><b>Correio do Litoral, 29/12/2026</b>: a inteligência artificial que indica empresas. O texto é assinado pelo dono de uma empresa que vende esse serviço. Recorte 03. <a href="https://www.correiodolitoral.com/quando-o-cliente-pergunta-a-inteligencia-artificial-a-sua-empresa-do-litoral-do-parana-aparece/106073">Abrir</a></li>
+      <li><b>Blog do Paulo Pereira, 29/12/2026</b>: balanço de Natal dos shoppings, com dados da Cielo para a Abrasce, a associação do setor. Altas de 18,8% no Sudeste, 11,2% no Sul, 9,6% no Centro-Oeste, 7,5% no Nordeste e 3,3% no Norte. Recorte 04. <a href="https://blogdopaulopereira.com.br/noticia/20731/natal-de-recordes-shoppings-faturam-rs-6-83-bilhoes-com-consumo-aquecido.html">Abrir</a></li>
+      <li><b>A Crítica, de Campo Grande, dezembro de 2026</b>: salário mínimo de 2027, Decreto nº 13.219, publicado em 23/12. A guia da microempreendedora passa de R$ 81,05 para R$ 87,15. Recorte 05. <a href="https://acritica.net/economia/salario-minimo-2027-decreto-1743/">Abrir</a></li>
+      <li><b>Meio &amp; Mensagem, 05/10/2026</b>: pesquisa da Valometry com a Brazil Panels, com 1.113 consumidores de beleza, em agosto de 2026. Já citada na edição Nº 059. Seção 03. <a href="https://www.meioemensagem.com.br/marketing/para-o-consumidor-marca-nao-e-mais-fator-decisivo-de-compra">Abrir</a></li>
+      <li><b>Dossiê A Próxima Paciente, edições Nº 086 e Nº 087</b>: as três perguntas da paciente, a paciente que some sem avisar e o Natal em Goiânia. Seções 01 e 04 e recorte 04.</li>
+    </ol>
+    <div class="traduz"><span class="r">O que não deu para confirmar</span><p>Lemos a decisão da Anvisa pela imprensa, e não direto no Diário Oficial. A terceira marca aparece em uma só reportagem. O cartão de rastreabilidade e o dever de mostrar a embalagem vêm do Portal Viu, que não cita a regra; confirme com a vigilância da sua cidade. A TV Sim diz que as resoluções não relatam caso de dano até agora. Não achamos o comunicado original da associação dos shoppings. Também não achamos pesquisa que mostre se a paciente que recebe o registro volta mais ou indica mais. Essa ligação é leitura nossa.</p></div>
+  </section>
+
+  <!-- INTERNO -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 088 · quarta-feira, 30 de dezembro de 2026<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
