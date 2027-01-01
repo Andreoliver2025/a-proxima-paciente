@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dossiê A Próxima Paciente · Nº 089 · Ela quer se cuidar mais e gastar melhor</title>
+<style>
+  /* ============================================================
+     RADAR MY GLOW UP — SISTEMA EDITORIAL "REVISTA" · identidade dark
+     Herda a estrutura do sistema do Radar André (medida de leitura, escala unica,
+     respiro em degraus, traducao ao lado do jargao) na paleta da marca.
+
+     DUAS CAMADAS, e isso e regra de seguranca, nao de estilo:
+       .publico  — o que vai ao ar e alimenta o programa
+       .interno  — leitura estrategica, concorrencia, posicionamento. NUNCA publicado.
+                   O script versao-publica.cjs remove estes blocos antes de qualquer coisa
+                   sair da maquina. A tarja visivel existe para quem le a edicao completa
+                   saber, de relance, o que nao pode ser repassado.
+     ============================================================ */
+  :root{
+    --bg:#0B0A0F; --bg2:#141119; --card:#1A1622; --card2:#221C2E;
+    --line:#2C2536; --line-soft:#241E2E;
+    --ink:#F5F2F8; --ink-soft:#B9B0C6; --ink-faint:#8A7F9A;
+    --g1:#E8B4C8; --g2:#C89BE0; --g3:#8FA9F0;
+    --ok:#7BE0B0; --alerta:#F0B86E;
+
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+    --medida:62ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:var(--t-base); line-height:1.72;
+    background-image:radial-gradient(ellipse 80% 46% at 50% -8%, rgba(200,155,224,.14), transparent 62%);
+  }
+  ::selection{background:rgba(200,155,224,.3)}
+  a{color:var(--g1);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .revista{max-width:780px;margin:0 auto;padding:var(--sp-4) var(--sp-3) var(--sp-6)}
+  .medida{max-width:var(--medida)}
+
+  /* ── capa ── */
+  .capa{padding:var(--sp-3) 0 var(--sp-4)}
+  .capa .selo{font-family:var(--sans);font-size:var(--t-xs);font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .capa h1{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);
+    line-height:1.15;letter-spacing:-.02em;margin:var(--sp-2) 0 0;max-width:20ch}
+  .capa .chamada{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    color:var(--ink-soft);margin:var(--sp-3) 0 0;max-width:46ch}
+  .capa .dateline{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-4)}
+  .capa .fio{height:3px;border-radius:3px;margin-top:var(--sp-2);
+    background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+
+  /* ── sumario ── */
+  .sumario{margin-top:var(--sp-5)}
+  .sumario .rot{font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  .sumario ol{list-style:none;counter-reset:sm;padding:0;margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line)}
+  .sumario li{counter-increment:sm;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.6rem 1fr;gap:var(--sp-2);padding:var(--sp-2) 0}
+  .sumario li::before{content:counter(sm,decimal-leading-zero);font-family:var(--serif);
+    font-weight:700;font-size:15px;color:var(--g2);line-height:1.6}
+  .sumario a{font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;
+    color:var(--ink);display:block}
+  .sumario a:hover{color:var(--g1)}
+  /* O <li> e grid de 2 colunas (numero | conteudo) e os itens sao ::before, <a> e .d.
+     Sem dizer a coluna, o .d cai na COLUNA DO NUMERO (2.6rem) e o texto quebra uma palavra
+     por linha. Corrigido em 26/08/2026. */
+  .sumario li > a,
+  .sumario li > .d{grid-column:2}
+
+  /* ── "ler a analise completa" ──
+     A secao 1 ficava longa e cansativa. Agora o essencial fica visivel em ate 3 paragrafos e
+     o aprofundamento entra num <details>. Quem quer, abre; quem nao quer, nao se cansa.
+     <details> e nativo: funciona sem JavaScript e e acessivel por teclado. */
+  .mais{margin-top:var(--sp-3);border-top:1px solid var(--line-soft);padding-top:var(--sp-2)}
+  .mais>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:var(--t-sm);
+    font-weight:600;letter-spacing:.02em;color:var(--g2);padding:var(--sp-1) 0;
+    display:inline-flex;align-items:center;gap:8px}
+  .mais>summary::-webkit-details-marker{display:none}
+  .mais>summary::after{content:"+";font-size:18px;line-height:1;transition:transform .18s}
+  .mais[open]>summary::after{content:"−"}
+  .mais>summary:hover{color:var(--g1)}
+  .mais>summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:3px}
+  .mais>*:not(summary){margin-top:var(--sp-2)}
+  .sumario .d{font-size:var(--t-sm);color:var(--ink-faint);line-height:1.5;margin-top:2px}
+
+  /* ── materia ── */
+  .materia{margin-top:var(--sp-6);scroll-margin-top:var(--sp-3)}
+  .materia > .titulo{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .materia > .titulo .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--g2)}
+  .materia > .titulo h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0;color:var(--ink)}
+  .materia > .titulo .fio{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .abertura{font-family:var(--serif);font-size:var(--t-lg);line-height:1.45;
+    max-width:var(--medida);margin:0 0 var(--sp-3)}
+  .abertura b{color:var(--g1);font-weight:700}
+  .texto{font-family:var(--serif);font-size:var(--t-base);line-height:1.72;
+    max-width:var(--medida);margin:0 0 var(--sp-3);color:var(--ink)}
+  .texto:last-child{margin-bottom:0}
+  .capitular::first-letter{font-family:var(--serif);font-weight:700;float:left;
+    font-size:3.1em;line-height:.84;padding:6px 10px 0 0;
+    background:linear-gradient(180deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ── traduz: todo jargao tem traducao ao lado ── */
+  .traduz{max-width:var(--medida);margin:var(--sp-3) 0;padding:var(--sp-2) var(--sp-3);
+    background:rgba(200,155,224,.10);border-radius:12px;border-left:3px solid var(--g2)}
+  .traduz .r{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1);margin-bottom:var(--sp-1)}
+  .traduz p{font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+
+  /* ── olho ── */
+  .olho{margin:var(--sp-5) 0;padding:var(--sp-3) 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:var(--medida)}
+  .olho p{font-family:var(--serif);font-style:italic;font-size:var(--t-lg);
+    line-height:1.45;margin:0;color:var(--ink)}
+  .olho .quem{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin-top:var(--sp-2);display:block}
+
+  /* ── numeros ── */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2);margin:var(--sp-4) 0}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-3)}
+  .numero .big{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero .lbl{font-size:var(--t-sm);line-height:1.5;color:var(--ink-soft);margin-top:var(--sp-1)}
+  .numero .lbl b{color:var(--ink)}
+
+  /* ── nota ── */
+  .nota{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--sp-3);margin:var(--sp-4) 0}
+  .nota .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--g1)}
+  .lista{list-style:none;padding:0;margin:var(--sp-2) 0 0}
+  .lista li{position:relative;padding-left:var(--sp-3);margin:var(--sp-2) 0;
+    font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:var(--medida)}
+  .lista li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .lista li b{color:var(--ink)}
+
+  /* ── acao (fecha a secao) ── */
+  .acao{background:linear-gradient(160deg,rgba(232,180,200,.13),rgba(143,169,240,.08));
+    border:1px solid var(--line);border-radius:16px;padding:var(--sp-3);margin:var(--sp-4) 0 0}
+  .acao .r{font-size:var(--t-xs);font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--g1)}
+  .acao p{font-family:var(--serif);font-size:var(--t-base);line-height:1.62;
+    margin:var(--sp-2) 0 0;max-width:var(--medida)}
+  .acao p + p{margin-top:var(--sp-2)}
+  .acao b{color:var(--g1)}
+
+  /* ── recortes ── */
+  .recortes{border-top:1px solid var(--line)}
+  .recorte{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:2.4rem 1fr;gap:var(--sp-2)}
+  .recorte .ordem{font-family:var(--serif);font-weight:700;font-size:17px;
+    color:var(--g2);line-height:1.35}
+  .recorte h3{font-weight:600;font-size:var(--t-md);line-height:1.32;margin:0;
+    letter-spacing:-.01em;max-width:34ch}
+  .recorte .credito{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2);font-size:var(--t-xs);color:var(--ink-faint)}
+  .frescor{display:inline-flex;align-items:center;line-height:1.45;font-size:10.5px;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;
+    border-radius:100px;white-space:nowrap}
+  .frescor.hoje{background:rgba(200,155,224,.18);color:var(--g1)}
+  .frescor.antes{border:1px solid var(--line);color:var(--ink-soft)}
+  .recorte .texto{margin-top:var(--sp-2);margin-bottom:0}
+  .recorte .traduz{margin:var(--sp-2) 0 0}
+  .recorte .link{margin-top:var(--sp-2)}
+  .recorte .link a{font-family:var(--sans);font-size:var(--t-sm);font-weight:700;
+    text-decoration:none;border-bottom:2px solid rgba(200,155,224,.35);padding-bottom:1px}
+  .recorte .link a:hover{border-bottom-color:var(--g2)}
+
+  /* ── fontes ── */
+  ol.src{list-style:none;counter-reset:s;padding:0;margin:var(--sp-2) 0 0}
+  ol.src li{counter-increment:s;position:relative;padding-left:var(--sp-4);margin:var(--sp-2) 0;
+    font-size:var(--t-sm);line-height:1.6;color:var(--ink-soft)}
+  ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--serif);font-weight:700;color:var(--g2)}
+  ol.src b{color:var(--ink)} ol.src a{font-weight:600}
+
+  /* ══════════ BLOCO INTERNO — nunca vai ao ar ══════════ */
+  .interno{position:relative;margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-3) var(--sp-3);
+    background:repeating-linear-gradient(135deg,rgba(240,184,110,.06) 0 12px,transparent 12px 24px),
+               var(--card2);
+    border:1px dashed rgba(240,184,110,.5);border-radius:16px}
+  .interno::before{content:"🔒 Uso interno · não publicar";position:absolute;top:-11px;left:16px;
+    background:var(--bg);padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--alerta)}
+  .interno .texto,.interno .lista li{color:var(--ink-soft)}
+  .interno h3{font-size:var(--t-md);margin:0 0 var(--sp-2);color:var(--alerta)}
+
+  .assinatura{margin-top:var(--sp-6);padding-top:var(--sp-3);
+    border-top:1px solid var(--line);text-align:center;font-size:var(--t-xs);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+
+  @media (max-width:520px){
+    :root{--sp-6:60px;--sp-5:40px}
+    .revista{padding:var(--sp-3) 16px var(--sp-5)}
+    .recorte{grid-template-columns:1.9rem 1fr}
+    .capitular::first-letter{font-size:2.7em}
+  }
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .interno{display:none !important}   /* impressao nunca leva o bloco interno */
+    .revista{max-width:none;padding:0}
+    .recorte,.nota,.acao,.numero,.olho,.traduz{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🎙 Dossiê A Próxima Paciente · por My Glow Up</div>
+    <h1>A sua paciente entra em 2027 querendo se cuidar mais e gastar melhor. Ao mesmo tempo.</h1>
+    <p class="chamada">Uma pesquisa feita na semana do Natal perguntou o que o brasileiro quer mudar neste ano. Saúde e dinheiro ficaram praticamente empatados no topo. Na clínica, essas duas vontades chegam juntas, na mesma mensagem de WhatsApp.</p>
+    <div class="dateline">Edição Nº 089 · sexta-feira, 1 de janeiro de 2027</div>
+    <div class="fio"></div>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><a href="#mudou">O que mudou</a><div class="d">O que o brasileiro prometeu para 2027 e por que isso muda a conversa de janeiro.</div></li>
+      <li><a href="#novidades">As novidades</a><div class="d">Cinco recortes: a mensagem que chega com a clínica fechada, a origem de cada cliente, a beleza na virada, a paciente de 60 anos ou mais e o IPVA.</div></li>
+      <li><a href="#fontes">De onde veio cada informação</a><div class="d">Fonte com data e link, e o que não deu para confirmar.</div></li>
+      
+    </ol>
+  </nav>
+
+  <!-- 01 -->
+  <section class="materia" id="mudou">
+    <div class="titulo"><span class="n">01</span><h2>O que mudou</h2><span class="fio"></span></div>
+
+    <p class="abertura">Quase nove em cada dez brasileiros querem mudar alguma coisa na vida em 2027. <b>Saúde e dinheiro lideram, quase empatados.</b> A pesquisa é do instituto Nexus e saiu na quarta-feira, 30.</p>
+
+    <p class="texto capitular">Três em cada quatro pessoas querem mudar algo na saúde. Praticamente a mesma quantidade quer arrumar a vida financeira. E, quando a pergunta é onde a família vai pôr mais esforço, guardar dinheiro ou investir aparece em primeiro lugar. O maior medo para o ano é o aumento dos preços.</p>
+
+    <p class="texto">A pesquisa não perguntou sobre estética, e cuidar da saúde não é o mesmo que marcar um procedimento. Ainda assim, ela ajuda a entender quem vai escrever para você em janeiro. É alguém com vontade de se cuidar e com a calculadora na mão. A ideia desta edição, que retomamos no fim: “quanto custa?” pode ser a pergunta de quem quer fazer, e não de quem quer fugir.</p>
+
+    <details class="mais"><summary>Ler a análise completa</summary>
+      <p class="texto"><b>As duas vontades moram na mesma pessoa.</b> Com números tão altos, não há como serem dois grupos separados. Pela conta, pelo menos quatro em cada dez entrevistados querem mudar as duas coisas. E mais de um terço quer mudar tudo o que a pesquisa listou: saúde, dinheiro, exercício, vida pessoal e trabalho.</p>
+
+      <p class="texto"><b>O plano é de hábito, e não de consulta.</b> Entre quem quer mudar a saúde, o mais citado é comer melhor. Depois vêm dormir melhor e cuidar da cabeça. Ir mais ao médico e fazer exames aparecem atrás. A paciente pensa em rotina. O retorno combinado combina com isso, porque também é um hábito com data.</p>
+
+      <div class="traduz"><span class="r">Em português claro</span><p>“Retorno combinado” é a próxima visita marcada antes de a paciente ir embora. Ela sabe quando volta e consegue se organizar. É o contrário de “qualquer coisa, me chama”.</p></div>
+
+      <p class="texto"><b>Muita gente não prometeu nada.</b> Perto de uma em cada três pessoas não tem meta definida para o ano. Por isso, a mensagem de “ano novo, vida nova” não conversa com todo mundo. Lembrar do que aquela paciente já fez com você é mais pessoal do que falar da virada.</p>
+
+      <p class="texto"><b>O que isso continua.</b> Na quarta passada, falamos do registro do que foi aplicado e da data para rever. A pesquisa dá outro motivo para essa data existir. Quem está organizando o dinheiro do ano lida melhor com o que já conhece do que com surpresa.</p>
+    </details>
+
+    <div class="olho">
+      <p>“Ela não está pedindo desconto. Está vendo se o cuidado cabe no ano.”</p>
+      <span class="quem">A frase para levar à equipe</span>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades</h2><span class="fio"></span></div>
+    <p class="abertura">Cinco recortes. Em cada um, o que muda na sua agenda.</p>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">74%</div><div class="lbl">dos brasileiros querem <b>mudar algo na saúde</b> em 2027</div></div>
+      <div class="numero"><div class="big">73%</div><div class="lbl">querem <b>mudar a vida financeira</b></div></div>
+      <div class="numero"><div class="big">49%</div><div class="lbl">dos contatos de <b>serviços médicos e de saúde</b> em sites chegaram fora do horário comercial</div></div>
+      <div class="numero"><div class="big">27%</div><div class="lbl">de quem ia festejar a virada planejava <b>serviço de beleza ou estética</b></div></div>
+    </div>
+
+    <div class="recortes">
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Na área da saúde, quase metade dos contatos chega com a porta fechada</h3>
+          <div class="credito"><span class="frescor antes">🟡 31/12</span><span>Estado de Minas · com dados da Leadster, empresa do ramo</span></div>
+          <p class="texto">A Leadster estudou mais de três milhões de contatos feitos em sites durante 2025. Em serviços médicos e de saúde, perto da metade chegou à noite, de madrugada ou no fim de semana. No conjunto dos setores, o movimento mais forte fora do expediente vai das oito às onze da noite.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>“Contato” aqui é a pessoa que deixou nome e telefone no site ou no chat. Não é mensagem de WhatsApp. A empresa vende robô de atendimento, então leia com esse desconto.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> hoje é feriado, e a paciente pode estar no sofá, pensando no ano. Se ela escrever e ninguém estiver aí, uma resposta automática que diga quando você volta já tira a dúvida do silêncio.</p>
+          <div class="link"><a href="https://www.em.com.br/mundo-corporativo/2026/12/7561960-empresas-tem-dificuldade-ao-converter-trafego-pago-em-vendas.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Quem trabalha com vendas raramente para para ver de onde veio cada cliente</h3>
+          <div class="credito"><span class="frescor antes">🟡 31/12</span><span>Estado de Minas · com dados da RD Station, empresa do ramo</span></div>
+          <p class="texto">A pesquisa ouviu mais de mil e quatrocentos profissionais de vendas, de vários setores. Seis em cada dez não têm o costume de acompanhar a origem dos clientes e quantas conversas viraram compra. A matéria trata de empresas que pagam anúncio e não conseguem vender.</p>
+          <p class="texto"><b>Na sua agenda:</b> sem essa anotação, a paciente que veio pela amiga e a que veio pelo anúncio parecem iguais. Você acaba pagando por mais anúncio e esquece de agradecer a quem indicou de graça.</p>
+          <div class="link"><a href="https://www.em.com.br/mundo-corporativo/2026/12/7561960-empresas-tem-dificuldade-ao-converter-trafego-pago-em-vendas.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Mais de uma em cada quatro pessoas planejava se arrumar com profissional para a virada</h3>
+          <div class="credito"><span class="frescor antes">🟡 29/12</span><span>Diário do Pará · pesquisa da CNDL e do SPC Brasil</span></div>
+          <p class="texto">O dado junta salão e estética e vale para quem pretendia festejar o Ano Novo. É plano, e não compra feita. As entrevistas foram entre o fim de setembro e o começo de outubro, nas capitais, com gente que também ia comprar presente de Natal.</p>
+          <p class="texto"><b>Na sua agenda:</b> quem foi atendida por você em dezembro pode ter vindo só pela festa. Essa paciente ainda não tem motivo para voltar em fevereiro. Sem uma data combinada, a próxima lembrança dela pode ser só no fim do ano.</p>
+          <div class="link"><a href="https://diariodopara.com.br/noticias/ano-novo-2027-brasileiros-planejam-gastar-mais-de-r-400-na-comemoracao-veja-pesquisa/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Depois dos 60, menos promessa de Ano Novo e mais prioridade para o corpo</h3>
+          <div class="credito"><span class="frescor antes">🟡 30/12</span><span>Viva · com dados da pesquisa Nexus</span></div>
+          <p class="texto">É a idade em que mais gente diz que não faz promessa de virada. Também é a única em que a saúde física aparece como a maior prioridade da família. Sete em cada dez querem mudar algo no cuidado com a saúde.</p>
+          <p class="texto"><b>Na sua agenda:</b> para essa paciente, “projeto verão” pode soar distante. Uma conversa sobre acompanhamento, com calma e data marcada, fala mais a língua dela. E ela também tem amigas.</p>
+          <div class="link"><a href="https://viva.com.br/estilo-de-vida/metas-para-2027-brasileiros-60-fazem-menos-promessas-mas-priorizam-saude.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>No primeiro dia do ano, o IPVA já está entre os assuntos em alta nas buscas</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje</span><span>Google Trends, Brasil</span></div>
+          <p class="texto">“IPVA 2027” aparece na lista de buscas em alta desta manhã. A lista mostra o assunto do momento, e não quantas pessoas procuraram. Mas combina com a pesquisa: o ano começa com vontade nova e conta antiga.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>“Google Trends” é a página em que o Google mostra quais assuntos cresceram nas buscas. É como ouvir do que a sala de espera está falando.</p></div>
+          <p class="texto"><b>Na sua agenda:</b> um “agora não dá” em janeiro pode querer dizer “depois das contas”. Se você anotar o mês em que ela prefere conversar, o “não” vira uma data.</p>
+          <div class="link"><a href="https://trends.google.com/trending?geo=BR">clique aqui para ler</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="materia" id="fecho">
+    <p class="texto">Para começar o ano. A vontade de se cuidar e o cuidado com o dinheiro chegam juntos, na mesma paciente. Quem ouve só a segunda parte acha que perdeu a venda. <b>“Quanto custa?” pode ser a pergunta de quem quer fazer.</b> Feliz 2027, e até segunda.</p>
+  </section>
+
+  <!-- 03 -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">03</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Os números saíram destas fontes. As consequências para a agenda são leitura nossa.</p>
+    <ol class="src">
+      <li><b>Nexus, 30/12/2026</b>: pesquisa sobre planos para 2027, com 2.006 entrevistas entre 20 e 23 de dezembro. 88% querem mudar ao menos uma área; 74%, a saúde; 73%, as finanças; 36%, as cinco áreas. Guardar dinheiro ou investir é prioridade para 29% das famílias. O custo de vida é a maior preocupação, com 31%. Seção 01 e recorte 04. <a href="https://www.nexus.fsb.com.br/estudos-divulgados/quase-9-em-cada-10-brasileiros-querem-mudar-ao-menos-uma-area-da-vida-em-2027-saude-e-financas-lideram-revela-pesquisa-da-nexus/">Abrir</a></li>
+      <li><b>Estado de Minas, seção Mundo Corporativo, 31/12/2026</b>: dificuldade de transformar anúncio em venda, com dados da RD Station (1.445 profissionais; 62% sem rotina de acompanhamento) e da Leadster. O texto divulga a opinião de uma agência de marketing. Recortes 01 e 02. <a href="https://www.em.com.br/mundo-corporativo/2026/12/7561960-empresas-tem-dificuldade-ao-converter-trafego-pago-em-vendas.html">Abrir</a></li>
+      <li><b>Leadster, calculadora de contatos fora do horário, 2026</b>: 48,97% em serviços médicos e saúde, com dados de 2025. Recorte 01. <a href="https://leadster.com.br/calculadora-leads-fora-do-horario/">Abrir</a></li>
+      <li><b>Leadster, 15/04/2026</b>: o estudo com 3.488.650 contatos, a média geral de 43,8%, o movimento entre 20h e 23h e os limites da pesquisa. Recorte 01. <a href="https://leadster.com.br/blog/leads-fora-do-horario-comercial/">Abrir</a></li>
+      <li><b>Diário do Pará, 29/12/2026</b>: pesquisa da CNDL e do SPC Brasil com a Offerwise, feita pela internet de 28 de setembro a 7 de outubro. Recorte 03. <a href="https://diariodopara.com.br/noticias/ano-novo-2027-brasileiros-planejam-gastar-mais-de-r-400-na-comemoracao-veja-pesquisa/">Abrir</a></li>
+      <li><b>Viva, 30/12/2026</b>: o recorte de 60 anos ou mais da pesquisa Nexus. 36% não fazem promessa, contra 23% na média; 70% querem mudar algo na saúde. Recorte 04. <a href="https://viva.com.br/estilo-de-vida/metas-para-2027-brasileiros-60-fazem-menos-promessas-mas-priorizam-saude.html">Abrir</a></li>
+      <li><b>Google Trends, Brasil, 01/01/2027</b>: “IPVA 2027” na lista de buscas em alta, na coleta das 8h40 de Brasília. A lista muda ao longo do dia. Recorte 05. <a href="https://trends.google.com/trending?geo=BR">Abrir</a></li>
+      <li><b>Dossiê A Próxima Paciente, edição Nº 088</b>: o registro do que foi aplicado e a data para rever. Seção 01.</li>
+    </ol>
+    <div class="traduz"><span class="r">O que não deu para confirmar</span><p>Nenhuma das pesquisas mede a intenção de fazer procedimento estético em 2027. O dado da virada mistura salão e estética, sem separar. O número da área de saúde não fala de clínica de estética nem de WhatsApp. Lemos a pesquisa da RD Station e a da CNDL pela imprensa, e não no relatório original. A conta de “pelo menos quatro em cada dez” é nossa, feita com as duas porcentagens da Nexus. E a ligação entre a vontade de economizar e a pergunta sobre preço também é leitura nossa.</p></div>
+  </section>
+
+  <!-- INTERNO -->
+  
+
+  <div class="assinatura">
+    Dossiê A Próxima Paciente · por My Glow Up<br>
+    Edição Nº 089 · sexta-feira, 1 de janeiro de 2027<br>
+    Programa de indicação: MILHAS DA BELEZA · a paciente nunca paga nada
+  </div>
+
+</div>
+</body>
+</html>
